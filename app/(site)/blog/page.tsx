@@ -17,6 +17,7 @@ export default function BlogIndexPage() {
   const [loading, setLoading] = React.useState(true)
   const [failed, setFailed] = React.useState(false)
   const loadedRef = React.useRef(0)
+  const startedRef = React.useRef(false)
 
   const loadMore = React.useCallback(async () => {
     setLoading(true)
@@ -34,8 +35,9 @@ export default function BlogIndexPage() {
   }, [])
 
   React.useEffect(() => {
-    // Initial page. (Guard against React strict-mode double invocation in dev.)
-    if (loadedRef.current === 0) void loadMore()
+    if (startedRef.current) return
+    startedRef.current = true
+    void loadMore()
   }, [loadMore])
 
   return (
