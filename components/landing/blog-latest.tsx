@@ -1,0 +1,51 @@
+"use client"
+
+import Link from "next/link"
+
+import { Skeleton } from "@/components/ui/skeleton"
+import { useApi } from "@/hooks/use-api"
+import { getLatestBlogs } from "@/lib/api"
+
+import { BlogCard } from "./blog-card"
+import { Section } from "./section"
+import { SectionHeading } from "./section-heading"
+
+interface BlogLatestProps {
+  limit?: number
+  eyebrow?: string
+  title?: string
+  description?: string
+}
+
+/** Latest published posts from the admin. Hides itself when there are none. */
+export function BlogLatest({
+  limit = 3,
+  eyebrow = "BLOG",
+  title = "Latest articles",
+  description,
+}: BlogLatestProps) {
+  const { data, loading, error } = useApi(() => getLatestBlogs(limit), [limit])
+  const posts = data?.data ?? []
+
+  if (!loading && (error || posts.length === 0)) return null
+
+  return (
+    <Section id="blog" className="border-t py-20">
+      <SectionHeading eyebrow={eyebrow} title={title} description={description} />
+
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy={loading}>
+        {loading
+          ? Array.from({ length: limit }).map((_, i) => <Skeleton key={i} className="h-80 rounded-2xl" />)
+          : posts.map((p) => <BlogCard key={p.id} post={p} />)}
+      </div>
+
+      {!loading && (data?.total ?? 0) > posts.length && (
+        <div className="mt-10 text-center">
+          <Link href="/blog/" className="text-sm font-medium text-primary hover:underline">
+            View all articles
+          </Link>
+        </div>
+      )}
+    </Section>
+  )
+}
