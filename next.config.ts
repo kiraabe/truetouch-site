@@ -1,8 +1,5 @@
 import type { NextConfig } from "next"
-
-if (process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_API_URL?.trim()) {
-  throw new Error("NEXT_PUBLIC_API_URL must be set to the TrueTouch backend origin before building for production.")
-}
+import { PHASE_PRODUCTION_BUILD } from "next/constants"
 
 const nextConfig: NextConfig = {
   // Static export: the build produces plain HTML in ./out that any static host can serve.
@@ -27,4 +24,9 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default nextConfig
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD && !process.env.NEXT_PUBLIC_API_URL?.trim()) {
+    throw new Error("NEXT_PUBLIC_API_URL must be set to the TrueTouch backend origin before building for production.")
+  }
+  return nextConfig
+}
