@@ -19,6 +19,8 @@ module.exports = {
   port: Number(process.env.PORT) || 5000,
   databaseUrl: process.env.DATABASE_URL || '',
   fileServerUrl,
+  imageMode: process.env.IMAGE_MODE || '',
+  publicApiUrl: trimSlash(process.env.PUBLIC_API_URL),
   corsOrigins: list(process.env.CORS_ORIGIN),
   adminApiUrl: trimSlash(process.env.ADMIN_API_URL),
   frontendDir: process.env.SERVE_FRONTEND_DIR ? path.resolve(process.env.SERVE_FRONTEND_DIR) : null,

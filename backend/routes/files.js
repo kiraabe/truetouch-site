@@ -34,6 +34,7 @@ router.get(['/proxy-file', '/proxy-image'], asyncHandler(async (req, res) => {
   if (!ALLOWED_TYPES.test(type)) return res.status(415).json({ error: 'Unsupported file type' });
 
   res.setHeader('Content-Type', type);
+  res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
   res.setHeader('Cache-Control', 'public, max-age=86400');
   const len = upstream.headers.get('content-length');
   if (len) res.setHeader('Content-Length', len);

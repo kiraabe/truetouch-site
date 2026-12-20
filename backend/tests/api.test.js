@@ -1,5 +1,6 @@
 'use strict';
 process.env.FILE_SERVER_URL = 'https://files.example.com';
+process.env.IMAGE_MODE = '';
 process.env.NODE_ENV = 'test';
 process.env.DATABASE_URL = 'postgres://u:p@localhost:5432/x';
 const test = require('node:test');

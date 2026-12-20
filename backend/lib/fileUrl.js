@@ -21,7 +21,7 @@ const encodePath = (p) => p.split('/').map((seg) => encodeURIComponent(safeDecod
  *
  * Mirrors the admin's own src/utils/imageUrl.ts rules.
  */
-function resolveFileUrl(value, defaultFolder) {
+function directFileUrl(value, defaultFolder) {
   if (typeof value !== 'string') return null;
   const v = value.trim();
   if (!v) return null;
@@ -37,6 +37,16 @@ function resolveFileUrl(value, defaultFolder) {
   else rel = defaultFolder ? `uploads/${defaultFolder}/${v}` : `uploads/${v}`;
 
   return `${base}/${encodePath(rel)}`;
+}
+
+function proxyIfFileServer(url) {
+  if (config.imageMode !== 'proxy' || !url || !config.fileServerUrl) return url;
+  if (!url.startsWith(`${config.fileServerUrl}/`)) return url;
+  return `${config.publicApiUrl}/api/proxy-file?url=${encodeURIComponent(url)}`;
+}
+
+function resolveFileUrl(value, defaultFolder) {
+  return proxyIfFileServer(directFileUrl(value, defaultFolder));
 }
 
 module.exports = { resolveFileUrl };

@@ -32,6 +32,8 @@ npm test                  # runs against a mocked DB, no real data touched
 | `COUNT_BLOG_VIEWS` | no | `false` stops incrementing `blogs.view_count` (default `true`) |
 | `DB_SSL`, `DB_SSL_REJECT_UNAUTHORIZED`, `DB_POOL_MAX` | no | TLS on for remote hosts by default, certificate verification off unless set to `true` |
 | `TRUST_PROXY` | on Render | `1` so rate limiting sees real visitor IPs |
+| `IMAGE_MODE` | no | `proxy` makes file server links (`image_url`, `avatar_url`, `profile_picture_url`) point at `/api/proxy-file`. Unset = direct file server links |
+| `PUBLIC_API_URL` | with `IMAGE_MODE=proxy` in production | Public backend origin, no trailing slash, prefixed to proxied links. Leave empty in development so links stay relative and go through the site's `/api` proxy |
 
 If your `DATABASE_URL` ends in `?sslmode=require`, the `pg` driver may override the TLS options above. Remove that suffix if you hit certificate errors.
 
