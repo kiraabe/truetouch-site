@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, type CSSProperties } from "react"
+import { useEffect, useState, type CSSProperties, type TransitionEvent } from "react"
 import Link from "next/link"
 import { motion } from "motion/react"
 import { ArrowRight, ChevronLeft, ChevronRight, CheckCircle2, Play, Star } from "lucide-react"
@@ -17,31 +17,61 @@ const SLIDE_INTERVAL_MS = 6000
 
 export function Hero() {
   const { slides } = heroContent
-  const [active, setActive] = useState(0)
+  const count = slides.length
+  // Track holds a copy of the last slide before the first and the first after the last,
+  // so wrapping in either direction slides forward or back instead of jumping.
+  const frames = [slides[count - 1], ...slides, slides[0]]
+  const [pos, setPos] = useState(1)
+  const [animate, setAnimate] = useState(true)
+  const active = (pos - 1 + count) % count
 
   useEffect(() => {
-    const id = setInterval(() => setActive((i) => (i + 1) % slides.length), SLIDE_INTERVAL_MS)
+    const id = setInterval(() => {
+      setAnimate(true)
+      setPos((p) => p + 1)
+    }, SLIDE_INTERVAL_MS)
     return () => clearInterval(id)
-  }, [slides.length])
+  }, [count])
 
-  const go = (delta: number) => setActive((i) => (i + delta + slides.length) % slides.length)
+  const go = (delta: number) => {
+    setAnimate(true)
+    setPos((p) => Math.max(0, Math.min(count + 1, p + delta)))
+  }
+
+  const handleTransitionEnd = (e: TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return
+    if (pos === 0 || pos === count + 1) {
+      setAnimate(false)
+      setPos(pos === 0 ? count : 1)
+    }
+  }
 
   return (
     <section
       id="home"
       className="relative isolate flex min-h-[90svh] items-center overflow-hidden bg-neutral-950 text-white"
     >
-      {slides.map((slide, i) => (
-        <img
-          key={slide.src}
-          src={slide.src}
-          alt={i === active ? slide.alt : ""}
-          aria-hidden={i !== active}
-          className={`absolute inset-0 -z-20 size-full object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
-            i === active ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      ))}
+      <div className="absolute inset-0 -z-20 overflow-hidden">
+        <div
+          onTransitionEnd={handleTransitionEnd}
+          className={`flex h-full ease-in-out motion-reduce:transition-none ${animate ? "transition-transform duration-1000" : ""}`}
+          style={{
+            width: `${frames.length * 100}%`,
+            transform: `translate3d(-${pos * (100 / frames.length)}%, 0, 0)`,
+          }}
+        >
+          {frames.map((slide, i) => (
+            <img
+              key={i}
+              src={slide.src}
+              alt={i === pos ? slide.alt : ""}
+              aria-hidden={i !== pos}
+              className="h-full object-cover"
+              style={{ width: `${100 / frames.length}%` }}
+            />
+          ))}
+        </div>
+      </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-neutral-950/75 via-neutral-950/60 to-neutral-950/85" />
 
       <button
@@ -65,7 +95,10 @@ export function Hero() {
           <button
             key={slide.src}
             type="button"
-            onClick={() => setActive(i)}
+            onClick={() => {
+              setAnimate(true)
+              setPos(i + 1)
+            }}
             aria-label={`Show slide ${i + 1}`}
             aria-current={i === active}
             className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-amber-300" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
