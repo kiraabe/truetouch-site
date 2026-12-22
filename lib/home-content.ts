@@ -10,7 +10,10 @@ export const heroContent = {
     "TrueTouch helps households and businesses in Saudi Arabia recruit domestic and professional workers, with guidance at every step of the process.",
   primaryCta: { label: "Request a worker", href: "/contact/" },
   secondaryCta: { label: "Learn more", href: "#about" },
-  image: { src: "/images/hero.jpg", alt: "Recruitment consultants agreeing terms with a client" },
+  slides: [
+    { src: "/images/hero.jpg", alt: "Recruitment consultants agreeing terms with a client" },
+    { src: "/images/about.jpg", alt: "Client reviewing recruitment options" },
+  ],
   highlights: [
     "Contracts through Musaned",
     "Clear, step-by-step process",

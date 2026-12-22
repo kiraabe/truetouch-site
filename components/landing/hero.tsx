@@ -1,9 +1,9 @@
 "use client"
 
-import type { CSSProperties } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import Link from "next/link"
 import { motion } from "motion/react"
-import { ArrowRight, CheckCircle2, Play, Star } from "lucide-react"
+import { ArrowRight, ChevronLeft, ChevronRight, CheckCircle2, Play, Star } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { heroContent } from "@/lib/home-content"
@@ -13,18 +13,65 @@ import { pressable } from "./motion"
 // Stagger step for the CSS entrance animation (70ms each)
 const step = (i: number) => ({ "--i": i }) as CSSProperties
 
+const SLIDE_INTERVAL_MS = 6000
+
 export function Hero() {
+  const { slides } = heroContent
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    const id = setInterval(() => setActive((i) => (i + 1) % slides.length), SLIDE_INTERVAL_MS)
+    return () => clearInterval(id)
+  }, [slides.length])
+
+  const go = (delta: number) => setActive((i) => (i + delta + slides.length) % slides.length)
+
   return (
     <section
       id="home"
       className="relative isolate flex min-h-[90svh] items-center overflow-hidden bg-neutral-950 text-white"
     >
-      <img
-        src={heroContent.image.src}
-        alt={heroContent.image.alt}
-        className="absolute inset-0 -z-20 size-full object-cover"
-      />
+      {slides.map((slide, i) => (
+        <img
+          key={slide.src}
+          src={slide.src}
+          alt={i === active ? slide.alt : ""}
+          aria-hidden={i !== active}
+          className={`absolute inset-0 -z-20 size-full object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
+            i === active ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-neutral-950/75 via-neutral-950/60 to-neutral-950/85" />
+
+      <button
+        type="button"
+        onClick={() => go(-1)}
+        aria-label="Previous slide"
+        className="absolute start-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur transition-colors hover:bg-white/20 sm:start-6"
+      >
+        <ChevronLeft className="size-5" />
+      </button>
+      <button
+        type="button"
+        onClick={() => go(1)}
+        aria-label="Next slide"
+        className="absolute end-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur transition-colors hover:bg-white/20 sm:end-6"
+      >
+        <ChevronRight className="size-5" />
+      </button>
+      <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center gap-2">
+        {slides.map((slide, i) => (
+          <button
+            key={slide.src}
+            type="button"
+            onClick={() => setActive(i)}
+            aria-label={`Show slide ${i + 1}`}
+            aria-current={i === active}
+            className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-amber-300" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
+          />
+        ))}
+      </div>
 
       <div className="mx-auto w-full max-w-7xl px-4 py-32 sm:px-6 sm:py-36 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
