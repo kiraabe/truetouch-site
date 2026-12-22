@@ -3,7 +3,7 @@
 import type { Testimonial } from "@/lib/api"
 
 export const heroContent = {
-  badge: "Recruitment services in Saudi Arabia",
+  badge: "Musaned level: [to confirm]",
   title: "Recruitment made clear,",
   titleAccent: "from request to arrival.",
   description:
@@ -30,10 +30,10 @@ export const homeAboutContent = {
     { title: "A straightforward process", text: "You know which step your request is on and what is needed from you." },
     { title: "Support after arrival", text: "We stay in touch and help resolve questions once work begins." },
   ],
+  experience: { value: "00+", label: "Years experience" },
   stats: [
-    { value: "00+", label: "Years of experience" },
-    { value: "00+", label: "Clients served" },
-    { value: "00+", label: "Recruitments completed" },
+    { value: "00+", label: "Happy clients" },
+    { value: "00+", label: "Workers placed" },
   ],
   cta: { label: "Learn more", href: "/about/" },
 }

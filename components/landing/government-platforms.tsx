@@ -19,26 +19,26 @@ export function GovernmentPlatforms() {
         />
       </Reveal>
 
-      <Stagger className="mt-16 grid gap-4 md:grid-cols-3">
+      <Stagger className="mt-16 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible">
         {governmentContent.platforms.map((platform) => (
-          <Item key={platform.name}>
+          <Item key={platform.name} className="w-64 shrink-0 snap-start md:w-auto">
             <a
               href={platform.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex h-full flex-col rounded-2xl border bg-card p-6 shadow-xs transition-colors hover:bg-muted/30"
+              className="group flex h-full flex-col items-center rounded-2xl border bg-card p-6 text-center shadow-xs transition-colors hover:bg-muted/30"
             >
               {/* White plate keeps official logos legible in dark mode */}
-              <div className="flex h-28 items-center justify-center rounded-xl border bg-white p-4">
+              <div className="flex h-24 w-full items-center justify-center rounded-xl border bg-white p-4">
                 {platform.logo ? (
                   <img src={platform.logo} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
                 ) : (
                   <Landmark className="size-10 text-neutral-500" aria-hidden />
                 )}
               </div>
-              <h3 className="mt-5 text-base font-semibold">{platform.name}</h3>
-              <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{platform.description}</p>
-              <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+              <h3 className="mt-5 text-sm font-semibold">{platform.name}</h3>
+              <p className="mt-2 flex-1 text-xs leading-5 text-muted-foreground">{platform.description}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
                 Visit website
                 <ArrowUpRight className="size-4" />
               </span>

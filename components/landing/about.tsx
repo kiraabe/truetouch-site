@@ -7,28 +7,42 @@ import { buttonVariants } from "@/components/ui/button"
 import { homeAboutContent as about } from "@/lib/home-content"
 
 import { Section } from "./section"
-import { SectionHeading } from "./section-heading"
 import { Item, Reveal, Stagger } from "./motion"
 
 export function About() {
   return (
     <Section id="about" className="scroll-mt-16 border-t py-20 sm:py-24">
-      <Reveal>
-        <SectionHeading eyebrow={about.eyebrow} title={about.title} description={about.intro} />
-      </Reveal>
-
-      <div className="mt-16 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal variant="slideLeft">
-          <img
-            src={about.image.src}
-            alt={about.image.alt}
-            loading="lazy"
-            className="aspect-[4/3] w-full rounded-2xl border object-cover shadow-xs"
-          />
+          <div className="relative">
+            <img
+              src={about.image.src}
+              alt={about.image.alt}
+              loading="lazy"
+              className="aspect-[4/3] w-full rounded-2xl border object-cover shadow-xs"
+            />
+            <div className="absolute start-4 bottom-4 rounded-xl bg-amber-400 px-5 py-3 text-neutral-950 shadow-lg sm:start-6 sm:bottom-6">
+              <p className="text-3xl font-semibold leading-none">{about.experience.value}</p>
+              <p className="mt-1 text-xs font-medium">{about.experience.label}</p>
+            </div>
+          </div>
+
+          <dl className="mt-6 grid grid-cols-2 gap-4">
+            {about.stats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl border bg-card px-6 py-5 text-center shadow-xs">
+                <dd className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">{stat.value}</dd>
+                <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
+              </div>
+            ))}
+          </dl>
         </Reveal>
 
-        <div>
-          <Stagger className="space-y-5">
+        <Reveal>
+          <p className="text-xs font-semibold tracking-[0.2em] text-primary">{about.eyebrow}</p>
+          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{about.title}</h2>
+          <p className="mt-4 text-pretty leading-7 text-muted-foreground">{about.intro}</p>
+
+          <Stagger className="mt-8 space-y-5">
             {about.strengths.map((strength) => (
               <Item key={strength.title} className="flex gap-3">
                 <div className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -46,17 +60,8 @@ export function About() {
             {about.cta.label}
             <ArrowRight className="size-4" />
           </Link>
-        </div>
+        </Reveal>
       </div>
-
-      <dl className="mt-16 grid divide-y overflow-hidden rounded-2xl border bg-muted/20 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        {about.stats.map((stat) => (
-          <div key={stat.label} className="flex flex-col items-center px-6 py-6 text-center">
-            <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">{stat.value}</dd>
-            <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
-          </div>
-        ))}
-      </dl>
     </Section>
   )
 }
