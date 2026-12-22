@@ -2,8 +2,8 @@
 
 export const siteConfig = {
   name: "TrueTouch",
-  tagline: "Your tagline goes here",
-  description: "A short description of the business, shown in the footer and in search results.",
+  tagline: "Recruitment services in Saudi Arabia",
+  description: "Recruitment of domestic and professional workers for households and businesses in Saudi Arabia.",
 
   contact: {
     email: "",

@@ -1,0 +1,51 @@
+"use client"
+
+import { ArrowUpRight, Landmark } from "lucide-react"
+
+import { governmentContent } from "@/lib/home-content"
+
+import { Section } from "./section"
+import { SectionHeading } from "./section-heading"
+import { Item, Reveal, Stagger } from "./motion"
+
+export function GovernmentPlatforms() {
+  return (
+    <Section id="government-platforms" className="border-t py-20 sm:py-24">
+      <Reveal>
+        <SectionHeading
+          eyebrow={governmentContent.eyebrow}
+          title={governmentContent.title}
+          description={governmentContent.description}
+        />
+      </Reveal>
+
+      <Stagger className="mt-16 grid gap-4 md:grid-cols-3">
+        {governmentContent.platforms.map((platform) => (
+          <Item key={platform.name}>
+            <a
+              href={platform.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full flex-col rounded-2xl border bg-card p-6 shadow-xs transition-colors hover:bg-muted/30"
+            >
+              {/* White plate keeps official logos legible in dark mode */}
+              <div className="flex h-28 items-center justify-center rounded-xl border bg-white p-4">
+                {platform.logo ? (
+                  <img src={platform.logo} alt="" loading="lazy" className="max-h-full max-w-full object-contain" />
+                ) : (
+                  <Landmark className="size-10 text-neutral-500" aria-hidden />
+                )}
+              </div>
+              <h3 className="mt-5 text-base font-semibold">{platform.name}</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{platform.description}</p>
+              <span className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                Visit website
+                <ArrowUpRight className="size-4" />
+              </span>
+            </a>
+          </Item>
+        ))}
+      </Stagger>
+    </Section>
+  )
+}
