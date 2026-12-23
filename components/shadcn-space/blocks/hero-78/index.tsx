@@ -133,6 +133,13 @@ const rooms: Room[] = [
   },
 ];
 
-const Hero78Page = () => <Hero78 navData={navData} moments={moments} rooms={rooms} />;
+const Hero78Page = ({ showNavbar = true }: { showNavbar?: boolean }) => (
+  <Hero78
+    navData={navData}
+    moments={moments}
+    rooms={rooms}
+    showNavbar={showNavbar}
+  />
+);
 
 export default Hero78Page;

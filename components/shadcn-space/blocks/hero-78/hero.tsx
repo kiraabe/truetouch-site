@@ -33,9 +33,10 @@ type HeroProps = {
   navData: NavLinkItem[];
   moments: Moment[];
   rooms: Room[];
+  showNavbar?: boolean;
 };
 
-const Hero78 = ({ navData, moments, rooms }: HeroProps) => {
+const Hero78 = ({ navData, moments, rooms, showNavbar = true }: HeroProps) => {
   const reduceMotion = Boolean(useReducedMotion());
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -102,7 +103,9 @@ const Hero78 = ({ navData, moments, rooms }: HeroProps) => {
           </div>
 
           <div className="relative flex min-h-0 flex-1 flex-col">
-            <Navbar navData={navData} onBook={() => bookRoom(roomIndex)} />
+            {showNavbar && (
+              <Navbar navData={navData} onBook={() => bookRoom(roomIndex)} />
+            )}
 
             <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-end gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 lg:px-16">
               <div className="flex min-w-0 flex-col items-start gap-3 md:gap-5">

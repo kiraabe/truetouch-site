@@ -3,7 +3,7 @@ import { BlogLatest } from "@/components/landing/blog-latest"
 import { Faqs } from "@/components/landing/faqs"
 import { Features } from "@/components/landing/features"
 import { GovernmentPlatforms } from "@/components/landing/government-platforms"
-import { Hero } from "@/components/landing/hero"
+import Hero78Page from "@/components/shadcn-space/blocks/hero-78"
 import { Pricing } from "@/components/landing/pricing"
 import { Product } from "@/components/landing/product"
 import { Testimonials } from "@/components/landing/testimonials"
@@ -11,7 +11,7 @@ import { Testimonials } from "@/components/landing/testimonials"
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <Hero78Page showNavbar={false} />
       <About />
       <Product />
       <Features />
