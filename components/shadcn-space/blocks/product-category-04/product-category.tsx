@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { motion, useInView } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowRight, Search } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -124,8 +124,6 @@ const Candidates = () => {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortOption>("name-asc");
   const [selected, setSelected] = useState<CandidateSummary | null>(null);
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const { data, loading } = useApi(loadCandidates);
 
   const live: Candidate[] = (data?.data ?? []).map((c) => ({
@@ -161,7 +159,6 @@ const Candidates = () => {
   return (
     <section
       id="candidates"
-      ref={sectionRef}
       className="scroll-mt-16 border-t py-12 md:py-20 lg:py-24 bg-background overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
@@ -169,7 +166,7 @@ const Candidates = () => {
           <div className="flex flex-col items-center gap-5 text-center w-full">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease }}
               className="space-y-1"
             >
@@ -184,7 +181,7 @@ const Candidates = () => {
             {/* Centered Filters */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1, ease }}
               className="flex min-h-9 flex-wrap justify-center gap-2"
             >
@@ -210,7 +207,7 @@ const Candidates = () => {
             {/* Search and Sort */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15, ease }}
               className="flex w-full max-w-xl flex-col gap-2 sm:flex-row"
             >
@@ -251,7 +248,7 @@ const Candidates = () => {
                 <motion.div
                   key={candidate.id}
                   initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: 0.6,
                     delay: 0.2 + Math.min(index, 4) * 0.1,
@@ -276,7 +273,7 @@ const Candidates = () => {
           {/* Centered Footer Action */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.6, ease }}
           >
             <Link
