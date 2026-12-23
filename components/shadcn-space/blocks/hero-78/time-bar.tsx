@@ -104,10 +104,10 @@ const TimeBar = ({
               </span>
             </span>
             <span className="flex flex-col items-center gap-0.5">
-              <span className="text-sm font-semibold tabular-nums">
+              <span className="text-base font-semibold tabular-nums">
                 {moment.time}
               </span>
-              <span className="truncate text-xs max-md:hidden">
+              <span className="truncate text-sm max-md:hidden">
                 {moment.label}
               </span>
             </span>
