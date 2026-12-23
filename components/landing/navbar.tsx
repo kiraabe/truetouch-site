@@ -160,7 +160,7 @@ export function Navbar() {
           <motion.div {...pressable}>
             <Link
               href="/contact/"
-              className={`${buttonVariants({ size: "sm" })} gap-1.5 !text-white ${overHero ? "bg-white hover:bg-amber-300" : ""}`}
+              className={`${buttonVariants({ size: "sm" })} gap-1.5 ${overHero ? "bg-white !text-neutral-950 hover:bg-amber-300" : "!text-white"}`}
             >
               Contact us
               <ArrowUpRight className="size-4" />
