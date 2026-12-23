@@ -95,7 +95,7 @@ export function Navbar() {
           <img
             src="https://cdn.builder.io/api/v1/image/assets%2Fb0e5761ce98e4213af220a8a8b276961%2F75eaec3f1e394676ba84f7b501b86b2c?format=webp&width=800&height=1200"
             alt={siteConfig.name}
-            className="h-10 w-auto"
+            className="h-14 w-auto"
           />
         </Link>
 
