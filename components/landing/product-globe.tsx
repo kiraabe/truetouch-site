@@ -9,23 +9,38 @@ import { cn } from "@/lib/utils"
 
 const globeSize = 520
 const locations = {
-  riyadh: [24.7136, 46.6753] as [number, number],
-  manila: [14.5995, 120.9842] as [number, number],
-  colombo: [6.9271, 79.8612] as [number, number],
-  nairobi: [-1.2921, 36.8219] as [number, number],
+  ethiopia: [9.03, 38.74] as [number, number],
+  qatar: [25.2854, 51.531] as [number, number],
+  oman: [23.588, 58.3829] as [number, number],
+  saudiArabia: [24.7136, 46.6753] as [number, number],
+  kuwait: [29.3759, 47.9774] as [number, number],
+  jordan: [31.9539, 35.9106] as [number, number],
+  uae: [25.2048, 55.2708] as [number, number],
+  bahrain: [26.2285, 50.586] as [number, number],
+  lebanon: [33.8938, 35.5018] as [number, number],
 }
 
 const markers = [
-  { id: "riyadh", label: "RIYADH", location: locations.riyadh, size: 0.07 },
-  { id: "manila", label: "MANILA", location: locations.manila, size: 0.045 },
-  { id: "colombo", label: "COLOMBO", location: locations.colombo, size: 0.045 },
-  { id: "nairobi", label: "NAIROBI", location: locations.nairobi, size: 0.045 },
+  { id: "ethiopia", label: "ETHIOPIA", location: locations.ethiopia, size: 0.07 },
+  { id: "qatar", label: "QATAR", location: locations.qatar, size: 0.045 },
+  { id: "oman", label: "OMAN", location: locations.oman, size: 0.045 },
+  { id: "saudi-arabia", label: "SAUDI ARABIA", location: locations.saudiArabia, size: 0.045 },
+  { id: "kuwait", label: "KUWAIT", location: locations.kuwait, size: 0.045 },
+  { id: "jordan", label: "JORDAN", location: locations.jordan, size: 0.045 },
+  { id: "uae", label: "UAE", location: locations.uae, size: 0.045 },
+  { id: "bahrain", label: "BAHRAIN", location: locations.bahrain, size: 0.045 },
+  { id: "lebanon", label: "LEBANON", location: locations.lebanon, size: 0.045 },
 ] satisfies (Marker & { id: string; label: string })[]
 
 const arcs = [
-  { id: "riyadh-manila", label: "MANILA", from: locations.riyadh, to: locations.manila },
-  { id: "riyadh-colombo", label: "COLOMBO", from: locations.riyadh, to: locations.colombo },
-  { id: "riyadh-nairobi", label: "NAIROBI", from: locations.riyadh, to: locations.nairobi },
+  { id: "ethiopia-qatar", label: "QATAR", from: locations.ethiopia, to: locations.qatar },
+  { id: "ethiopia-oman", label: "OMAN", from: locations.ethiopia, to: locations.oman },
+  { id: "ethiopia-saudi-arabia", label: "SAUDI ARABIA", from: locations.ethiopia, to: locations.saudiArabia },
+  { id: "ethiopia-kuwait", label: "KUWAIT", from: locations.ethiopia, to: locations.kuwait },
+  { id: "ethiopia-jordan", label: "JORDAN", from: locations.ethiopia, to: locations.jordan },
+  { id: "ethiopia-uae", label: "UAE", from: locations.ethiopia, to: locations.uae },
+  { id: "ethiopia-bahrain", label: "BAHRAIN", from: locations.ethiopia, to: locations.bahrain },
+  { id: "ethiopia-lebanon", label: "LEBANON", from: locations.ethiopia, to: locations.lebanon },
 ] satisfies (Arc & { label: string })[]
 
 const colorPattern = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i
@@ -206,7 +221,7 @@ export function ProductGlobe({ className }: { className?: string }) {
         height={globeSize * 2}
         onPointerDown={onPointerDown}
         onPointerEnter={() => {}}
-        aria-label="Interactive globe showing recruitment connections to Riyadh"
+        aria-label="Interactive globe showing connections from Ethiopia to Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
         role="img"
         className="relative z-10 block size-full cursor-grab touch-none"
         style={{ contain: "layout paint size" }}
