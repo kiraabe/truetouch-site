@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getBlogs, type BlogSummary } from "@/lib/api"
 
-const PAGE_SIZE = 5
+const PAGE_SIZE = Number(process.env.NEXT_PUBLIC_BLOG_PAGE_SIZE ?? 5)
 
 export default function BlogIndexPage() {
   const [posts, setPosts] = React.useState<BlogSummary[]>([])
