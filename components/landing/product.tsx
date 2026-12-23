@@ -22,7 +22,7 @@ export function Product() {
       {/* Section Heading */}
       <Reveal>
         <SectionHeading
-          eyebrow="PRODUCT"
+          eyebrow="OUR SERVICES"
           title="Quality Staffing Solutions You Can Trust"
           description="We specialize in supplying quality manpower to employers across Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon. We source, vet, and place skilled professionals from across Asia and Africa—ensuring reliable, competent staff that meets your exact requirements."
         />
