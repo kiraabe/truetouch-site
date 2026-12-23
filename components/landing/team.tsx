@@ -73,7 +73,7 @@ export function Team() {
           <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-6">
             {teamRoles.map((role) => (
               <article key={role.title}>
-                <div className="relative aspect-[0.95] overflow-hidden rounded-2xl bg-muted">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-muted">
                   <Image
                     src={role.image}
                     alt={role.alt}
