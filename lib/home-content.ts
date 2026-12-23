@@ -23,10 +23,10 @@ export const heroContent = {
 }
 
 export const homeAboutContent = {
-  eyebrow: "ABOUT US",
-  title: "Your recruitment partner in Saudi Arabia",
+  eyebrow: "OUR SERVICES",
+  title: "Quality Staffing Solutions You Can Trust",
   intro:
-    "TrueTouch is a recruitment company serving families and businesses. We help you define who you need, prepare the paperwork and follow your request through to arrival, in line with Saudi regulations.",
+    "We specialize in supplying quality manpower to employers across Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon. We source, vet, and place skilled professionals from across Asia and Africa—ensuring reliable, competent staff that meets your exact requirements.",
   image: { src: "/images/about.jpg", alt: "Man in traditional Saudi dress" },
   strengths: [
     { title: "Candidates matched to your needs", text: "Profiles are shortlisted by profession, experience and nationality." },
