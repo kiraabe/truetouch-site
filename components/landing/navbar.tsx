@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "motion/react"
 import { ArrowUpRight, Menu, X } from "lucide-react"
 
 import { Button, buttonVariants } from "@/components/ui/button"
+import DropdownMenu11 from "@/components/shadcn-space/dropdown-menu/dropdown-menu-11"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { siteConfig } from "@/lib/site-config"
 
@@ -155,6 +156,9 @@ export function Navbar() {
           className="nav-in hidden items-center gap-2 md:flex"
           style={step(2)}
         >
+          <div className="shrink-0">
+            <DropdownMenu11 />
+          </div>
           <ThemeToggle compact />
 
           <motion.div {...pressable}>
@@ -236,9 +240,13 @@ export function Navbar() {
                 })}
               </div>
 
+              <motion.div variants={menuItem} className="mt-2 border-t pt-3">
+                <DropdownMenu11 />
+              </motion.div>
+
               <motion.div
                 variants={menuItem}
-                className="mt-2 flex items-center gap-2 border-t pt-3"
+                className="mt-2 flex items-center gap-2"
               >
                 <ThemeToggle compact />
                 <Link
