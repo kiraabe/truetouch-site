@@ -103,10 +103,10 @@ const BookingBar = ({
         <Popover open={roomOpen} onOpenChange={setRoomOpen}>
           <PopoverTrigger render={<Button variant="ghost" className={segmentTriggerClass} />}>
             <span className="flex min-w-0 items-center gap-3">
-              <BedDouble className="size-5 shrink-0 text-foreground/80" aria-hidden="true" />
+              <BedDouble className="size-6 shrink-0 text-foreground/80" aria-hidden="true" />
               <span className="flex min-w-0 flex-col">
-                <span className="text-xs font-semibold leading-tight text-foreground">Villa &amp; Suite</span>
-                <span className="truncate text-xs leading-tight text-muted-foreground">{room.name}</span>
+                <span className="text-sm font-semibold leading-tight text-foreground">Villa &amp; Suite</span>
+                <span className="truncate text-sm leading-tight text-muted-foreground">{room.name}</span>
               </span>
             </span>
           </PopoverTrigger>
@@ -147,10 +147,10 @@ const BookingBar = ({
         <Popover>
           <PopoverTrigger render={<Button variant="ghost" className={segmentTriggerClass} />}>
             <span className="flex min-w-0 items-center gap-3">
-              <CalendarDays className="size-5 shrink-0 text-foreground/80" aria-hidden="true" />
+              <CalendarDays className="size-6 shrink-0 text-foreground/80" aria-hidden="true" />
               <span className="flex min-w-0 flex-col">
-                <span className="text-xs font-semibold leading-tight text-foreground">Dates</span>
-                <span className="truncate text-xs leading-tight text-muted-foreground">{dateSummary}</span>
+                <span className="text-sm font-semibold leading-tight text-foreground">Dates</span>
+                <span className="truncate text-sm leading-tight text-muted-foreground">{dateSummary}</span>
               </span>
             </span>
           </PopoverTrigger>
@@ -174,10 +174,10 @@ const BookingBar = ({
         <Popover>
           <PopoverTrigger render={<Button variant="ghost" className={segmentTriggerClass} />}>
             <span className="flex min-w-0 items-center gap-3">
-              <Users className="size-5 shrink-0 text-foreground/80" aria-hidden="true" />
+              <Users className="size-6 shrink-0 text-foreground/80" aria-hidden="true" />
               <span className="flex min-w-0 flex-col">
-                <span className="text-xs font-semibold leading-tight text-foreground">Guests</span>
-                <span className="truncate text-xs leading-tight text-muted-foreground">{guestCount} {guestCount === 1 ? "Guest" : "Guests"}</span>
+                <span className="text-sm font-semibold leading-tight text-foreground">Guests</span>
+                <span className="truncate text-sm leading-tight text-muted-foreground">{guestCount} {guestCount === 1 ? "Guest" : "Guests"}</span>
               </span>
             </span>
             <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -222,10 +222,10 @@ const BookingBar = ({
         <Popover open={budgetOpen} onOpenChange={setBudgetOpen}>
           <PopoverTrigger render={<Button variant="ghost" className={segmentTriggerClass} />}>
             <span className="flex min-w-0 items-center gap-3">
-              <Tag className="size-5 shrink-0 text-foreground/80" aria-hidden="true" />
+              <Tag className="size-6 shrink-0 text-foreground/80" aria-hidden="true" />
               <span className="flex min-w-0 flex-col">
-                <span className="text-xs font-semibold leading-tight text-foreground">Budget</span>
-                <span className="truncate text-xs leading-tight text-muted-foreground">{activeBudget.label}</span>
+                <span className="text-sm font-semibold leading-tight text-foreground">Budget</span>
+                <span className="truncate text-sm leading-tight text-muted-foreground">{activeBudget.label}</span>
               </span>
             </span>
             <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -260,7 +260,7 @@ const BookingBar = ({
 
       <Button
         type="submit"
-        className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-7 text-sm font-medium text-neutral-950 hover:bg-[#A9C731]/80"
+        className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-7 text-base font-medium text-neutral-950 hover:bg-[#A9C731]/80"
       >
         <Search className="size-4" aria-hidden="true" />
         Search Stays
