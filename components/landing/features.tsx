@@ -1,16 +1,18 @@
 "use client"
 
+import { ArrowUpRight, Baby, Building2, ChefHat, HardHat, HeartPulse, House } from "lucide-react"
+
 import { Section } from "./section"
 import { SectionHeading } from "./section-heading"
 import { Item, Reveal, Stagger } from "./motion"
 
 const features = [
-  { image: "/images/industry-domestic.jpg", title: "Domestic Helpers & Housekeeping" },
-  { image: "/images/industry-childcare.jpg", title: "Childcare & Caregiving" },
-  { image: "/images/industry-culinary.jpg", title: "Culinary Professionals" },
-  { image: "/images/industry-skilled.jpg", title: "Skilled & Semi-Skilled Workers" },
-  { image: "/images/industry-healthcare.jpg", title: "Healthcare & Elderly Care" },
-  { image: "/images/industry-commercial.jpg", title: "Commercial Services" },
+  { image: "/images/industry-domestic.jpg", title: "Domestic Helpers & Housekeeping", icon: House },
+  { image: "/images/industry-childcare.jpg", title: "Childcare & Caregiving", icon: Baby },
+  { image: "/images/industry-culinary.jpg", title: "Culinary Professionals", icon: ChefHat },
+  { image: "/images/industry-skilled.jpg", title: "Skilled & Semi-Skilled Workers", icon: HardHat },
+  { image: "/images/industry-healthcare.jpg", title: "Healthcare & Elderly Care", icon: HeartPulse },
+  { image: "/images/industry-commercial.jpg", title: "Commercial Services", icon: Building2 },
 ]
 
 export function Features() {
@@ -28,32 +30,33 @@ export function Features() {
       {/* Feature Grid */}
       <Stagger
         delay={0.05}
-        className="mt-14 grid overflow-hidden rounded-2xl border bg-background sm:grid-cols-2 lg:grid-cols-3"
+        className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {features.map((feature) => (
-          <Item
-            key={feature.title}
-            className="
-              border-b border-r
-              p-6
-              transition-colors
-              hover:bg-muted/30
-              sm:p-7
+        {features.map((feature) => {
+          const Icon = feature.icon
 
-              sm:[&:nth-child(2n)]:border-r-0
-              sm:[&:nth-last-child(-n+2)]:border-b-0
-
-              lg:[&:nth-child(2n)]:border-r
-              lg:[&:nth-child(3n)]:border-r-0
-              lg:[&:nth-last-child(-n+3)]:border-b-0
-            "
-          >
-            <div className="flex size-11 items-center justify-center rounded-lg border border-border p-0.5 shadow">
-              <img src={feature.image} alt={feature.title} loading="lazy" className="size-full rounded-md object-cover" />
-            </div>
-            <h3 className="mt-4 text-sm font-semibold">{feature.title}</h3>
-          </Item>
-        ))}
+          return (
+            <Item key={feature.title} className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-sm">
+              <img
+                src={feature.image}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+                <div className="flex min-w-0 items-center gap-3 text-white">
+                  <Icon aria-hidden="true" className="size-5 shrink-0" />
+                  <h3 className="text-base font-semibold leading-snug sm:text-lg">{feature.title}</h3>
+                </div>
+                <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/10 text-white backdrop-blur-sm transition-colors group-hover:bg-white group-hover:text-slate-950">
+                  <ArrowUpRight className="size-4" />
+                </span>
+              </div>
+            </Item>
+          )
+        })}
       </Stagger>
     </Section>
   )
