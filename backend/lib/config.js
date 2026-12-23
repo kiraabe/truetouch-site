@@ -16,7 +16,7 @@ const trustProxy = process.env.TRUST_PROXY;
 module.exports = {
   nodeEnv,
   isProd: nodeEnv === 'production',
-  port: Number(process.env.PORT) || 5000,
+  port: Number(process.env.PORT) || 5001,
   databaseUrl: process.env.DATABASE_URL || '',
   fileServerUrl,
   imageMode: process.env.IMAGE_MODE || '',

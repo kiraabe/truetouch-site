@@ -22,7 +22,7 @@ const sharedConfig: NextConfig = {
 
 export default function config(phase: string): NextConfig {
   if (phase === PHASE_DEVELOPMENT_SERVER) {
-    const apiProxyTarget = process.env.API_PROXY_TARGET?.trim() || "http://localhost:5000"
+    const apiProxyTarget = process.env.API_PROXY_TARGET?.trim() || "http://localhost:5001"
     return {
       ...sharedConfig,
       async rewrites() {
