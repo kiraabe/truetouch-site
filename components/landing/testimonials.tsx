@@ -48,12 +48,6 @@ export function Testimonials() {
   const isSample = !loading && live.length === 0
   const items = isSample ? sampleTestimonials : live
 
-  const average = isSample ? "0.0" : (items.reduce((sum, t) => sum + t.rating, 0) / (items.length || 1)).toFixed(1)
-  const stats = [
-    { value: `${average} / 5`, label: "Average rating" },
-    { value: isSample ? "00" : String(items.length), label: "Customer reviews" },
-  ]
-
   const scroll = (direction: 1 | -1) => {
     const el = track.current
     if (el) el.scrollBy({ left: direction * el.clientWidth, behavior: "smooth" })
@@ -120,16 +114,6 @@ export function Testimonials() {
         </Reveal>
       )}
 
-      {!loading && (
-        <dl className="mt-6 grid divide-y overflow-hidden rounded-2xl border bg-muted/20 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col items-center px-6 py-6 text-center">
-              <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">{stat.value}</dd>
-              <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
-            </div>
-          ))}
-        </dl>
-      )}
     </Section>
   )
 }
