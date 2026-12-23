@@ -1,6 +1,7 @@
 // Tiny fetch wrapper for the TrueTouch backend.
 
-const BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/+$/, "")
+const configuredApiUrl = (process.env.NEXT_PUBLIC_API_URL ?? process.env.VITE_API_BASE_URL ?? "").trim().replace(/\/+$/, "")
+const BASE_URL = configuredApiUrl.endsWith("/api") ? configuredApiUrl.slice(0, -4) : configuredApiUrl
 
 export class ApiError extends Error {
   status: number
@@ -22,7 +23,7 @@ interface RequestOptions extends Omit<RequestInit, "body"> {
 
 export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T> {
   if (!BASE_URL && process.env.NODE_ENV !== "production") {
-    console.warn("[api] NEXT_PUBLIC_API_URL is not set; requests go to this site's own origin.")
+    console.warn("[api] No API URL is set; requests go to this site's own origin.")
   }
 
   const { body, timeoutMs = 15000, headers, ...init } = options
