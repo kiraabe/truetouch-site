@@ -1,5 +1,6 @@
 import { About } from "@/components/landing/about"
 import { BlogLatest } from "@/components/landing/blog-latest"
+import { ContactSection } from "@/components/landing/contact-section"
 import { Faqs } from "@/components/landing/faqs"
 import { Features } from "@/components/landing/features"
 import { GovernmentPlatforms } from "@/components/landing/government-platforms"
@@ -22,6 +23,7 @@ export default function HomePage() {
       <Faqs />
       <GovernmentPlatforms />
       <BlogLatest />     {/* data from the admin: latest blog posts */}
+      <ContactSection />
     </>
   )
 }
