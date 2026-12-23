@@ -11,7 +11,7 @@ import {
   FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa"
-import { ArrowUp } from "lucide-react"
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react"
 
 import { siteConfig } from "@/lib/site-config"
 
@@ -77,29 +77,6 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
               {siteConfig.description}
             </p>
-
-            {/* Social Links (configured in lib/site-config.ts) */}
-            <Stagger
-              delay={0.05}
-              className="mt-6 flex flex-wrap gap-1.5"
-            >
-              {siteConfig.socials.map(({ icon, label, href }) => {
-                const Icon = socialIcons[icon]
-                return (
-                <Item key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                    className="flex size-9 items-center justify-center rounded-lg border bg-card text-muted-foreground transition-all hover:border-foreground/30 hover:text-foreground active:scale-95"
-                  >
-                    <Icon className="size-4" />
-                  </a>
-                </Item>
-                )
-              })}
-            </Stagger>
           </Reveal>
 
           {/* Navigation */}
@@ -129,6 +106,65 @@ export function Footer() {
                 </div>
               </Item>
             ))}
+
+            <Item>
+              <div>
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
+                  Contact Details
+                </h4>
+
+                <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+                  {siteConfig.contact.address && (
+                    <li className="flex items-start gap-2.5">
+                      <MapPin className="mt-0.5 size-4 shrink-0" />
+                      <span>{siteConfig.contact.address}</span>
+                    </li>
+                  )}
+                  {siteConfig.contact.email && (
+                    <li className="flex items-start gap-2.5">
+                      <Mail className="mt-0.5 size-4 shrink-0" />
+                      <a
+                        href={`mailto:${siteConfig.contact.email}`}
+                        className="break-all transition-colors hover:text-foreground"
+                      >
+                        {siteConfig.contact.email}
+                      </a>
+                    </li>
+                  )}
+                  {siteConfig.contact.phone && (
+                    <li className="flex items-start gap-2.5">
+                      <Phone className="mt-0.5 size-4 shrink-0" />
+                      <a
+                        href={`tel:${siteConfig.contact.phone}`}
+                        className="transition-colors hover:text-foreground"
+                      >
+                        {siteConfig.contact.phone}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+
+                {siteConfig.socials.length > 0 && (
+                  <div className="mt-6 flex flex-wrap gap-1.5">
+                    {siteConfig.socials.map(({ icon, label, href }) => {
+                      const Icon = socialIcons[icon]
+                      return (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={label}
+                          className="flex size-9 items-center justify-center rounded-lg border bg-card text-muted-foreground transition-all hover:border-foreground/30 hover:text-foreground active:scale-95"
+                        >
+                          <Icon className="size-4" />
+                        </a>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            </Item>
           </Stagger>
         </div>
 
