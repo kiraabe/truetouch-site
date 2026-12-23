@@ -21,7 +21,7 @@ export function About() {
               loading="lazy"
               className="aspect-[3/2] w-full rounded-2xl border object-cover shadow-xs"
             />
-            <div className="absolute -bottom-7 start-4 flex items-center gap-3 rounded-2xl bg-amber-400 px-6 py-5 text-neutral-950 shadow-lg sm:start-6 sm:gap-4 sm:px-8 sm:py-6">
+            <div className="absolute -bottom-7 start-4 flex items-center gap-3 rounded-2xl bg-[#A9C731] px-6 py-5 text-neutral-950 shadow-lg sm:start-6 sm:gap-4 sm:px-8 sm:py-6">
               <p className="text-4xl font-bold leading-none sm:text-5xl">{about.experience.value}</p>
               <p className="text-sm font-semibold">{about.experience.label}</p>
             </div>

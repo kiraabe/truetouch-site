@@ -84,7 +84,7 @@ export function Testimonials() {
                 className="flex shrink-0 basis-full snap-start flex-col justify-between rounded-2xl border bg-card p-6 md:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]"
               >
                 <div className="flex items-center justify-between">
-                  <div className="text-amber-500">
+                  <div className="text-[#A9C731]">
                     <Stars rating={t.rating} className="size-4" />
                   </div>
                   <Quote className="size-6 text-muted-foreground/30" />

@@ -22,8 +22,8 @@ const stars = [
 
 const places = [0.1, 0.3, 0.5, 0.7, 0.88];
 const orbs = [
-  { icon: Sunrise, color: "text-amber-300" },
-  { icon: Sun, color: "text-amber-300" },
+  { icon: Sunrise, color: "text-[#A9C731]" },
+  { icon: Sun, color: "text-[#A9C731]" },
   { icon: CloudSun, color: "text-orange-400" },
   { icon: Sunset, color: "text-red-500" },
   { icon: MoonStar, color: "text-sky-400" },

@@ -13,7 +13,7 @@ const IconBadge = ({ icon: Icon, className }: IconBadgeProps) => (
   <span
     aria-hidden="true"
     className={cn(
-      "flex size-8 shrink-0 items-center justify-center rounded-full bg-amber-300 text-neutral-950 transition-colors",
+      "flex size-8 shrink-0 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950 transition-colors",
       className,
     )}
   >

@@ -260,7 +260,7 @@ const BookingBar = ({
 
       <Button
         type="submit"
-        className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-amber-300 px-7 text-sm font-medium text-neutral-950 hover:bg-amber-200"
+        className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-7 text-sm font-medium text-neutral-950 hover:bg-[#A9C731]/80"
       >
         <Search className="size-4" aria-hidden="true" />
         Search Stays
@@ -279,7 +279,7 @@ const BookingBar = ({
       <div className="hidden flex-col md:flex">
         <div
           className={cn(
-            "flex items-center rounded-full bg-background p-2 text-foreground shadow-2xl ring-0 ring-amber-300 transition-shadow duration-500",
+            "flex items-center rounded-full bg-background p-2 text-foreground shadow-2xl ring-0 ring-[#A9C731] transition-shadow duration-500",
             isHighlighted && "ring-4",
           )}
         >

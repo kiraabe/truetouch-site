@@ -63,9 +63,9 @@ const Navbar = ({ navData, onBook }: NavbarProps) => {
         <div className="flex items-center gap-1">
           <Button
             onClick={onBook}
-            className="group h-auto cursor-pointer gap-2 rounded-full bg-white py-1 pr-5 pl-1 text-neutral-950 hover:bg-amber-300"
+            className="group h-auto cursor-pointer gap-2 rounded-full bg-white py-1 pr-5 pl-1 text-neutral-950 hover:bg-[#A9C731]"
           >
-            <span className="flex size-8 items-center justify-center rounded-full bg-amber-300 transition-colors group-hover:bg-white">
+            <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] transition-colors group-hover:bg-white">
               <motion.span
                 animate={{ rotate: [0, -20, 16, -12, 8, -4, 0] }}
                 transition={{ duration: 1, repeat: Infinity, repeatDelay: 2.5 }}

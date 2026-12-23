@@ -93,7 +93,7 @@ export function Navbar() {
         >
           <div className={[
             "flex size-9 items-center justify-center rounded-xl text-sm font-semibold shadow-sm",
-            overHero ? "bg-amber-300 text-neutral-950" : "bg-foreground text-background",
+            overHero ? "bg-[#A9C731] text-neutral-950" : "bg-foreground text-background",
           ].join(" ")}>
             {siteConfig.name.charAt(0)}
           </div>
@@ -160,7 +160,7 @@ export function Navbar() {
           <motion.div {...pressable}>
             <Link
               href="/contact/"
-              className={`${buttonVariants({ size: "sm" })} gap-1.5 ${overHero ? "bg-white !text-neutral-950 hover:bg-amber-300" : "!text-white"}`}
+              className={`${buttonVariants({ size: "sm" })} gap-1.5 ${overHero ? "bg-white !text-neutral-950 hover:bg-[#A9C731]" : "!text-white"}`}
             >
               Contact us
               <ArrowUpRight className="size-4" />

@@ -101,7 +101,7 @@ export function Hero() {
             }}
             aria-label={`Show slide ${i + 1}`}
             aria-current={i === active}
-            className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-amber-300" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
+            className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-[#A9C731]" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
           />
         ))}
       </div>
@@ -110,7 +110,7 @@ export function Hero() {
         <div className="mx-auto max-w-4xl text-center">
           <div className="hero-in" style={step(0)}>
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium backdrop-blur">
-              <Star className="size-3.5 fill-amber-400 text-amber-400" />
+              <Star className="size-3.5 fill-[#A9C731] text-[#A9C731]" />
               {heroContent.badge}
             </span>
           </div>
@@ -121,7 +121,7 @@ export function Hero() {
           >
             {heroContent.title}
             <br />
-            <span className="text-amber-300">{heroContent.titleAccent}</span>
+            <span className="text-[#A9C731]">{heroContent.titleAccent}</span>
           </h1>
 
           <p
@@ -162,7 +162,7 @@ export function Hero() {
                 key={item}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/85"
               >
-                <CheckCircle2 className="size-3.5 text-amber-300" />
+                <CheckCircle2 className="size-3.5 text-[#A9C731]" />
                 {item}
               </li>
             ))}
