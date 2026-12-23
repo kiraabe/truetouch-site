@@ -13,7 +13,13 @@ export const siteConfig = {
   },
 
   // Footer social icons. Keys: facebook, instagram, linkedin, twitter, youtube, telegram, whatsapp, tiktok
-  socials: [] as { label: string; href: string; icon: "facebook" | "instagram" | "linkedin" | "twitter" | "youtube" | "telegram" | "whatsapp" | "tiktok" }[],
+  socials: [
+    { label: "Facebook", href: "#", icon: "facebook" },
+    { label: "Instagram", href: "#", icon: "instagram" },
+    { label: "LinkedIn", href: "#", icon: "linkedin" },
+    { label: "TikTok", href: "#", icon: "tiktok" },
+    { label: "YouTube", href: "#", icon: "youtube" },
+  ] as { label: string; href: string; icon: "facebook" | "instagram" | "linkedin" | "twitter" | "youtube" | "telegram" | "whatsapp" | "tiktok" }[],
 }
 
 // Content of the /about page.
