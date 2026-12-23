@@ -30,44 +30,53 @@ const sortOptions: { value: SortOption; label: string }[] = [
   { value: "profession-asc", label: "Profession (A–Z)" },
 ];
 
-// Role examples shown when no live profiles are available; deliberately not real people.
-const sampleCandidates: Candidate[] = [
+// Placeholder profiles shown when no live candidates are available; not real people.
+const placeholderSummaries: CandidateSummary[] = [
   {
     id: "sample-1",
-    name: "Household Worker",
+    full_name: "Placeholder Candidate 1",
     profession: "Household",
-    detail: "Sample profile",
-    image: "/images/industry-domestic.jpg",
+    nationality: "Filipino",
+    profile_picture_url: "/images/industry-domestic.jpg",
   },
   {
     id: "sample-2",
-    name: "Caregiver",
+    full_name: "Placeholder Candidate 2",
     profession: "Childcare",
-    detail: "Sample profile",
-    image: "/images/industry-childcare.jpg",
+    nationality: "Kenyan",
+    profile_picture_url: "/images/industry-childcare.jpg",
   },
   {
     id: "sample-3",
-    name: "Chef",
+    full_name: "Placeholder Candidate 3",
     profession: "Culinary",
-    detail: "Sample profile",
-    image: "/images/industry-culinary.jpg",
+    nationality: "Indonesian",
+    profile_picture_url: "/images/industry-culinary.jpg",
   },
   {
     id: "sample-4",
-    name: "Nurse",
+    full_name: "Placeholder Candidate 4",
     profession: "Healthcare",
-    detail: "Sample profile",
-    image: "/images/industry-healthcare.jpg",
+    nationality: "Indian",
+    profile_picture_url: "/images/industry-healthcare.jpg",
   },
   {
     id: "sample-5",
-    name: "Skilled Technician",
+    full_name: "Placeholder Candidate 5",
     profession: "Skilled Work",
-    detail: "Sample profile",
-    image: "/images/industry-skilled.jpg",
+    nationality: "Nepali",
+    profile_picture_url: "/images/industry-skilled.jpg",
   },
 ];
+
+const sampleCandidates: Candidate[] = placeholderSummaries.map((s) => ({
+  id: s.id,
+  name: s.full_name,
+  profession: s.profession ?? "",
+  detail: [s.profession, s.nationality].filter(Boolean).join(" · "),
+  image: s.profile_picture_url,
+  source: s,
+}));
 
 const ALL = "All";
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
