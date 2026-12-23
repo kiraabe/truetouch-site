@@ -21,17 +21,17 @@ export function About() {
               loading="lazy"
               className="aspect-[4/3] w-full rounded-2xl border object-cover shadow-xs"
             />
-            <div className="absolute start-4 bottom-4 rounded-xl bg-amber-400 px-5 py-3 text-neutral-950 shadow-lg sm:start-6 sm:bottom-6">
-              <p className="text-3xl font-semibold leading-none">{about.experience.value}</p>
-              <p className="mt-1 text-xs font-medium">{about.experience.label}</p>
+            <div className="absolute -bottom-7 start-4 flex items-center gap-3 rounded-2xl bg-amber-400 px-6 py-5 text-neutral-950 shadow-lg sm:start-6 sm:gap-4 sm:px-8 sm:py-6">
+              <p className="text-4xl font-bold leading-none sm:text-5xl">{about.experience.value}</p>
+              <p className="text-sm font-semibold">{about.experience.label}</p>
             </div>
           </div>
 
-          <dl className="mt-6 grid grid-cols-2 gap-4">
+          <dl className="mt-10 grid grid-cols-2 gap-4">
             {about.stats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border bg-card px-6 py-5 text-center shadow-xs">
-                <dd className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">{stat.value}</dd>
-                <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
+              <div key={stat.label} className="rounded-2xl border bg-card px-4 py-8 text-center shadow-xs sm:px-6">
+                <dd className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">{stat.value}</dd>
+                <dt className="mt-3 text-sm text-muted-foreground">{stat.label}</dt>
               </div>
             ))}
           </dl>
