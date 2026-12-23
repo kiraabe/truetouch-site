@@ -78,8 +78,8 @@ export function Navbar() {
         className={[
           "mx-auto flex max-w-7xl items-center justify-between transition-colors",
           overHero
-            ? "mt-3 h-14 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
-            : "h-16 px-4 sm:px-6 lg:px-8",
+            ? "mt-3 h-20 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
+            : "h-20 px-4 sm:px-6 lg:px-8",
         ].join(" ")}
       >
         {/* Logo */}
@@ -95,7 +95,7 @@ export function Navbar() {
           <img
             src="https://cdn.builder.io/api/v1/image/assets%2Fb0e5761ce98e4213af220a8a8b276961%2F75eaec3f1e394676ba84f7b501b86b2c?format=webp&width=800&height=1200"
             alt={siteConfig.name}
-            className="h-14 w-auto"
+            className="h-16 w-auto"
           />
         </Link>
 
