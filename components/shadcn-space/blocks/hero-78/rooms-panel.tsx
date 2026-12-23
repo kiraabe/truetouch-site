@@ -32,7 +32,7 @@ const RoomsPanel = ({ panelRef, rooms, onBook }: RoomsPanelProps) => {
       <div className="pointer-events-none sticky top-0 flex h-svh min-h-160 flex-col justify-end">
         <div className="pointer-events-auto flex flex-col gap-5 rounded-t-3xl bg-background py-6 text-foreground md:mx-4 md:gap-8 md:py-10">
           <div className="mx-auto flex w-full max-w-336 flex-wrap items-end justify-between gap-3 px-4 md:px-8 lg:px-12">
-            <h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
+            <h2 className="text-balance text-3xl font-semibold uppercase tracking-[-0.035em] sm:text-4xl lg:text-5xl">
               Stay Close to the Water
             </h2>
             <a
