@@ -77,6 +77,26 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
               {siteConfig.description}
             </p>
+
+            {siteConfig.socials.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-1.5">
+                {siteConfig.socials.map(({ icon, label, href }) => {
+                  const Icon = socialIcons[icon]
+                  return (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={label}
+                      className="flex size-9 items-center justify-center rounded-lg border bg-card text-muted-foreground transition-all hover:border-foreground/30 hover:text-foreground active:scale-95"
+                    >
+                      <Icon className="size-4" />
+                    </a>
+                  )
+                })}
+              </div>
+            )}
           </Reveal>
 
           {/* Navigation */}
@@ -143,26 +163,6 @@ export function Footer() {
                     </li>
                   )}
                 </ul>
-
-                {siteConfig.socials.length > 0 && (
-                  <div className="mt-6 flex flex-wrap gap-1.5">
-                    {siteConfig.socials.map(({ icon, label, href }) => {
-                      const Icon = socialIcons[icon]
-                      return (
-                        <a
-                          key={label}
-                          href={href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={label}
-                          className="flex size-9 items-center justify-center rounded-lg border bg-card text-muted-foreground transition-all hover:border-foreground/30 hover:text-foreground active:scale-95"
-                        >
-                          <Icon className="size-4" />
-                        </a>
-                      )
-                    })}
-                  </div>
-                )}
               </div>
             </Item>
           </Stagger>
