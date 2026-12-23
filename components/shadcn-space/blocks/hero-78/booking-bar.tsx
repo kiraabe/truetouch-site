@@ -260,9 +260,9 @@ const BookingBar = ({
 
       <Button
         type="submit"
-        className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-7 text-base font-medium text-neutral-950 hover:bg-[#A9C731]/80"
+        className="h-16 shrink-0 cursor-pointer gap-2.5 rounded-full bg-[#A9C731] px-9 text-lg font-medium text-neutral-950 hover:bg-[#A9C731]/80"
       >
-        <Search className="size-4" aria-hidden="true" />
+        <Search className="size-5" aria-hidden="true" />
         Search Stays
       </Button>
     </form>
