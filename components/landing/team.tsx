@@ -32,7 +32,7 @@ export function Team() {
   return (
     <Section id="team" className="border-t py-20 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
-        <Reveal className="flex h-full flex-col justify-between gap-10">
+        <Reveal className="flex flex-col gap-8">
           <div>
             <p className="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <span className="size-1.5 rounded-full bg-primary" />
