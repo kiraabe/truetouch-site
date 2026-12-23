@@ -65,13 +65,11 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-2.5"
             >
-              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
-                {siteConfig.name.charAt(0)}
-              </span>
-
-              <span className="text-lg font-bold tracking-tight">
-                {siteConfig.name}
-              </span>
+              <img
+                src="https://cdn.builder.io/api/v1/image/assets%2Fb0e5761ce98e4213af220a8a8b276961%2F75eaec3f1e394676ba84f7b501b86b2c?format=webp&width=800&height=1200"
+                alt={siteConfig.name}
+                className="h-10 w-auto"
+              />
             </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">

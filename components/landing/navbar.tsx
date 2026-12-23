@@ -92,16 +92,11 @@ export function Navbar() {
           ].filter(Boolean).join(" ")}
           style={step(0)}
         >
-          <div className={[
-            "flex size-9 items-center justify-center rounded-xl text-sm font-semibold shadow-sm",
-            overHero ? "bg-[#A9C731] text-neutral-950" : "bg-foreground text-background",
-          ].join(" ")}>
-            {siteConfig.name.charAt(0)}
-          </div>
-
-          <span className="text-lg font-semibold tracking-tight">
-            {siteConfig.name}
-          </span>
+          <img
+            src="https://cdn.builder.io/api/v1/image/assets%2Fb0e5761ce98e4213af220a8a8b276961%2F75eaec3f1e394676ba84f7b501b86b2c?format=webp&width=800&height=1200"
+            alt={siteConfig.name}
+            className="h-10 w-auto"
+          />
         </Link>
 
         {/* Desktop Navigation */}
