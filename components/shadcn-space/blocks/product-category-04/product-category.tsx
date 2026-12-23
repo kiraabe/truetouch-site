@@ -179,7 +179,7 @@ const Candidates = () => {
               transition={{ duration: 0.5, ease }}
               className="space-y-1"
             >
-              <h2 className="text-3xl font-medium text-foreground">
+              <h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
                 Meet our Candidates
               </h2>
               <p className="text-muted-foreground">

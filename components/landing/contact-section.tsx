@@ -140,7 +140,7 @@ export function ContactSection() {
                 <span aria-hidden="true" className="size-2 rounded-full bg-blue-500" />
                 Contact
               </span>
-              <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl lg:text-7xl lg:leading-none">
+              <h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
                 <span className="block">Every message</span>
                 <span className="relative isolate mt-2 inline-block px-3 text-white">
                   <motion.span

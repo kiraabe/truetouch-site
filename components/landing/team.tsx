@@ -34,11 +34,8 @@ export function Team() {
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
         <Reveal className="flex flex-col gap-16 sm:gap-20">
           <div>
-            <p className="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-primary" />
-              Our team
-            </p>
-            <h2 className="max-w-lg text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+            <p className="mb-4 text-sm font-medium text-primary">Our team</p>
+            <h2 className="max-w-lg text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
               Meet the people behind your recruitment journey.
             </h2>
           </div>
