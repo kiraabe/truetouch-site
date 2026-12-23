@@ -9,7 +9,9 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { getCandidates } from "@/lib/api";
+import type { CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { CandidateProfileDialog } from "./candidate-profile-dialog";
 
 interface Candidate {
   id: string;
@@ -17,6 +19,7 @@ interface Candidate {
   profession: string;
   detail: string;
   image: string;
+  source?: CandidateSummary;
 }
 
 type SortOption = "name-asc" | "name-desc" | "profession-asc";
@@ -70,10 +73,57 @@ const ALL = "All";
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 const loadCandidates = () => getCandidates({ limit: 12 });
 
+const CandidateCardButton = ({
+  candidate,
+  onSelect,
+}: {
+  candidate: Candidate;
+  onSelect: (source: CandidateSummary) => void;
+}) => {
+  const content = (
+    <>
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={candidate.image}
+          alt={candidate.name}
+          loading="lazy"
+          className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
+        />
+      </div>
+      <div className="text-center">
+        <p className="text-base font-medium text-foreground">
+          {candidate.name}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          {candidate.detail}
+        </p>
+      </div>
+    </>
+  );
+
+  if (!candidate.source) {
+    return <div className="flex flex-col items-center gap-4">{content}</div>;
+  }
+
+  const source = candidate.source;
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(source)}
+      aria-label={`View ${candidate.name} profile`}
+      className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {content}
+    </button>
+  );
+};
+
 const Candidates = () => {
   const [activeFilter, setActiveFilter] = useState(ALL);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortOption>("name-asc");
+  const [selected, setSelected] = useState<CandidateSummary | null>(null);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const { data, loading } = useApi(loadCandidates);
@@ -84,6 +134,7 @@ const Candidates = () => {
     profession: c.profession?.trim() ?? "",
     detail: [c.profession, c.nationality].filter(Boolean).join(" · "),
     image: c.profile_picture_url,
+    source: c,
   }));
   const candidates = loading ? [] : live.length ? live : sampleCandidates;
   const filters = [
@@ -206,25 +257,12 @@ const Candidates = () => {
                     delay: 0.2 + Math.min(index, 4) * 0.1,
                     ease,
                   }}
-                  className="group flex flex-col items-center gap-4"
+                  className="group"
                 >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={candidate.image}
-                      alt={candidate.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-all duration-500 group-hover:scale-102"
-                    />
-                  </div>
-                  <div className="text-center">
-                    <p className="text-base font-medium text-foreground">
-                      {candidate.name}
-                    </p>
-                    <p className="text-sm text-muted-foreground">
-                      {candidate.detail}
-                    </p>
-                  </div>
+                  <CandidateCardButton
+                    candidate={candidate}
+                    onSelect={setSelected}
+                  />
                 </motion.div>
               ))}
             </div>
@@ -254,6 +292,10 @@ const Candidates = () => {
           </motion.div>
         </div>
       </div>
+      <CandidateProfileDialog
+        candidate={selected}
+        onClose={() => setSelected(null)}
+      />
     </section>
   );
 };

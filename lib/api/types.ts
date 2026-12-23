@@ -68,3 +68,17 @@ export interface CandidateSummary {
   nationality: string | null
   profile_picture_url: string
 }
+
+export interface CandidateProfile extends CandidateSummary {
+  location: string | null
+  preferred_work_country: string | null
+  gender: string | null
+  age: number | null
+  status: string
+  skills: string[]
+  education_level: string | null
+  languages: string[]
+  city: string | null
+  country: string | null
+  cv_url: string | null
+}

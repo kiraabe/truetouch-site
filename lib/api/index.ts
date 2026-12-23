@@ -2,6 +2,7 @@ import { apiFetch } from "./client"
 import type {
   BlogPost,
   BlogSummary,
+  CandidateProfile,
   CandidateSummary,
   ContactPayload,
   ContactResponse,
@@ -35,3 +36,6 @@ export const submitContact = (payload: ContactPayload) =>
 
 export const getCandidates = (params: { limit?: number } = {}) =>
   apiFetch<Paginated<CandidateSummary>>(`/api/candidates${params.limit ? `?limit=${params.limit}` : ""}`)
+
+export const getCandidate = (id: string) =>
+  apiFetch<CandidateProfile>(`/api/candidates/${encodeURIComponent(id)}`)
