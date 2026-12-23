@@ -246,7 +246,7 @@ export function Navbar() {
                   onClick={closeMobileMenu}
                   className={`${buttonVariants({ size: "default" })} flex-1 gap-1.5`}
                 >
-                  Contact us
+                  Contact Us
                   <ArrowUpRight className="size-4" />
                 </Link>
               </motion.div>

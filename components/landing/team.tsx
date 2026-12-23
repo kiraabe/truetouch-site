@@ -36,7 +36,7 @@ export function Team() {
         <Reveal className="flex flex-col gap-16 sm:gap-20">
           <SectionHeading
             align="left"
-            eyebrow="Our team"
+            eyebrow="Our Team"
             title="Meet the People Behind Your Recruitment Journey."
           />
 

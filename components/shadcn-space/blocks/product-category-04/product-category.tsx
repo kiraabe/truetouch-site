@@ -175,7 +175,7 @@ const Candidates = () => {
         <div className="flex flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-5 text-center w-full">
             <SectionHeading
-              eyebrow="Available candidates"
+              eyebrow="Available Candidates"
               title="Meet Our Candidates"
               description="Browse by profession, then tell us who you need."
             />
