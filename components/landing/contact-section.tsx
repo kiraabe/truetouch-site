@@ -136,7 +136,7 @@ export function ContactSection() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               align="left"
-              eyebrow="Contact Us"
+              eyebrow="CONTACT US"
               title="Every Message Starts With Hello."
             />
             <p className={`max-w-80 text-sm lg:text-base ${muted}`}>
