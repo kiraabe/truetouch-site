@@ -34,6 +34,8 @@ type Region = {
   languages: Language[];
 };
 
+const ENABLED_LANGUAGE_CODES = ["EN", "AR", "AM"];
+
 const POPULAR: Language[] = [
   { code: "EN", name: "English", native: "English", greeting: "Hello" },
   { code: "ES", name: "Spanish", native: "Español", greeting: "Hola" },
@@ -94,7 +96,7 @@ const LanguageItem = ({
   >
     <DropdownMenuRadioItem
       value={item.code}
-      disabled={item.code !== "EN"}
+      disabled={!ENABLED_LANGUAGE_CODES.includes(item.code)}
       className={itemClass}
     >
       <motion.span
@@ -114,7 +116,7 @@ const LanguageItem = ({
           {item.name}
         </span>
       </span>
-      {item.code !== "EN" ? (
+      {!ENABLED_LANGUAGE_CODES.includes(item.code) ? (
         <Badge variant="outline" className="mr-5 shrink-0">
           Coming soon
         </Badge>
