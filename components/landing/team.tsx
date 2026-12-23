@@ -32,7 +32,7 @@ export function Team() {
   return (
     <Section id="team" className="border-t py-20 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
-        <Reveal className="flex flex-col gap-20 sm:gap-24">
+        <Reveal className="flex flex-col gap-16 sm:gap-20">
           <div>
             <p className="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <span className="size-1.5 rounded-full bg-primary" />
@@ -56,8 +56,8 @@ export function Team() {
               We help families and businesses understand each step, with clear answers from the first enquiry through to arrival.
             </p>
             <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-background px-4 py-3">
-              <span className="text-lg font-semibold tracking-tight">Request → arrival</span>
-              <span className="text-right text-xs leading-4 text-muted-foreground">Clear steps at every stage</span>
+              <span className="whitespace-nowrap text-base font-semibold tracking-tight">Step by step</span>
+              <span className="max-w-24 text-right text-xs leading-4 text-muted-foreground">From enquiry to arrival</span>
             </div>
             <Link
               href="/contact/"

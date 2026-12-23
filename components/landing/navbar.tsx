@@ -66,7 +66,8 @@ export function Navbar() {
   return (
     <header
       className={[
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        "inset-x-0 top-0 z-50 transition-colors duration-300",
+        scrolled ? "fixed" : "absolute",
         scrolled
           ? "border-b bg-background/85 shadow-sm backdrop-blur-xl"
           : "bg-transparent",
