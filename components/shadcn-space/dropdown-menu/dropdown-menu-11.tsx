@@ -39,6 +39,8 @@ const POPULAR: Language[] = [
   { code: "ES", name: "Spanish", native: "Español", greeting: "Hola" },
   { code: "FR", name: "French", native: "Français", greeting: "Bonjour" },
   { code: "DE", name: "German", native: "Deutsch", greeting: "Hallo" },
+  { code: "AR", name: "Arabic", native: "العربية", greeting: "مرحبا", rtl: true },
+  { code: "AM", name: "Amharic", native: "አማርኛ", greeting: "ሰላም" },
 ];
 
 const REGIONS: Region[] = [
@@ -63,7 +65,6 @@ const REGIONS: Region[] = [
   {
     label: "Middle East",
     languages: [
-      { code: "AR", name: "Arabic", native: "العربية", greeting: "مرحبا", rtl: true },
       { code: "HE", name: "Hebrew", native: "עברית", greeting: "שלום", rtl: true },
       { code: "TR", name: "Turkish", native: "Türkçe", greeting: "Merhaba" },
       { code: "FA", name: "Persian", native: "فارسی", greeting: "سلام", rtl: true },
@@ -91,7 +92,11 @@ const LanguageItem = ({
     animate={{ opacity: 1, x: 0 }}
     transition={{ ...SPRING, delay: 0.04 + index * 0.045 }}
   >
-    <DropdownMenuRadioItem value={item.code} className={itemClass}>
+    <DropdownMenuRadioItem
+      value={item.code}
+      disabled={item.code !== "EN"}
+      className={itemClass}
+    >
       <motion.span
         animate={{ scale: selected ? 1.1 : 1, rotate: selected ? -6 : 0 }}
         transition={SPRING}
@@ -109,10 +114,16 @@ const LanguageItem = ({
           {item.name}
         </span>
       </span>
-      {item.rtl && (
+      {item.code !== "EN" ? (
         <Badge variant="outline" className="mr-5 shrink-0">
-          RTL
+          Coming soon
         </Badge>
+      ) : (
+        item.rtl && (
+          <Badge variant="outline" className="mr-5 shrink-0">
+            RTL
+          </Badge>
+        )
       )}
     </DropdownMenuRadioItem>
   </motion.div>
