@@ -61,6 +61,7 @@ export function Navbar() {
   }, [])
 
   const closeMobileMenu = () => setMobileMenuOpen(false)
+  const overHero = normalize(pathname) === "/" && !scrolled
 
   return (
     <header
@@ -72,15 +73,28 @@ export function Navbar() {
           : "bg-transparent",
       ].join(" ")}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div
+        className={[
+          "mx-auto flex max-w-7xl items-center justify-between transition-colors",
+          overHero
+            ? "mt-3 h-14 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
+            : "h-16 px-4 sm:px-6 lg:px-8",
+        ].join(" ")}
+      >
         {/* Logo */}
         <Link
           href="/"
           onClick={closeMobileMenu}
-          className="nav-in flex items-center gap-2"
+          className={[
+            "nav-in flex items-center gap-2",
+            overHero && "text-white",
+          ].filter(Boolean).join(" ")}
           style={step(0)}
         >
-          <div className="flex size-9 items-center justify-center rounded-xl bg-foreground text-sm font-semibold text-background shadow-sm">
+          <div className={[
+            "flex size-9 items-center justify-center rounded-xl text-sm font-semibold shadow-sm",
+            overHero ? "bg-amber-300 text-neutral-950" : "bg-foreground text-background",
+          ].join(" ")}>
             {siteConfig.name.charAt(0)}
           </div>
 
@@ -91,7 +105,12 @@ export function Navbar() {
 
         {/* Desktop Navigation */}
         <nav
-          className="nav-in hidden items-center gap-1 rounded-full border bg-background/60 px-2 py-1.5 shadow-sm backdrop-blur-md md:flex"
+          className={[
+            "nav-in hidden items-center gap-1 md:flex",
+            overHero
+              ? "rounded-full px-1 py-1"
+              : "rounded-full border bg-background/60 px-2 py-1.5 shadow-sm backdrop-blur-md",
+          ].join(" ")}
           style={step(1)}
           aria-label="Main"
         >
@@ -105,16 +124,23 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={[
                   "relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-                  active
-                    ? "text-background"
-                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                  overHero
+                    ? active
+                      ? "text-neutral-950"
+                      : "text-white/85 hover:bg-white/20 hover:text-white"
+                    : active
+                      ? "text-background"
+                      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                 ].join(" ")}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-pill"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-                    className="absolute inset-0 rounded-full bg-foreground shadow-sm"
+                    className={[
+                      "absolute inset-0 rounded-full shadow-sm",
+                      overHero ? "bg-white" : "bg-foreground",
+                    ].join(" ")}
                   />
                 )}
 
@@ -134,7 +160,7 @@ export function Navbar() {
           <motion.div {...pressable}>
             <Link
               href="/contact/"
-              className={`${buttonVariants({ size: "sm" })} gap-1.5`}
+              className={`${buttonVariants({ size: "sm" })} gap-1.5 ${overHero ? "bg-white text-neutral-950 hover:bg-amber-300" : ""}`}
             >
               Contact us
               <ArrowUpRight className="size-4" />
@@ -146,7 +172,7 @@ export function Navbar() {
         <Button
           variant="outline"
           size="icon"
-          className="nav-in border bg-background/70 backdrop-blur-md md:hidden"
+          className={`nav-in border backdrop-blur-md md:hidden ${overHero ? "border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white" : "bg-background/70"}`}
           style={step(2)}
           onClick={() => setMobileMenuOpen((open) => !open)}
           aria-expanded={mobileMenuOpen}
