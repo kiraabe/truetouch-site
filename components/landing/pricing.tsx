@@ -54,7 +54,7 @@ export function Pricing() {
       <Reveal>
         <SectionHeading
           eyebrow="PRICING"
-          title="Build faster. Pay once. Own the code."
+          title="Build Faster. Pay Once. Own the Code."
           description="Get the complete Nexora CRM template and use it as the foundation for your next CRM, SaaS product, or internal tool."
         />
       </Reveal>

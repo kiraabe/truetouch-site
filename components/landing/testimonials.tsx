@@ -58,7 +58,7 @@ export function Testimonials() {
       <Reveal>
         <SectionHeading
           eyebrow="TESTIMONIALS"
-          title="What our customers say"
+          title="What Our Customers Say"
           description="Experiences from households and businesses we have worked with."
         />
       </Reveal>

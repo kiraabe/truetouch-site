@@ -21,7 +21,7 @@ interface BlogLatestProps {
 export function BlogLatest({
   limit = 3,
   eyebrow = "BLOG",
-  title = "Latest articles",
+  title = "Latest Articles",
   description,
 }: BlogLatestProps) {
   const { data, loading, error } = useApi(() => getLatestBlogs(limit), [limit])

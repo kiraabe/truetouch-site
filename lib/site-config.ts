@@ -25,13 +25,13 @@ export const siteConfig = {
 // Content of the /about page.
 export const aboutContent = {
   eyebrow: "ABOUT US",
-  title: "Who we are",
+  title: "Who We Are",
   intro: "Write a one or two sentence introduction about the business here.",
   story: [
     "Use this area to tell your story: when you started, what you do and who you do it for.",
     "Add as many paragraphs as you need. Each item in this list becomes one paragraph.",
   ],
-  valuesTitle: "What we stand for",
+  valuesTitle: "What We Stand For",
   values: [
     { title: "Value one", text: "Describe the first thing you care about." },
     { title: "Value two", text: "Describe the second thing you care about." },

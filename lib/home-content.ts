@@ -85,7 +85,7 @@ export const faqContent = [
 
 export const governmentContent = {
   eyebrow: "OFFICIAL PLATFORMS",
-  title: "Official government platforms",
+  title: "Official Government Platforms",
   description: "Direct links to the Saudi government services most relevant to recruitment.",
   platforms: [
     {

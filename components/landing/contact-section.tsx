@@ -137,7 +137,7 @@ export function ContactSection() {
             <SectionHeading
               align="left"
               eyebrow="Contact us"
-              title="Every message starts with hello."
+              title="Every Message Starts With Hello."
             />
             <p className={`max-w-80 text-sm lg:text-base ${muted}`}>
               Have a project in mind or just curious? Tell us a little about yourself and we will get back to you within one business day.

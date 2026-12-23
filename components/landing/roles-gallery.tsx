@@ -54,7 +54,7 @@ export function RolesGallery() {
         <SectionHeading
           align="left"
           eyebrow="WHO WE HELP"
-          title="People for the work and care that matter."
+          title="People for the Work and Care That Matter."
           description="Explore the kinds of roles our team helps families and businesses recruit for across Saudi Arabia."
         />
       </Reveal>

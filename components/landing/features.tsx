@@ -22,7 +22,7 @@ export function Features() {
       <Reveal>
         <SectionHeading
           eyebrow="INDUSTRIES"
-          title="Industries we support"
+          title="Industries We Support"
           description="We provide cutting-edge recruitment and workforce management solutions for positions ranging from entry-level to executive across diverse industries. With our extensive knowledge, network, and expertise, we can match you with the ideal role."
         />
       </Reveal>

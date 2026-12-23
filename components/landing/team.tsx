@@ -37,7 +37,7 @@ export function Team() {
           <SectionHeading
             align="left"
             eyebrow="Our team"
-            title="Meet the people behind your recruitment journey."
+            title="Meet the People Behind Your Recruitment Journey."
           />
 
           <div className="max-w-sm rounded-2xl border bg-muted/50 p-6 sm:p-7">

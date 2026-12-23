@@ -1,4 +1,3 @@
-
 "use client"
 
 import {
@@ -21,7 +20,7 @@ export function Faqs() {
       <Reveal>
         <SectionHeading
           eyebrow="FAQS"
-          title="Frequently asked questions"
+          title="Frequently Asked Questions"
           description="Answers about our services and how recruitment works."
         />
       </Reveal>
