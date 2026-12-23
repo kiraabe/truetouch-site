@@ -12,14 +12,14 @@ import { Item, Reveal, Stagger } from "./motion"
 export function About() {
   return (
     <Section id="about" className="scroll-mt-16 border-t py-20 sm:py-24">
-      <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <Reveal variant="slideLeft">
+      <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
+        <Reveal variant="slideLeft" className="lg:flex lg:h-full lg:flex-col lg:justify-between">
           <div className="relative">
             <img
               src={about.image.src}
               alt={about.image.alt}
               loading="lazy"
-              className="aspect-[4/3] w-full rounded-2xl border object-cover shadow-xs"
+              className="aspect-[3/2] w-full rounded-2xl border object-cover shadow-xs"
             />
             <div className="absolute -bottom-7 start-4 flex items-center gap-3 rounded-2xl bg-amber-400 px-6 py-5 text-neutral-950 shadow-lg sm:start-6 sm:gap-4 sm:px-8 sm:py-6">
               <p className="text-4xl font-bold leading-none sm:text-5xl">{about.experience.value}</p>
