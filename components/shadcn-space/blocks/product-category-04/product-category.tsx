@@ -12,6 +12,7 @@ import { getCandidates } from "@/lib/api";
 import type { CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { CandidateProfileDialog } from "./candidate-profile-dialog";
+import { SectionHeading } from "@/components/landing/section-heading";
 
 interface Candidate {
   id: string;
@@ -173,19 +174,11 @@ const Candidates = () => {
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
         <div className="flex flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-5 text-center w-full">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease }}
-              className="space-y-1"
-            >
-              <h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-                Meet our Candidates
-              </h2>
-              <p className="text-muted-foreground">
-                Browse by profession, then tell us who you need.
-              </p>
-            </motion.div>
+            <SectionHeading
+              eyebrow="Available candidates"
+              title="Meet our candidates"
+              description="Browse by profession, then tell us who you need."
+            />
 
             {/* Centered Filters */}
             <motion.div

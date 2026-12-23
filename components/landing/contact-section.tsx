@@ -3,13 +3,12 @@
 import * as React from "react"
 import { Select } from "@base-ui/react/select"
 import { MotionConfig, motion, type Transition } from "motion/react"
-import { Google_Sans } from "next/font/google"
+import { SectionHeading } from "./section-heading"
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleCheck, CircleX, Clock, Mail, MapPin, Phone, Video } from "lucide-react"
 
 import { ApiError, submitContact } from "@/lib/api"
 import { siteConfig } from "@/lib/site-config"
 
-const font = Google_Sans({ subsets: ["latin"], weight: "variable", adjustFontFallback: false })
 
 // Placeholders are shown until the real details are set in lib/site-config.ts.
 const email = siteConfig.contact.email || "email@example.com"
@@ -132,29 +131,14 @@ export function ContactSection() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="contact" className={`${font.className} bg-white py-10 text-gray-950 sm:py-16 lg:py-20 dark:bg-background dark:text-foreground`}>
+      <section id="contact" className={`bg-white py-10 text-gray-950 sm:py-16 lg:py-20 dark:bg-background dark:text-foreground`}>
         <div className="mx-auto w-full max-w-7xl px-4 lg:px-8 xl:px-16">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="flex flex-col items-start gap-5">
-              <span className="inline-flex h-7.5 items-center gap-2 rounded-full border border-gray-200 px-3 text-sm dark:border-border">
-                <span aria-hidden="true" className="size-2 rounded-full bg-blue-500" />
-                Contact
-              </span>
-              <h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-                <span className="block">Every message</span>
-                <span className="relative isolate mt-2 inline-block px-3 text-white">
-                  <motion.span
-                    aria-hidden="true"
-                    className="absolute inset-0 -z-10 origin-left rounded-lg bg-blue-500"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.9, ease: "easeInOut" }}
-                  />
-                  starts with hello.
-                </span>
-              </h2>
-            </div>
+            <SectionHeading
+              align="left"
+              eyebrow="Contact us"
+              title="Every message starts with hello."
+            />
             <p className={`max-w-80 text-sm lg:text-base ${muted}`}>
               Have a project in mind or just curious? Tell us a little about yourself and we will get back to you within one business day.
             </p>
@@ -175,7 +159,7 @@ export function ContactSection() {
                   </Select.Trigger>
                   <Select.Portal>
                     <Select.Positioner className="z-50 outline-none" sideOffset={4}>
-                      <Select.Popup className={`${font.className} w-(--anchor-width) min-w-(--anchor-width) origin-(--transform-origin) rounded-lg bg-white text-sm text-gray-950 shadow-md ring-1 ring-gray-950/10 transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 dark:bg-popover dark:text-popover-foreground dark:ring-border`}>
+                      <Select.Popup className={`w-(--anchor-width) min-w-(--anchor-width) origin-(--transform-origin) rounded-lg bg-white text-sm text-gray-950 shadow-md ring-1 ring-gray-950/10 transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 dark:bg-popover dark:text-popover-foreground dark:ring-border`}>
                         {reasons.map((reason) => (
                           <Select.Item key={reason} value={reason} className="flex h-7 cursor-default items-center justify-between rounded-md px-1.5 outline-none select-none data-highlighted:bg-gray-100 dark:data-highlighted:bg-accent">
                             <Select.ItemText>{reason}</Select.ItemText>

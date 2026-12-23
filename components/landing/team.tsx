@@ -4,6 +4,7 @@ import { ArrowUpRight, UsersRound } from "lucide-react"
 
 import { Section } from "./section"
 import { Reveal } from "./motion"
+import { SectionHeading } from "./section-heading"
 
 const teamRoles = [
   {
@@ -33,12 +34,11 @@ export function Team() {
     <Section id="team" className="border-t py-20 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
         <Reveal className="flex flex-col gap-16 sm:gap-20">
-          <div>
-            <p className="mb-4 text-sm font-medium text-primary">Our team</p>
-            <h2 className="max-w-lg text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-              Meet the people behind your recruitment journey.
-            </h2>
-          </div>
+          <SectionHeading
+            align="left"
+            eyebrow="Our team"
+            title="Meet the people behind your recruitment journey."
+          />
 
           <div className="max-w-sm rounded-2xl border bg-muted/50 p-6 sm:p-7">
             <div className="flex items-center justify-between gap-4">
