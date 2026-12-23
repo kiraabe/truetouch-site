@@ -32,7 +32,7 @@ export function Team() {
   return (
     <Section id="team" className="border-t py-20 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
-        <Reveal className="flex flex-col gap-12">
+        <Reveal className="flex flex-col gap-20 sm:gap-24">
           <div>
             <p className="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <span className="size-1.5 rounded-full bg-primary" />
@@ -43,7 +43,7 @@ export function Team() {
             </h2>
           </div>
 
-          <div className="max-w-sm rounded-2xl border bg-muted/50 p-5 sm:p-6">
+          <div className="max-w-sm rounded-2xl border bg-muted/50 p-6 sm:p-7">
             <div className="flex items-center justify-between gap-4">
               <span className="flex size-9 items-center justify-center rounded-full bg-background text-primary shadow-sm">
                 <UsersRound aria-hidden="true" className="size-4" />
@@ -53,11 +53,11 @@ export function Team() {
               </span>
             </div>
             <p className="mt-5 text-sm leading-6 text-foreground">
-              From your first enquiry to the next steps, our team helps keep your request moving.
+              We help families and businesses understand each step, with clear answers from the first enquiry through to arrival.
             </p>
             <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-background px-4 py-3">
-              <span className="text-lg font-semibold tracking-tight">One helpful team</span>
-              <span className="text-right text-xs leading-4 text-muted-foreground">Guidance at every step</span>
+              <span className="text-lg font-semibold tracking-tight">Request → arrival</span>
+              <span className="text-right text-xs leading-4 text-muted-foreground">Clear steps at every stage</span>
             </div>
             <Link
               href="/contact/"
