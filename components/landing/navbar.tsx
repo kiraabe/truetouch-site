@@ -157,7 +157,13 @@ export function Navbar() {
           style={step(2)}
         >
           <div className="shrink-0">
-            <DropdownMenu11 />
+            <DropdownMenu11
+              triggerClassName={
+                overHero
+                  ? "border-black bg-transparent text-white hover:bg-white/10 hover:text-white [&_svg]:text-white"
+                  : undefined
+              }
+            />
           </div>
           <ThemeToggle compact />
 

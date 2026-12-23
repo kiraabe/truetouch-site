@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronsUpDown, Globe, Sparkles } from "lucide-react";
+import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -119,9 +120,10 @@ const LanguageItem = ({
 
 type Props = {
   defaultOpen?: boolean;
+  triggerClassName?: string;
 };
 
-const DropdownMenu11 = ({ defaultOpen = false }: Props) => {
+const DropdownMenu11 = ({ defaultOpen = false, triggerClassName }: Props) => {
   const [open, setOpen] = useState(defaultOpen);
   const [selected, setSelected] = useState("EN");
   const [autoTranslate, setAutoTranslate] = useState(true);
@@ -136,7 +138,7 @@ const DropdownMenu11 = ({ defaultOpen = false }: Props) => {
           render={
             <Button
               variant="outline"
-              className="h-auto min-w-56 cursor-pointer justify-between gap-3 rounded-full py-2 pr-3"
+              className={cn("h-auto min-w-56 cursor-pointer justify-between gap-3 rounded-full py-2 pr-3", triggerClassName)}
             />
           }
         >
