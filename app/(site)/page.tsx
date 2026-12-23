@@ -7,6 +7,7 @@ import Hero78Page from "@/components/shadcn-space/blocks/hero-78"
 import { Pricing } from "@/components/landing/pricing"
 import { Product } from "@/components/landing/product"
 import { RolesGallery } from "@/components/landing/roles-gallery"
+import { Team } from "@/components/landing/team"
 import { Testimonials } from "@/components/landing/testimonials"
 
 export default function HomePage() {
@@ -14,6 +15,7 @@ export default function HomePage() {
     <>
       <Hero78Page showNavbar={false} />
       <About />
+      <Team />
       <Product />
       <RolesGallery />
       <Features />
