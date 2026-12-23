@@ -15,14 +15,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { Room } from "@/components/shadcn-space/blocks/hero-78/data";
 import { cn } from "@/lib/utils";
@@ -296,31 +288,10 @@ const BookingBar = ({
         {status}
       </div>
 
-      <Drawer>
-        <DrawerTrigger
-          render={
-            <Button
-              className={cn(
-                "h-12 w-full cursor-pointer gap-2 rounded-full bg-amber-300 px-6 text-neutral-950 ring-0 ring-white hover:bg-amber-200 md:hidden",
-                isHighlighted && "ring-4",
-              )}
-            />
-          }
-        >
-          <Search className="size-4" aria-hidden="true" />
-          Search Stays · {room.name}
-        </DrawerTrigger>
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Book your stay</DrawerTitle>
-            <DrawerDescription>{room.name}, ${room.price} per night</DrawerDescription>
-          </DrawerHeader>
-          <div className="flex flex-col gap-3 overflow-auto p-4">
-            {form}
-            {status}
-          </div>
-        </DrawerContent>
-      </Drawer>
+      <div className="flex flex-col gap-3 rounded-3xl bg-background p-3 text-foreground shadow-2xl md:hidden">
+        {form}
+        {status}
+      </div>
     </div>
   );
 };
