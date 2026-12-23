@@ -23,7 +23,7 @@ export function SectionHeading({
       ].join(" ")}
     >
       {eyebrow && (
-        <p className="mb-4 text-sm font-medium text-primary">
+        <p className="mb-4 text-sm font-medium text-[#A9C731]">
           {eyebrow}
         </p>
       )}
