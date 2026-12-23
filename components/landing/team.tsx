@@ -32,14 +32,14 @@ export function Team() {
   return (
     <Section id="team" className="border-t py-20 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
-        <Reveal className="flex flex-col gap-8">
+        <Reveal className="flex flex-col gap-12">
           <div>
             <p className="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <span className="size-1.5 rounded-full bg-primary" />
               Our team
             </p>
             <h2 className="max-w-lg text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-              People here to make recruitment feel clear.
+              Meet the people behind your recruitment journey.
             </h2>
           </div>
 
