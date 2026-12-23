@@ -11,9 +11,8 @@ import {
   FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa"
-import { ArrowUp, Mail } from "lucide-react"
+import { ArrowUp } from "lucide-react"
 
-import { buttonVariants } from "@/components/ui/button"
 import { siteConfig } from "@/lib/site-config"
 
 import { Item, Reveal, Stagger } from "./motion"
@@ -55,44 +54,6 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t bg-background">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        {/* Newsletter */}
-        <Reveal variant="scaleIn">
-          <div className="relative -mt-px overflow-hidden rounded-b-3xl bg-foreground px-8 py-10 text-background sm:px-12 sm:py-12">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-background/5 blur-3xl"
-            />
-
-            <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
-              <Reveal
-                variant="slideLeft"
-                className="lg:col-span-7"
-              >
-                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                  Have a question or a project in mind?
-                </h3>
-
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-background/70">
-                  Send us a message and we will get back to you.
-                </p>
-              </Reveal>
-
-              <Reveal
-                variant="slideRight"
-                className="lg:col-span-5"
-              >
-                <Link
-                  href="/contact/"
-                  className={`${buttonVariants({ variant: "secondary", size: "lg" })} h-11 gap-2 px-6`}
-                >
-                  <Mail className="size-4" />
-                  Contact us
-                </Link>
-              </Reveal>
-            </div>
-          </div>
-        </Reveal>
-
         {/* Main */}
         <div className="grid gap-12 py-14 lg:grid-cols-12 lg:py-16">
           {/* Brand */}
