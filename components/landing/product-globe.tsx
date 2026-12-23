@@ -1,0 +1,234 @@
+"use client"
+
+import * as React from "react"
+import createGlobe, { type Arc, type Marker } from "cobe"
+import { useInView, useReducedMotion } from "motion/react"
+
+import { useTheme } from "@/components/ui/theme-provider"
+import { cn } from "@/lib/utils"
+
+const globeSize = 520
+const locations = {
+  riyadh: [24.7136, 46.6753] as [number, number],
+  manila: [14.5995, 120.9842] as [number, number],
+  colombo: [6.9271, 79.8612] as [number, number],
+  nairobi: [-1.2921, 36.8219] as [number, number],
+}
+
+const markers = [
+  { id: "riyadh", label: "RIYADH", location: locations.riyadh, size: 0.07 },
+  { id: "manila", label: "MANILA", location: locations.manila, size: 0.045 },
+  { id: "colombo", label: "COLOMBO", location: locations.colombo, size: 0.045 },
+  { id: "nairobi", label: "NAIROBI", location: locations.nairobi, size: 0.045 },
+] satisfies (Marker & { id: string; label: string })[]
+
+const arcs = [
+  { id: "riyadh-manila", label: "MANILA", from: locations.riyadh, to: locations.manila },
+  { id: "riyadh-colombo", label: "COLOMBO", from: locations.riyadh, to: locations.colombo },
+  { id: "riyadh-nairobi", label: "NAIROBI", from: locations.riyadh, to: locations.nairobi },
+] satisfies (Arc & { label: string })[]
+
+const colorPattern = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i
+
+function cssColor(name: `--${string}`): [number, number, number] {
+  const probe = document.createElement("span")
+  probe.style.color = `var(${name})`
+  probe.style.position = "fixed"
+  probe.style.visibility = "hidden"
+  document.body.appendChild(probe)
+  const match = getComputedStyle(probe).color.match(colorPattern)
+  probe.remove()
+  return match
+    ? [Number(match[1]) / 255, Number(match[2]) / 255, Number(match[3]) / 255]
+    : [0.5, 0.5, 0.5]
+}
+
+function labelStyle(id: string, kind: "marker" | "arc"): React.CSSProperties {
+  const anchor = kind === "marker" ? `--cobe-${id}` : `--cobe-arc-${id}`
+  const visible = kind === "marker" ? `--cobe-visible-${id}` : `--cobe-visible-arc-${id}`
+  return {
+    position: "absolute",
+    positionAnchor: anchor,
+    bottom: "anchor(top)",
+    left: "anchor(center)",
+    opacity: `var(${visible}, 0)`,
+    filter: `blur(calc((1 - var(${visible}, 0)) * 8px))`,
+    transform: "translateX(-50%)",
+    transition: "opacity 0.3s ease, filter 0.3s ease",
+  } as React.CSSProperties
+}
+
+type GlobeHandle = { update: (state: object) => void; destroy: () => void }
+
+export function ProductGlobe({ className }: { className?: string }) {
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const canvasRef = React.useRef<HTMLCanvasElement>(null)
+  const inView = useInView(rootRef, { once: false, margin: "120px" })
+  const reduceMotion = useReducedMotion()
+  const { theme } = useTheme()
+  const [systemDark, setSystemDark] = React.useState(false)
+  const phiRef = React.useRef(0)
+  const pointerRef = React.useRef<{ x: number; y: number } | null>(null)
+  const dragRef = React.useRef({ phi: 0, theta: 0 })
+  const offsetRef = React.useRef({ phi: 0, theta: 0 })
+  const velocityRef = React.useRef({ phi: 0, theta: 0 })
+  const lastPointerRef = React.useRef<{ x: number; y: number; time: number } | null>(null)
+  const pausedRef = React.useRef(false)
+  const isDark = theme === "dark" || (theme === "system" && systemDark)
+
+  React.useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)")
+    const update = () => setSystemDark(media.matches)
+    update()
+    media.addEventListener("change", update)
+    return () => media.removeEventListener("change", update)
+  }, [])
+
+  const onPointerDown = React.useCallback((event: React.PointerEvent<HTMLCanvasElement>) => {
+    pointerRef.current = { x: event.clientX, y: event.clientY }
+    lastPointerRef.current = { x: event.clientX, y: event.clientY, time: Date.now() }
+    pausedRef.current = true
+    if (canvasRef.current) canvasRef.current.style.cursor = "grabbing"
+  }, [])
+
+  React.useEffect(() => {
+    const onPointerMove = (event: PointerEvent) => {
+      if (!pointerRef.current) return
+      const deltaX = event.clientX - pointerRef.current.x
+      const deltaY = event.clientY - pointerRef.current.y
+      dragRef.current = { phi: deltaX / 300, theta: deltaY / 1000 }
+      const previous = lastPointerRef.current
+      const now = Date.now()
+      if (previous) {
+        const elapsed = Math.max(now - previous.time, 1)
+        velocityRef.current = {
+          phi: Math.max(-0.15, Math.min(0.15, ((event.clientX - previous.x) / elapsed) * 0.3)),
+          theta: Math.max(-0.15, Math.min(0.15, ((event.clientY - previous.y) / elapsed) * 0.08)),
+        }
+      }
+      lastPointerRef.current = { x: event.clientX, y: event.clientY, time: now }
+    }
+    const onPointerUp = () => {
+      if (pointerRef.current) {
+        offsetRef.current.phi += dragRef.current.phi
+        offsetRef.current.theta += dragRef.current.theta
+      }
+      pointerRef.current = null
+      lastPointerRef.current = null
+      dragRef.current = { phi: 0, theta: 0 }
+      pausedRef.current = false
+      if (canvasRef.current) canvasRef.current.style.cursor = "grab"
+    }
+    window.addEventListener("pointermove", onPointerMove, { passive: true })
+    window.addEventListener("pointerup", onPointerUp, { passive: true })
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove)
+      window.removeEventListener("pointerup", onPointerUp)
+    }
+  }, [])
+
+  React.useEffect(() => {
+    if (!canvasRef.current || !inView) return
+    const canvas = canvasRef.current
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.8 : 2)
+    const readColor = (name: `--${string}`) => cssColor(name)
+    const saturate = (color: [number, number, number], amount: number) => {
+      const luminance = 0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2]
+      return color.map((channel) => Math.min(1, Math.max(0, luminance + (channel - luminance) * amount))) as [number, number, number]
+    }
+    const card = readColor("--card")
+    const muted = readColor("--muted")
+    const baseColor: [number, number, number] = isDark
+      ? [card[0] * 0.52 + 0.03, card[1] * 0.55 + 0.05, Math.min(0.96, card[2] * 0.6 + 0.1)]
+      : [0.98, 0.97, 0.95]
+    const markerColor: [number, number, number] = isDark ? saturate(readColor("--chart-3"), 1.28) : [0.94, 0.52, 0.18]
+    const arcColor: [number, number, number] = isDark ? saturate(readColor("--chart-4"), 1.18) : [0.19, 0.48, 0.76]
+    const glowColor: [number, number, number] = isDark
+      ? muted.map((channel) => Math.min(1, channel * 0.55)) as [number, number, number]
+      : [0.94, 0.93, 0.91]
+    const globe = createGlobe(canvas, {
+      devicePixelRatio: dpr,
+      width: globeSize * 2,
+      height: globeSize * 2,
+      phi: phiRef.current + offsetRef.current.phi,
+      theta: 0.25 + offsetRef.current.theta,
+      dark: isDark ? 1 : 0,
+      diffuse: 1.5,
+      mapSamples: 16000,
+      mapBrightness: isDark ? 6.8 : 6,
+      baseColor,
+      markerColor,
+      glowColor,
+      scale: 1,
+      offset: [0, 0],
+      opacity: isDark ? 0.88 : 0.72,
+      markers,
+      arcs,
+      arcColor,
+      arcWidth: 0.5,
+      arcHeight: 0.25,
+      markerElevation: 0.035,
+    }) as unknown as GlobeHandle
+
+    let frame = 0
+    const render = () => {
+      if (!pausedRef.current) {
+        if (!reduceMotion) phiRef.current += 0.003
+        offsetRef.current.phi += velocityRef.current.phi
+        offsetRef.current.theta += velocityRef.current.theta
+        velocityRef.current.phi *= 0.95
+        velocityRef.current.theta *= 0.95
+      }
+      offsetRef.current.theta = Math.max(-0.4, Math.min(0.4, offsetRef.current.theta))
+      globe.update({
+        phi: phiRef.current + offsetRef.current.phi + dragRef.current.phi,
+        theta: 0.25 + offsetRef.current.theta + dragRef.current.theta,
+        width: globeSize * 2,
+        height: globeSize * 2,
+        markers,
+        arcs,
+      })
+      frame = requestAnimationFrame(render)
+    }
+    frame = requestAnimationFrame(render)
+
+    return () => {
+      cancelAnimationFrame(frame)
+      globe.destroy()
+    }
+  }, [inView, isDark, reduceMotion])
+
+  return (
+    <div ref={rootRef} className={cn("relative mx-auto aspect-square w-full max-w-[520px]", className)}>
+      <canvas
+        ref={canvasRef}
+        width={globeSize * 2}
+        height={globeSize * 2}
+        onPointerDown={onPointerDown}
+        onPointerEnter={() => {}}
+        aria-label="Interactive globe showing recruitment connections to Riyadh"
+        role="img"
+        className="relative z-10 block size-full cursor-grab touch-none"
+        style={{ contain: "layout paint size" }}
+      />
+      {markers.map((marker) => (
+        <span
+          key={marker.id}
+          className="pointer-events-none z-20 rounded-sm border border-chart-4/80 bg-chart-3 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white shadow-sm sm:text-[10px] dark:border-chart-2/70 dark:bg-chart-2 dark:text-background"
+          style={labelStyle(marker.id, "marker")}
+        >
+          {marker.label}
+        </span>
+      ))}
+      {arcs.map((arc) => (
+        <span
+          key={arc.id}
+          className="pointer-events-none z-20 rounded-sm border-2 border-chart-3 bg-background px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wide text-chart-3 shadow-sm sm:text-[9px] dark:border-chart-2 dark:bg-card dark:text-chart-2"
+          style={labelStyle(arc.id, "arc")}
+        >
+          {arc.label}
+        </span>
+      ))}
+    </div>
+  )
+}

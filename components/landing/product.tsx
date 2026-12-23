@@ -1,4 +1,3 @@
-
 "use client"
 
 import { ArrowUpRight, Check } from "lucide-react"
@@ -6,12 +5,7 @@ import { ArrowUpRight, Check } from "lucide-react"
 import { Section } from "./section"
 import { SectionHeading } from "./section-heading"
 import { Item, Reveal, Stagger } from "./motion"
-
-// Next.js base path
-const BASE_PATH = ""
-
-const screenshot = (filename: string) =>
-  `${BASE_PATH}/screenshots/${filename}`
+import { ProductGlobe } from "./product-globe"
 
 export function Product() {
   return (
@@ -126,42 +120,8 @@ export function Product() {
           </div>
         </Reveal>
 
-        {/* Product Screenshot */}
         <Reveal variant="slideRight">
-          <div className="relative">
-            <div className="overflow-hidden rounded-2xl border bg-background shadow-xl ring-1 ring-foreground/5">
-              {/* Browser bar */}
-              <div className="flex h-10 items-center justify-between border-b bg-muted/40 px-4">
-                <div className="flex items-center gap-1.5">
-                  <span className="size-2.5 rounded-full bg-rose-400/70" />
-                  <span className="size-2.5 rounded-full bg-amber-400/70" />
-                  <span className="size-2.5 rounded-full bg-emerald-400/70" />
-                </div>
-
-                <div className="mx-auto hidden h-6 w-64 items-center justify-center rounded-md border bg-background text-[11px] text-muted-foreground sm:flex">
-                  app.nexora.crm/dashboard
-                </div>
-
-                <div className="w-12" />
-              </div>
-
-              {/* Screenshot */}
-              <div className="overflow-hidden bg-muted/20">
-                <img
-                  src={screenshot("calender.png")}
-                  alt="Nexora CRM dashboard"
-                  className="block h-auto w-full dark:hidden"
-                />
-
-                <img
-                  src={screenshot("calender-dark.png")}
-                  alt=""
-                  aria-hidden
-                  className="hidden h-auto w-full dark:block"
-                />
-              </div>
-            </div>
-          </div>
+          <ProductGlobe />
         </Reveal>
       </div>
     </Section>
