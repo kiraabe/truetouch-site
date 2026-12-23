@@ -26,7 +26,7 @@ export default function config(phase: string): NextConfig {
     return {
       ...sharedConfig,
       async rewrites() {
-        return [{ source: "/api/:path*", destination: `${apiProxyTarget}/api/:path*` }]
+        return [{ source: "/backend-api/:path*", destination: `${apiProxyTarget}/api/:path*` }]
       },
     }
   }

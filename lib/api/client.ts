@@ -21,16 +21,16 @@ interface RequestOptions extends Omit<RequestInit, "body"> {
 }
 
 export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  if (!BASE_URL && process.env.NODE_ENV !== "production") {
-    console.warn("[api] NEXT_PUBLIC_API_URL is not set; requests go to this site's own origin.")
-  }
+  const requestPath = !BASE_URL && process.env.NODE_ENV === "development"
+    ? path.replace(/^\/api(?=\/)/, "/backend-api")
+    : path
 
   const { body, timeoutMs = 15000, headers, ...init } = options
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
-    const res = await fetch(`${BASE_URL}${path}`, {
+    const res = await fetch(`${BASE_URL}${requestPath}`, {
       ...init,
       headers: {
         Accept: "application/json",
