@@ -32,16 +32,7 @@ export function Product() {
         {/* Content */}
         <Reveal variant="slideLeft">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs">
-              <span className="size-1.5 rounded-full bg-primary" />
-              STAFFING SOLUTIONS
-            </p>
-
-            <h3 className="mt-5 text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-              A reliable team, from sourcing through placement.
-            </h3>
-
-            <p className="mt-5 text-base leading-7 text-muted-foreground">
+            <p className="text-base leading-7 text-muted-foreground">
               We focus on the skills, experience, and role requirements you set, with clear support throughout the recruitment process.
             </p>
 
