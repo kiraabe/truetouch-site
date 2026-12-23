@@ -36,6 +36,9 @@ type Region = {
 
 const ENABLED_LANGUAGE_CODES = ["EN", "AR", "AM"];
 
+const sortByName = (list: Language[]) =>
+  [...list].sort((a, b) => a.name.localeCompare(b.name));
+
 const POPULAR: Language[] = [
   { code: "EN", name: "English", native: "English", greeting: "Hello" },
   { code: "ES", name: "Spanish", native: "Español", greeting: "Hola" },
@@ -192,7 +195,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName }: Props) => {
             <DropdownMenuLabel className="px-2 pt-2 text-xs uppercase tracking-wide text-muted-foreground">
               Popular
             </DropdownMenuLabel>
-            {POPULAR.map((item, index) => (
+            {sortByName(POPULAR).map((item, index) => (
               <LanguageItem
                 key={item.code}
                 item={item}
@@ -243,7 +246,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName }: Props) => {
                         value={selected}
                         onValueChange={setSelected}
                       >
-                        {region.languages.map((item, i) => (
+                        {sortByName(region.languages).map((item, i) => (
                           <LanguageItem
                             key={item.code}
                             item={item}
