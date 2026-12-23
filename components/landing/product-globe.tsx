@@ -33,15 +33,27 @@ const markers = [
 ] satisfies (Marker & { id: string; label: string })[]
 
 const arcs = [
-  { id: "ethiopia-qatar", label: "QATAR", from: locations.ethiopia, to: locations.qatar },
-  { id: "ethiopia-oman", label: "OMAN", from: locations.ethiopia, to: locations.oman },
-  { id: "ethiopia-saudi-arabia", label: "SAUDI ARABIA", from: locations.ethiopia, to: locations.saudiArabia },
-  { id: "ethiopia-kuwait", label: "KUWAIT", from: locations.ethiopia, to: locations.kuwait },
-  { id: "ethiopia-jordan", label: "JORDAN", from: locations.ethiopia, to: locations.jordan },
-  { id: "ethiopia-uae", label: "UAE", from: locations.ethiopia, to: locations.uae },
-  { id: "ethiopia-bahrain", label: "BAHRAIN", from: locations.ethiopia, to: locations.bahrain },
-  { id: "ethiopia-lebanon", label: "LEBANON", from: locations.ethiopia, to: locations.lebanon },
-] satisfies (Arc & { label: string })[]
+  { id: "ethiopia-qatar", from: locations.ethiopia, to: locations.qatar },
+  { id: "ethiopia-oman", from: locations.ethiopia, to: locations.oman },
+  { id: "ethiopia-saudi-arabia", from: locations.ethiopia, to: locations.saudiArabia },
+  { id: "ethiopia-kuwait", from: locations.ethiopia, to: locations.kuwait },
+  { id: "ethiopia-jordan", from: locations.ethiopia, to: locations.jordan },
+  { id: "ethiopia-uae", from: locations.ethiopia, to: locations.uae },
+  { id: "ethiopia-bahrain", from: locations.ethiopia, to: locations.bahrain },
+  { id: "ethiopia-lebanon", from: locations.ethiopia, to: locations.lebanon },
+] satisfies Arc[]
+
+const markerLabelOffsets: Record<string, { x: number; y: number }> = {
+  ethiopia: { x: -170, y: 70 },
+  qatar: { x: 105, y: 70 },
+  oman: { x: 145, y: 0 },
+  "saudi-arabia": { x: -120, y: 0 },
+  kuwait: { x: -100, y: 120 },
+  jordan: { x: 15, y: 150 },
+  uae: { x: 140, y: 125 },
+  bahrain: { x: 165, y: 60 },
+  lebanon: { x: -100, y: 180 },
+}
 
 const colorPattern = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i
 
@@ -58,18 +70,39 @@ function cssColor(name: `--${string}`): [number, number, number] {
     : [0.5, 0.5, 0.5]
 }
 
-function labelStyle(id: string, kind: "marker" | "arc"): React.CSSProperties {
-  const anchor = kind === "marker" ? `--cobe-${id}` : `--cobe-arc-${id}`
-  const visible = kind === "marker" ? `--cobe-visible-${id}` : `--cobe-visible-arc-${id}`
+function labelStyle(id: string): React.CSSProperties {
+  const offset = markerLabelOffsets[id]
   return {
     position: "absolute",
-    positionAnchor: anchor,
-    bottom: "anchor(top)",
+    positionAnchor: `--cobe-${id}`,
+    top: "anchor(center)",
     left: "anchor(center)",
-    opacity: `var(${visible}, 0)`,
-    filter: `blur(calc((1 - var(${visible}, 0)) * 8px))`,
-    transform: "translateX(-50%)",
+    opacity: `var(--cobe-visible-${id}, 0)`,
+    filter: `blur(calc((1 - var(--cobe-visible-${id}, 0)) * 8px))`,
+    transform: "translate(calc(-50% + var(--label-x)), calc(-50% + var(--label-y)))",
     transition: "opacity 0.3s ease, filter 0.3s ease",
+    ["--label-x" as string]: `${((offset.x / globeSize) * 100).toFixed(2)}cqw`,
+    ["--label-y" as string]: `${((offset.y / globeSize) * 100).toFixed(2)}cqw`,
+  } as React.CSSProperties
+}
+
+function leaderStyle(id: string): React.CSSProperties {
+  const offset = markerLabelOffsets[id]
+  const length = Math.hypot(offset.x, offset.y)
+  const angle = Math.atan2(offset.y, offset.x) * (180 / Math.PI)
+  return {
+    position: "absolute",
+    positionAnchor: `--cobe-${id}`,
+    top: "anchor(center)",
+    left: "anchor(center)",
+    width: "var(--leader-length)",
+    height: "1px",
+    opacity: `var(--cobe-visible-${id}, 0)`,
+    transform: "rotate(var(--leader-angle))",
+    transformOrigin: "left center",
+    transition: "opacity 0.3s ease",
+    ["--leader-length" as string]: `${((length / globeSize) * 100).toFixed(2)}cqw`,
+    ["--leader-angle" as string]: `${angle.toFixed(2)}deg`,
   } as React.CSSProperties
 }
 
@@ -181,7 +214,7 @@ export function ProductGlobe({ className }: { className?: string }) {
       arcs,
       arcColor,
       arcWidth: 0.5,
-      arcHeight: 0.25,
+      arcHeight: 0.34,
       markerElevation: 0.035,
     }) as unknown as GlobeHandle
 
@@ -214,7 +247,7 @@ export function ProductGlobe({ className }: { className?: string }) {
   }, [inView, isDark, reduceMotion])
 
   return (
-    <div ref={rootRef} className={cn("relative mx-auto aspect-square w-full max-w-[520px]", className)}>
+    <div ref={rootRef} className={cn("relative mx-auto aspect-square w-full max-w-[520px]", className)} style={{ containerType: "inline-size" }}>
       <canvas
         ref={canvasRef}
         width={globeSize * 2}
@@ -227,22 +260,15 @@ export function ProductGlobe({ className }: { className?: string }) {
         style={{ contain: "layout paint size" }}
       />
       {markers.map((marker) => (
-        <span
-          key={marker.id}
-          className="pointer-events-none z-20 rounded-sm border border-chart-4/80 bg-chart-3 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white shadow-sm sm:text-[10px] dark:border-chart-2/70 dark:bg-chart-2 dark:text-background"
-          style={labelStyle(marker.id, "marker")}
-        >
-          {marker.label}
-        </span>
-      ))}
-      {arcs.map((arc) => (
-        <span
-          key={arc.id}
-          className="pointer-events-none z-20 rounded-sm border-2 border-chart-3 bg-background px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-wide text-chart-3 shadow-sm sm:text-[9px] dark:border-chart-2 dark:bg-card dark:text-chart-2"
-          style={labelStyle(arc.id, "arc")}
-        >
-          {arc.label}
-        </span>
+        <React.Fragment key={marker.id}>
+          <span aria-hidden="true" className="pointer-events-none z-10 bg-chart-3 dark:bg-chart-2" style={leaderStyle(marker.id)} />
+          <span
+            className="pointer-events-none z-20 rounded-sm border border-chart-4/80 bg-chart-3 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white shadow-sm sm:text-[10px] dark:border-chart-2/70 dark:bg-chart-2 dark:text-background"
+            style={labelStyle(marker.id)}
+          >
+            {marker.label}
+          </span>
+        </React.Fragment>
       ))}
     </div>
   )
