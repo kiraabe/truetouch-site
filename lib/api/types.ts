@@ -60,3 +60,11 @@ export interface ContactResponse {
   success: boolean
   message: string
 }
+
+export interface CandidateSummary {
+  id: string
+  full_name: string
+  profession: string | null
+  nationality: string | null
+  profile_picture_url: string
+}

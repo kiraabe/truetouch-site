@@ -1,5 +1,6 @@
 import { About } from "@/components/landing/about"
 import { BlogLatest } from "@/components/landing/blog-latest"
+import Candidates from "@/components/shadcn-space/blocks/product-category-04/product-category"
 import { ContactSection } from "@/components/landing/contact-section"
 import { Faqs } from "@/components/landing/faqs"
 import { Features } from "@/components/landing/features"
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Team />
       <Product />
       <RolesGallery />
+      <Candidates />     {/* data from the admin: available candidates */}
       <Features />
       <Testimonials />   {/* data from the admin: testimonials */}
       <Faqs />
