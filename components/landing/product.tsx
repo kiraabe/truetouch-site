@@ -23,8 +23,8 @@ export function Product() {
       <Reveal>
         <SectionHeading
           eyebrow="PRODUCT"
-          title="Everything your team needs to manage the entire sales process."
-          description="Nexora brings leads, contacts, companies, deals, activities, and analytics into one focused workspace."
+          title="Quality Staffing Solutions You Can Trust"
+          description="We specialize in supplying quality manpower to employers across Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon. We source, vet, and place skilled professionals from across Asia and Africa—ensuring reliable, competent staff that meets your exact requirements."
         />
       </Reveal>
 
@@ -34,17 +34,15 @@ export function Product() {
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground shadow-xs">
               <span className="size-1.5 rounded-full bg-primary" />
-              ONE WORKSPACE
+              STAFFING SOLUTIONS
             </p>
 
             <h3 className="mt-5 text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-              Keep your entire customer journey connected.
+              A reliable team, from sourcing through placement.
             </h3>
 
             <p className="mt-5 text-base leading-7 text-muted-foreground">
-              Stop jumping between disconnected tools. Nexora gives your team
-              one place to organize relationships, track opportunities, and keep
-              every part of the sales process moving.
+              We focus on the skills, experience, and role requirements you set, with clear support throughout the recruitment process.
             </p>
 
             {/* Benefits */}
@@ -57,12 +55,11 @@ export function Product() {
 
                   <div>
                     <h4 className="text-sm font-semibold">
-                      Manage leads and relationships
+                      Source across Asia and Africa
                     </h4>
 
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                      Keep leads, contacts, and companies organized in one
-                      place.
+                      Reach a broad pool of skilled professionals for your open roles.
                     </p>
                   </div>
                 </div>
@@ -76,12 +73,11 @@ export function Product() {
 
                   <div>
                     <h4 className="text-sm font-semibold">
-                      Track your sales pipeline
+                      Vet candidates to your requirements
                     </h4>
 
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                      Move deals through every stage and know what needs
-                      attention.
+                      Review candidates for the skills and experience your organization needs.
                     </p>
                   </div>
                 </div>
@@ -95,12 +91,11 @@ export function Product() {
 
                   <div>
                     <h4 className="text-sm font-semibold">
-                      Understand your performance
+                      Place staff across 8 destinations
                     </h4>
 
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                      Turn your CRM activity into clear sales insights and
-                      reports.
+                      We support employers in Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon.
                     </p>
                   </div>
                 </div>
@@ -110,10 +105,10 @@ export function Product() {
             {/* CTA */}
             <Reveal>
               <a
-                href="#features"
+                href="/contact/"
                 className="mt-8 inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-muted"
               >
-                Explore CRM features
+                Discuss your staffing needs
                 <ArrowUpRight className="size-4" />
               </a>
             </Reveal>
