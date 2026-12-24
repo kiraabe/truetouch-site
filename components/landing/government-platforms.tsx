@@ -11,7 +11,15 @@ import { Reveal } from "./motion"
 const SPEED_PX_PER_SECOND = 40
 const logoPlatforms = governmentContent.platforms.filter((platform) => platform.logo)
 
-export function GovernmentPlatforms() {
+export function GovernmentPlatforms({
+  eyebrow = governmentContent.eyebrow,
+  title = governmentContent.title,
+  description = governmentContent.description,
+}: {
+  eyebrow?: string
+  title?: string
+  description?: string
+} = {}) {
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const firstSequenceRef = useRef<HTMLUListElement>(null)
@@ -68,9 +76,9 @@ export function GovernmentPlatforms() {
     <Section id="government-platforms" className="border-t py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          eyebrow={governmentContent.eyebrow}
-          title={governmentContent.title}
-          description={governmentContent.description}
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
         />
       </Reveal>
 

@@ -40,12 +40,12 @@ function Avatar({ t, className }: { t: Testimonial; className: string }) {
 
 const roleOf = (t: Testimonial) => [t.designation, t.company_name].filter(Boolean).join(", ")
 
-export function Testimonials() {
+export function Testimonials({ sampleFallback = true }: { sampleFallback?: boolean } = {}) {
   const { data, loading } = useApi(getTestimonials)
   const track = useRef<HTMLDivElement>(null)
 
   const live = data?.data ?? []
-  const isSample = !loading && live.length === 0
+  const isSample = sampleFallback && !loading && live.length === 0
   const items = isSample ? sampleTestimonials : live
 
   const scroll = (direction: 1 | -1) => {
@@ -69,7 +69,7 @@ export function Testimonials() {
           <Skeleton className="hidden h-60 rounded-2xl md:block" />
           <Skeleton className="hidden h-60 rounded-2xl lg:block" />
         </div>
-      ) : (
+      ) : items.length > 0 ? (
         <Reveal className="mt-16">
           <div
             ref={track}
@@ -112,6 +112,10 @@ export function Testimonials() {
             </Button>
           </div>
         </Reveal>
+      ) : (
+        <p className="mt-12 text-center text-sm text-muted-foreground">
+          Customer stories will be shared here as they become available.
+        </p>
       )}
 
     </Section>
