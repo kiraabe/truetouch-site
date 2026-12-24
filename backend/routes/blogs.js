@@ -33,18 +33,33 @@ function shapeListItem(r) {
 async function list(req, res, defaultLimit) {
   const limit = clampInt(req.query.limit, defaultLimit, 1, 100);
   const offset = clampInt(req.query.offset, 0, 0, 1e6);
+  const tag = typeof req.query.tag === 'string' ? req.query.tag.trim() : '';
+  const tagFilter = tag ? ' AND $1 = ANY(tags)' : '';
+  const filterValues = tag ? [tag] : [];
+  const limitParam = `$${filterValues.length + 1}`;
+  const offsetParam = `$${filterValues.length + 2}`;
   const [rows, count] = await Promise.all([
     db.query(
-      `SELECT ${LIST_COLUMNS} FROM blogs WHERE ${PUBLISHED}
-       ORDER BY publish_date DESC NULLS LAST, created_at DESC LIMIT $1 OFFSET $2`,
-      [limit, offset],
+      `SELECT ${LIST_COLUMNS} FROM blogs WHERE ${PUBLISHED}${tagFilter}
+       ORDER BY publish_date DESC NULLS LAST, created_at DESC LIMIT ${limitParam} OFFSET ${offsetParam}`,
+      [...filterValues, limit, offset],
     ),
-    db.query(`SELECT COUNT(*)::int AS total FROM blogs WHERE ${PUBLISHED}`),
+    db.query(`SELECT COUNT(*)::int AS total FROM blogs WHERE ${PUBLISHED}${tagFilter}`, filterValues),
   ]);
   res.json({ data: rows.rows.map(shapeListItem), total: count.rows[0].total, limit, offset });
 }
 
-// GET /api/blogs?limit=&offset=
+router.get('/blogs/tags', asyncHandler(async (_req, res) => {
+  const { rows } = await db.query(
+    `SELECT DISTINCT TRIM(t.value) AS tag FROM blogs b
+     CROSS JOIN LATERAL UNNEST(b.tags) AS t(value)
+     WHERE b.status = 'published' AND (b.publish_date IS NULL OR b.publish_date <= NOW())
+       AND TRIM(t.value) <> '' ORDER BY tag ASC`,
+  );
+  res.json(rows.map(({ tag }) => tag));
+}));
+
+// GET /api/blogs?limit=&offset=&tag=
 router.get('/blogs', asyncHandler((req, res) => list(req, res, 10)));
 
 // GET /api/blogs/latest?limit=3   (declared before /:idOrSlug)

@@ -16,6 +16,7 @@ const mockDb = {
     calls.push({ sql, params });
     if (/information_schema\.columns/.test(sql)) return { rows: ['id', 'contact_id', 'name', 'email', 'phone', 'subject', 'message', 'status'].map((column_name) => ({ column_name })) };
     if (/COUNT\(\*\)/.test(sql)) return { rows: [{ total: 1 }] };
+    if (/CROSS JOIN LATERAL UNNEST\(b\.tags\)/.test(sql)) return { rows: [{ tag: 'a' }] };
     if (/FROM blogs/.test(sql)) return { rows: [{
       id: '11111111-1111-1111-1111-111111111111', slug: 'hello', title_en: 'Hello', title_am: null, excerpt_en: 'Ex',
       featured_image: 'blogs/1-c.jpg', author_name: 'A', author_avatar: null, author_role_en: 'Editor',
@@ -54,6 +55,21 @@ test('blogs list shapes data and resolves image URLs', async () => {
   assert.equal(body.total, 1);
   assert.equal(body.data[0].image_url, 'https://files.example.com/uploads/blogs/1-c.jpg');
   assert.match(calls.find((c) => /FROM blogs/.test(c.sql) && !/COUNT/.test(c.sql)).sql, /status = 'published'/);
+});
+
+test('blog list filters by tag with parameterized SQL', async () => {
+  const { status, body } = await get('/api/blogs?tag=a');
+  assert.equal(status, 200);
+  assert.equal(body.total, 1);
+  const listQuery = calls.filter((call) => /FROM blogs/.test(call.sql) && !/COUNT/.test(call.sql)).at(-1);
+  assert.match(listQuery.sql, /\$1 = ANY\(tags\)/);
+  assert.deepEqual(listQuery.params, ['a', 10, 0]);
+});
+
+test('blog tags return available categories', async () => {
+  const { status, body } = await get('/api/blogs/tags');
+  assert.equal(status, 200);
+  assert.deepEqual(body, ['a']);
 });
 
 test('blog detail by slug returns content', async () => {

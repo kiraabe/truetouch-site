@@ -13,13 +13,16 @@ import type {
 export { ApiError } from "./client"
 export * from "./types"
 
-export const getBlogs = (params: { limit?: number; offset?: number } = {}) => {
+export const getBlogs = (params: { limit?: number; offset?: number; tag?: string } = {}) => {
   const q = new URLSearchParams()
   if (params.limit) q.set("limit", String(params.limit))
   if (params.offset) q.set("offset", String(params.offset))
+  if (params.tag) q.set("tag", params.tag)
   const qs = q.toString()
   return apiFetch<Paginated<BlogSummary>>(`/api/blogs${qs ? `?${qs}` : ""}`)
 }
+
+export const getBlogTags = () => apiFetch<string[]>("/api/blogs/tags")
 
 export const getLatestBlogs = (limit = 3) =>
   apiFetch<Paginated<BlogSummary>>(`/api/blogs/latest?limit=${limit}`)
