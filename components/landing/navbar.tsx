@@ -9,6 +9,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import DropdownMenu11 from "@/components/shadcn-space/dropdown-menu/dropdown-menu-11"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
+import SwitchToggleThemeDemo from "@/components/shadcn-space/switch/switch-03"
 import { siteConfig } from "@/lib/site-config"
 
 import { EASE, pressable } from "./motion"
@@ -160,7 +161,9 @@ export function Navbar() {
               }
             />
           </div>
-          <ThemeToggle compact />
+          <div className={overHero ? "[&_span]:text-white" : undefined}>
+            <SwitchToggleThemeDemo />
+          </div>
 
           <motion.div {...pressable}>
             <Link
