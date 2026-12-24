@@ -62,7 +62,6 @@ export function About({
         <Reveal>
           <p className="mb-4 text-sm font-medium text-[#A9C731]">{about.eyebrow}</p>
           <h2 className="text-balance text-3xl font-semibold uppercase tracking-[-0.035em] sm:text-4xl lg:text-5xl">{title}</h2>
-          <p className="mt-3 text-lg font-medium text-[#A9C731] sm:text-xl">{about.supportingTitle}</p>
           <p className="mt-4 text-pretty leading-7 text-muted-foreground">{about.intro}</p>
 
           <Stagger className="mt-8 space-y-5">

@@ -24,8 +24,7 @@ export const heroContent = {
 
 export const homeAboutContent = {
   eyebrow: "ABOUT US",
-  title: "Your recruitment partner in Saudi Arabia",
-  supportingTitle: "Trusted Manpower Recruitment Provider",
+  title: "Trusted Manpower Recruitment Provider",
   intro:
     "TrueTouch is a recruitment company serving families and businesses. We help you define who you need, prepare the paperwork and follow your request through to arrival, in line with Saudi regulations.",
   image: { src: "/images/about-office.webp", alt: "TrueTouch recruitment office with a candidate portal on screen" },
