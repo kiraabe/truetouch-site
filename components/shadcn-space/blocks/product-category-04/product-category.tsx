@@ -20,7 +20,7 @@ interface Candidate {
   profession: string;
   detail: string;
   image: string;
-  source?: CandidateSummary;
+  source: CandidateSummary;
 }
 
 type SortOption = "name-asc" | "name-desc" | "profession-asc";
@@ -30,54 +30,6 @@ const sortOptions: { value: SortOption; label: string }[] = [
   { value: "name-desc", label: "Name (Z–A)" },
   { value: "profession-asc", label: "Profession (A–Z)" },
 ];
-
-// Placeholder profiles shown when no live candidates are available; not real people.
-const placeholderSummaries: CandidateSummary[] = [
-  {
-    id: "sample-1",
-    full_name: "Placeholder Candidate 1",
-    profession: "Household",
-    nationality: "Filipino",
-    profile_picture_url: "/images/industry-domestic.jpg",
-  },
-  {
-    id: "sample-2",
-    full_name: "Placeholder Candidate 2",
-    profession: "Childcare",
-    nationality: "Kenyan",
-    profile_picture_url: "/images/industry-childcare.jpg",
-  },
-  {
-    id: "sample-3",
-    full_name: "Placeholder Candidate 3",
-    profession: "Culinary",
-    nationality: "Indonesian",
-    profile_picture_url: "/images/industry-culinary.jpg",
-  },
-  {
-    id: "sample-4",
-    full_name: "Placeholder Candidate 4",
-    profession: "Healthcare",
-    nationality: "Indian",
-    profile_picture_url: "/images/industry-healthcare.jpg",
-  },
-  {
-    id: "sample-5",
-    full_name: "Placeholder Candidate 5",
-    profession: "Skilled Work",
-    nationality: "Nepali",
-    profile_picture_url: "/images/industry-skilled.jpg",
-  },
-];
-
-const sampleCandidates: Candidate[] = placeholderSummaries.map((s) => ({
-  id: s.id,
-  name: s.full_name,
-  profession: s.profession ?? "",
-  detail: [s.profession, s.nationality].filter(Boolean).join(" · "),
-  image: s.profile_picture_url,
-  source: s,
-}));
 
 const ALL = "All";
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
@@ -112,15 +64,10 @@ const CandidateCardButton = ({
     </>
   );
 
-  if (!candidate.source) {
-    return <div className="flex flex-col items-center gap-4">{content}</div>;
-  }
-
-  const source = candidate.source;
   return (
     <button
       type="button"
-      onClick={() => onSelect(source)}
+      onClick={() => onSelect(candidate.source)}
       aria-label={`View ${candidate.name} profile`}
       className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
@@ -134,7 +81,7 @@ const Candidates = () => {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortOption>("name-asc");
   const [selected, setSelected] = useState<CandidateSummary | null>(null);
-  const { data, loading } = useApi(loadCandidates);
+  const { data, loading, error } = useApi(loadCandidates);
 
   const live: Candidate[] = (data?.data ?? []).map((c) => ({
     id: c.id,
@@ -144,7 +91,7 @@ const Candidates = () => {
     image: c.profile_picture_url,
     source: c,
   }));
-  const candidates = loading ? [] : live.length ? live : sampleCandidates;
+  const candidates = live;
   const filters = [
     ALL,
     ...new Set(candidates.map((c) => c.profession).filter(Boolean)),
@@ -265,9 +212,16 @@ const Candidates = () => {
                 </motion.div>
               ))}
             </div>
-            {!loading && visible.length === 0 && (
-              <p className="py-12 text-center text-sm text-muted-foreground">
-                No candidates match your search.
+            {!loading && error && (
+              <p className="py-12 text-center text-sm text-muted-foreground" role="status">
+                Candidates are temporarily unavailable. Please try again later.
+              </p>
+            )}
+            {!loading && !error && visible.length === 0 && (
+              <p className="py-12 text-center text-sm text-muted-foreground" role="status">
+                {live.length === 0
+                  ? "No candidates are currently available."
+                  : "No candidates match your search."}
               </p>
             )}
           </div>

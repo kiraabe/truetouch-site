@@ -45,27 +45,9 @@ const CandidateProfileDialog = ({ candidate, onClose }: CandidateProfileDialogPr
   );
 };
 
-const placeholderProfile = (summary: CandidateSummary): CandidateProfile => ({
-  ...summary,
-  location: "Riyadh, Saudi Arabia",
-  preferred_work_country: "Saudi Arabia",
-  gender: "Female",
-  age: 32,
-  status: "available",
-  skills: ["Time management", "Customer service", "Teamwork", "Attention to detail"],
-  education_level: "Secondary school certificate",
-  languages: ["Arabic (basic)", "English"],
-  city: "Riyadh",
-  country: "Saudi Arabia",
-  cv_url: null,
-});
-
 const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
   const { data, loading } = useApi(
-    () =>
-      summary.id.startsWith("sample-")
-        ? Promise.resolve(placeholderProfile(summary))
-        : getCandidate(summary.id),
+    () => getCandidate(summary.id),
     [summary.id],
   );
   const profile = data;

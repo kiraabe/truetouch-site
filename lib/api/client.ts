@@ -21,7 +21,7 @@ interface RequestOptions extends Omit<RequestInit, "body"> {
 }
 
 export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const requestPath = !BASE_URL && process.env.NODE_ENV === "development"
+  const requestPath = !BASE_URL
     ? path.replace(/^\/api(?=\/)/, "/backend-api")
     : path
 
