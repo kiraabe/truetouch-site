@@ -219,9 +219,9 @@ export function ContactSection() {
         <div aria-live="polite">
           {toast && (
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: -24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="fixed right-4 bottom-4 z-50 flex w-[380px] max-w-[calc(100vw-2rem)] gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-950 shadow-lg dark:border-border dark:bg-popover dark:text-popover-foreground"
+              className="fixed top-4 right-4 z-50 flex w-[380px] max-w-[calc(100vw-2rem)] gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-950 shadow-lg dark:border-border dark:bg-popover dark:text-popover-foreground"
             >
               {toast.ok ? <CircleCheck className="size-4 shrink-0" /> : <CircleX className="size-4 shrink-0 text-destructive" />}
               <div className="flex flex-col gap-1">
