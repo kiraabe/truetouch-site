@@ -10,6 +10,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { getCandidate } from "@/lib/api";
+import { apiUrl } from "@/lib/api/client";
 import type { CandidateProfile, CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { DbImage } from "@/components/ui/db-image";
@@ -184,6 +185,19 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
   );
 };
 
+const fetchCvBlob = async (url: string) => {
+  const sources = [url, apiUrl(`/api/proxy-file?url=${encodeURIComponent(url)}`)];
+  for (const source of sources) {
+    try {
+      const response = await fetch(source);
+      if (response.ok) return await response.blob();
+    } catch {
+      // Try the next source.
+    }
+  }
+  throw new Error("CV unavailable");
+};
+
 const CvButton = ({
   name,
   url,
@@ -206,9 +220,7 @@ const CvButton = ({
     setDownloading(true);
     setError(null);
     try {
-      const response = await fetch(url);
-      if (!response.ok) throw new Error("Download failed");
-      const blob = await response.blob();
+      const blob = await fetchCvBlob(url);
       const objectUrl = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = objectUrl;
