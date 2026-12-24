@@ -30,6 +30,8 @@ const orbs = [
 ];
 const SAMPLES = 16;
 const heightAt = (place: number) => 100 - 400 * place * (1 - place);
+const rotationAt = (place: number) =>
+  Math.atan2(-4 * (1 - 2 * place), 1) * (180 / Math.PI) + 90;
 
 type DaySkyProps = {
   active: number;
@@ -123,25 +125,32 @@ const DaySky = ({ active, isCovered, reduceMotion }: DaySkyProps) => {
           transition={{ duration: reduceMotion ? 0 : 1.6, ease: "easeInOut" }}
           className="absolute flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
         >
-          <span
-            className={cn(
-              "relative flex size-12 items-center justify-center drop-shadow-lg transition-colors duration-1000",
-              orb.color,
-            )}
+          <motion.span
+            initial={{ rotate: rotationAt(places[0]) }}
+            animate={{ rotate: path.map(rotationAt) }}
+            transition={{ duration: reduceMotion ? 0 : 1.6, ease: "easeInOut" }}
+            className="absolute inset-0 flex items-center justify-center"
           >
-            <AnimatePresence initial={false}>
-              <motion.span
-                key={active}
-                initial={{ opacity: 0, scale: 0.4, rotate: -90 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={{ opacity: 0, scale: 0.4, rotate: 90 }}
-                transition={{ duration: 0.7, ease: "easeInOut" }}
-                className="absolute"
-              >
-                <Icon className="size-10 fill-current/20" strokeWidth={1.75} />
-              </motion.span>
-            </AnimatePresence>
-          </span>
+            <span
+              className={cn(
+                "relative flex size-12 items-center justify-center drop-shadow-lg transition-colors duration-1000",
+                orb.color,
+              )}
+            >
+              <AnimatePresence initial={false}>
+                <motion.span
+                  key={active}
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.4 }}
+                  transition={{ duration: 0.7, ease: "easeInOut" }}
+                  className="absolute"
+                >
+                  <Icon className="size-10 fill-current/20" strokeWidth={1.75} />
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </motion.span>
         </motion.span>
       </motion.div>
     </div>
