@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CloudSun, MoonStar, Sun, Sunrise, Sunset } from "lucide-react";
+import { PlaneIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const stars = [
@@ -22,11 +22,11 @@ const stars = [
 
 const places = [0.1, 0.3, 0.5, 0.7, 0.88];
 const orbs = [
-  { icon: Sunrise, color: "text-[#A9C731]" },
-  { icon: Sun, color: "text-[#A9C731]" },
-  { icon: CloudSun, color: "text-orange-400" },
-  { icon: Sunset, color: "text-red-500" },
-  { icon: MoonStar, color: "text-sky-400" },
+  { icon: PlaneIcon, color: "text-[#A9C731]" },
+  { icon: PlaneIcon, color: "text-[#A9C731]" },
+  { icon: PlaneIcon, color: "text-orange-400" },
+  { icon: PlaneIcon, color: "text-red-500" },
+  { icon: PlaneIcon, color: "text-sky-400" },
 ];
 const SAMPLES = 16;
 const heightAt = (place: number) => 100 - 400 * place * (1 - place);
