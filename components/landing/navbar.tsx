@@ -42,7 +42,7 @@ function isActive(pathname: string, href: string) {
   return target === "/" ? path === "/" : path === target || path.startsWith(`${target}/`)
 }
 
-export function Navbar() {
+export function Navbar({ inline = false }: { inline?: boolean }) {
   const pathname = usePathname() ?? "/"
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -63,14 +63,17 @@ export function Navbar() {
   }, [])
 
   const closeMobileMenu = () => setMobileMenuOpen(false)
-  const overHero = normalize(pathname) === "/" && !scrolled
+  const isHome = normalize(pathname) === "/"
+  if (isHome && !inline) return null
+  const floating = !inline && scrolled
+  const overHero = isHome && !floating
 
   return (
     <header
       className={[
         "inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled ? "fixed" : "absolute",
-        scrolled
+        inline ? "relative" : floating ? "fixed" : "absolute",
+        floating
           ? "border-b bg-background/85 shadow-sm backdrop-blur-xl"
           : "bg-transparent",
         overHero ? "px-4 sm:px-6 lg:px-8" : "",
@@ -80,8 +83,8 @@ export function Navbar() {
         className={[
           "mx-auto flex max-w-7xl items-center justify-between transition-colors",
           overHero
-            ? "mt-3 h-15 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
-            : "h-15 px-4 sm:px-6 lg:px-8",
+            ? "mt-3 h-14 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
+            : "h-14 px-4 sm:px-6 lg:px-8",
         ].join(" ")}
       >
         {/* Logo */}

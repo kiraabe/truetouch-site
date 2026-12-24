@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { preload } from "react-dom";
 import {
   MotionConfig,
@@ -30,9 +30,10 @@ type HeroProps = {
   navData: NavLinkItem[];
   moments: Moment[];
   showNavbar?: boolean;
+  navbar?: ReactNode;
 };
 
-const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
+const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
   const reduceMotion = Boolean(useReducedMotion());
   if (moments[0]) preload(moments[0].image, { as: "image", fetchPriority: "high" });
   const sectionRef = useRef<HTMLElement>(null);
@@ -67,9 +68,12 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
       <section
         ref={sectionRef}
         aria-label="International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
-        className="relative isolate flex min-h-svh flex-col bg-neutral-950 pt-24 pb-6 text-white"
+        className="relative isolate flex h-svh min-h-160 flex-col overflow-hidden bg-neutral-950 text-white"
       >
-        <div className="absolute inset-0 -z-10 overflow-hidden">
+        {navbar}
+        {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
+
+        <div className="absolute inset-0 -z-10">
           {moments.map((item, index) => (
             <motion.img
               key={item.id}
@@ -97,13 +101,11 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
           <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-black/35" />
         </div>
 
-        {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
-
-        <div className="my-auto w-full px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 md:gap-5 short-viewport:gap-2">
+        <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-end px-4 py-4 md:justify-center md:px-8 lg:px-16">
+          <div className="flex flex-col items-start gap-3 md:gap-5">
             <SkyBadge place="Your Partner in Global Recruitment" />
 
-            <h1 className="text-[clamp(2rem,min(4vw,7vh),3.5rem)] leading-none font-semibold">
+            <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl">
               {headline.map((line, index) => (
                 <span
                   key={line.text}
@@ -138,19 +140,17 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
           initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
-          className="mt-8 w-full px-4 sm:px-6 lg:px-8 short-viewport:mt-4"
+          className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 pb-4 md:px-8 lg:px-16"
         >
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 short-viewport:gap-2">
-            <TimeBar
-              moments={moments}
-              active={active}
-              isPlaying={isPlaying}
-              reduceMotion={reduceMotion}
-              duration={AUTOPLAY_MS / 1000}
-              onSelect={setActive}
-            />
-            <BookingBar isHighlighted={isHighlighted} />
-          </div>
+          <TimeBar
+            moments={moments}
+            active={active}
+            isPlaying={isPlaying}
+            reduceMotion={reduceMotion}
+            duration={AUTOPLAY_MS / 1000}
+            onSelect={setActive}
+          />
+          <BookingBar isHighlighted={isHighlighted} />
         </motion.div>
       </section>
     </MotionConfig>

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Hero78 from "@/components/shadcn-space/blocks/hero-78/hero";
 import type { NavLinkItem } from "@/components/shadcn-space/blocks/hero-78/navbar";
 import type { Moment } from "@/components/shadcn-space/blocks/hero-78/data";
@@ -48,11 +49,18 @@ const moments: Moment[] = [
   },
 ];
 
-const Hero78Page = ({ showNavbar = true }: { showNavbar?: boolean }) => (
+const Hero78Page = ({
+  showNavbar = true,
+  navbar,
+}: {
+  showNavbar?: boolean;
+  navbar?: ReactNode;
+}) => (
   <Hero78
     navData={navData}
     moments={moments}
     showNavbar={showNavbar}
+    navbar={navbar}
   />
 );
 

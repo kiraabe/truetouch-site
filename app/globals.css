@@ -4,7 +4,6 @@
 @import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant short-viewport (@media (max-height: 700px));
 
 @theme inline {
   --color-background: var(--background);

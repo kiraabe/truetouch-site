@@ -1,4 +1,5 @@
 import { About } from "@/components/landing/about"
+import { Navbar } from "@/components/landing/navbar"
 import { BlogLatest } from "@/components/landing/blog-latest"
 import Candidates from "@/components/shadcn-space/blocks/product-category-04/product-category"
 import { ContactSection } from "@/components/landing/contact-section"
@@ -16,7 +17,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero78Page showNavbar={false} />
+      <Hero78Page showNavbar={false} navbar={<Navbar inline />} />
       <About />
       <Product />
       <Features />
