@@ -33,7 +33,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
     setDetails([])
     try {
       await submitContact({
-        name: field("name"),
+        name: `${field("firstName")} ${field("lastName")}`.trim(),
         email: field("email"),
         phone: field("phone"),
         subject: field("subject"),
@@ -68,35 +68,44 @@ export function ContactForm({ className = "" }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={`grid gap-4 ${className}`} noValidate={false}>
+    <form onSubmit={onSubmit} className={`grid gap-5 ${className}`} noValidate={false}>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
-          <Label htmlFor="cf-name">Name</Label>
-          <Input id="cf-name" name="name" autoComplete="name" required maxLength={255} />
+          <Label htmlFor="cf-first-name">First name</Label>
+          <Input id="cf-first-name" name="firstName" autoComplete="given-name" placeholder="First name" required maxLength={127} className="h-10 px-3 shadow-xs" />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="cf-email">Email</Label>
-          <Input id="cf-email" name="email" type="email" autoComplete="email" required maxLength={255} />
+          <Label htmlFor="cf-last-name">Last name</Label>
+          <Input id="cf-last-name" name="lastName" autoComplete="family-name" placeholder="Last name" required maxLength={127} className="h-10 px-3 shadow-xs" />
         </div>
+      </div>
+
+      <div className="grid gap-2">
+        <Label htmlFor="cf-email">Email</Label>
+        <Input id="cf-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={255} className="h-10 px-3 shadow-xs" />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="cf-phone">Phone (optional)</Label>
-          <Input id="cf-phone" name="phone" type="tel" autoComplete="tel" maxLength={20} />
+          <Input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder="Your phone number" maxLength={20} className="h-10 px-3 shadow-xs" />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="cf-subject">Subject</Label>
-          <Input id="cf-subject" name="subject" required maxLength={255} />
+          <Label htmlFor="cf-subject">How can we help?</Label>
+          <select id="cf-subject" name="subject" required defaultValue="" className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50">
+            <option value="" disabled>Select a service</option>
+            <option value="Domestic worker recruitment">Domestic worker recruitment</option>
+            <option value="Professional worker recruitment">Professional worker recruitment</option>
+            <option value="General inquiry">General inquiry</option>
+          </select>
         </div>
       </div>
 
       <div className="grid gap-2">
         <Label htmlFor="cf-message">Message</Label>
-        <Textarea id="cf-message" name="message" required maxLength={5000} rows={5} />
+        <Textarea id="cf-message" name="message" placeholder="Tell us a little about your recruitment needs" required maxLength={5000} rows={4} className="min-h-24 resize-none shadow-xs" />
       </div>
 
-      {/* Honeypot: hidden from people and screen readers, bots tend to fill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
           Website
@@ -115,11 +124,9 @@ export function ContactForm({ className = "" }: { className?: string }) {
         </div>
       )}
 
-      <div>
-        <Button type="submit" disabled={status === "sending"}>
-          <Send /> {status === "sending" ? "Sending..." : "Send message"}
-        </Button>
-      </div>
+      <Button type="submit" disabled={status === "sending"} className="h-10 w-full bg-[#111827] px-4 text-white hover:bg-[#111827]/90">
+        <Send /> {status === "sending" ? "Sending..." : "Submit inquiry"}
+      </Button>
     </form>
   )
 }

@@ -1,57 +1,104 @@
 import type { Metadata } from "next"
-import { Clock, Mail, MapPin, Phone } from "lucide-react"
+import { BriefcaseBusiness, Mail, MapPin, Phone } from "lucide-react"
 
 import { ContactForm } from "@/components/landing/contact-form"
-import { Section } from "@/components/landing/section"
-import { SectionHeading } from "@/components/landing/section-heading"
 import { siteConfig } from "@/lib/site-config"
 
 export const metadata: Metadata = { title: "Contact" }
 
 export default function ContactPage() {
-  const { email, phone, address, hours } = siteConfig.contact
+  const { email, phone, address } = siteConfig.contact
   const details = [
     { icon: Mail, label: "Email", value: email, href: email ? `mailto:${email}` : "" },
     { icon: Phone, label: "Phone", value: phone, href: phone ? `tel:${phone.replace(/\s+/g, "")}` : "" },
     { icon: MapPin, label: "Address", value: address, href: "" },
-    { icon: Clock, label: "Hours", value: hours, href: "" },
-  ].filter((d) => d.value)
+    {
+      icon: BriefcaseBusiness,
+      label: "Recruitment services",
+      value: "Domestic and professional staffing in Saudi Arabia",
+      href: "",
+    },
+  ].filter((detail) => detail.value)
+  const mapQuery = encodeURIComponent(address || "Addis Ababa, Ethiopia")
+  const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
 
   return (
-    <Section className="pt-32 sm:pt-40">
-      <SectionHeading
-        eyebrow="CONTACT"
-        title="Get in touch"
-        description="Send us a message and we will get back to you."
-      />
+    <>
+      <section className="border-b px-4 pb-12 pt-32 sm:px-6 sm:pt-36 md:pb-16 md:pt-40 lg:px-8">
+        <div className="hero-in mx-auto max-w-4xl text-center">
+          <h1 className="text-balance text-4xl font-medium leading-tight tracking-[-0.04em] sm:text-5xl lg:text-[56px]">
+            Let’s talk about your hiring needs
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+            Get in touch with TrueTouch Foreign Employment and find the right recruitment support for your home or business.
+          </p>
+        </div>
+      </section>
 
-      <div className="mx-auto mt-14 grid max-w-5xl gap-10 lg:grid-cols-5">
-        <div className={details.length ? "lg:col-span-3" : "lg:col-span-5 lg:mx-auto lg:w-full lg:max-w-2xl"}>
-          <div className="rounded-2xl border bg-card p-6 shadow-xs sm:p-8">
-            <ContactForm />
+      <section className="border-b px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-6">
+          <div className="hero-in lg:col-span-6">
+            <h2 className="text-3xl font-medium leading-tight tracking-[-0.035em] sm:text-4xl">
+              Get in touch with us
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Tell us what you’re looking for. Our team is here to help with domestic and professional worker recruitment.
+            </p>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {details.map(({ icon: Icon, label, value, href }, index) => (
+                <article key={label} className="hero-in flex min-h-40 flex-col items-start rounded-lg border bg-card p-5 transition-colors hover:bg-muted/30 sm:p-6" style={{ animationDelay: `${index * 80}ms` }}>
+                  <span className="flex size-10 items-center justify-center rounded-lg bg-muted text-foreground">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="mt-5 text-sm font-medium">{label}</span>
+                  {href ? (
+                    <a href={href} className="mt-1 text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground hover:underline">
+                      {value}
+                    </a>
+                  ) : (
+                    <span className="mt-1 text-sm leading-6 text-muted-foreground">{value}</span>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="hero-in rounded-xl border bg-card p-6 shadow-xs sm:p-8 lg:col-span-5 lg:col-start-8" style={{ animationDelay: "100ms" }}>
+            <h2 className="text-2xl font-semibold tracking-tight">Start a conversation</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              Share a few details and we’ll be in touch.
+            </p>
+            <ContactForm className="mt-6" />
           </div>
         </div>
+      </section>
 
-        {details.length > 0 && (
-          <ul className="space-y-6 lg:col-span-2">
-            {details.map(({ icon: Icon, label, value, href }) => (
-              <li key={label} className="flex gap-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border bg-card">
-                  <Icon className="size-4" />
-                </span>
-                <div className="text-sm leading-6">
-                  <div className="font-medium">{label}</div>
-                  {href ? (
-                    <a href={href} className="text-muted-foreground hover:text-foreground">{value}</a>
-                  ) : (
-                    <div className="whitespace-pre-line text-muted-foreground">{value}</div>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </Section>
+      <section className="px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-xl border bg-muted shadow-xs">
+          <iframe
+            title="TrueTouch Foreign Employment location in Addis Ababa"
+            src={`https://maps.google.com/maps?q=${mapQuery}&z=13&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-[360px] w-full border-0 grayscale md:h-[500px]"
+          />
+          <div className="absolute bottom-6 left-6 hidden max-w-sm rounded-lg border bg-background p-6 shadow-lg md:block">
+            <h2 className="text-lg font-semibold">TrueTouch Foreign Employment</h2>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">{address}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{phone}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{email}</p>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
+            >
+              Get directions
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
