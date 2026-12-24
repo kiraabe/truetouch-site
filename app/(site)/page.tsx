@@ -7,7 +7,6 @@ import { Features } from "@/components/landing/features"
 import { GovernmentPlatforms } from "@/components/landing/government-platforms"
 import Hero78Page from "@/components/shadcn-space/blocks/hero-78"
 import { Product } from "@/components/landing/product"
-import { Team } from "@/components/landing/team"
 import { Testimonials } from "@/components/landing/testimonials"
 
 export default function HomePage() {
@@ -20,7 +19,6 @@ export default function HomePage() {
       <Candidates />     {/* data from the admin: available candidates */}
       <GovernmentPlatforms />
       <Testimonials />   {/* data from the admin: testimonials */}
-      <Team />
       <BlogLatest />     {/* data from the admin: latest blog posts */}
       <Faqs />
       <ContactSection />
