@@ -173,9 +173,9 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
             {overHero ? (
               <Link
                 href="/contact/"
-                className="group inline-flex items-center gap-2 rounded-full bg-white py-1 pr-5 pl-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[#A9C731]"
+                className="group inline-flex items-center gap-2 rounded-full bg-white py-1 pr-5 pl-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[#A9C731] hover:text-white"
               >
-                <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] transition-colors group-hover:bg-white">
+                <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950 transition-colors group-hover:bg-white">
                   <ArrowUpRight className="size-4" />
                 </span>
                 Contact us
