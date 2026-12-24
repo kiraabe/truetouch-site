@@ -73,7 +73,7 @@ export function About({
             ))}
           </Stagger>
 
-          <Link href={ctaHref} className={`${buttonVariants({ size: "lg" })} mt-8 h-11 gap-2 px-6`}>
+          <Link href={ctaHref} className={`${buttonVariants({ size: "lg" })} mt-8 h-11 gap-2 rounded-full px-6 !text-white`}>
             {ctaLabel}
             <ArrowRight className="size-4" />
           </Link>
