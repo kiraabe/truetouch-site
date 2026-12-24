@@ -69,7 +69,7 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
         aria-label="International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
         className="relative bg-neutral-950"
       >
-        <div className="sticky top-0 isolate flex h-svh min-h-160 flex-col overflow-hidden text-white">
+        <div className="sticky top-0 isolate flex min-h-svh flex-col overflow-hidden text-white">
           <div className="absolute inset-0 -z-10">
             {moments.map((item, index) => (
               <motion.img
