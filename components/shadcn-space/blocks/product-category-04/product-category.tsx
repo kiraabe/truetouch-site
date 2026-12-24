@@ -162,7 +162,7 @@ const Candidates = () => {
                 search={search}
                 onSearchChange={setSearch}
                 onSelect={setSelected}
-                className="px-0 sm:w-80 lg:w-96"
+                className="px-0 sm:w-96 lg:w-[32rem]"
               />
               <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end lg:w-auto">
                 <DropdownMenu09
