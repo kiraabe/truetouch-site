@@ -68,7 +68,7 @@ export function Footer() {
               <img
                 src="/images/truetouch-logo.webp"
                 alt={siteConfig.name}
-                className="h-16 w-auto"
+                className="h-24 w-auto"
               />
             </Link>
 
