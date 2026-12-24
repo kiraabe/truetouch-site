@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { homeAboutContent as about } from "@/lib/home-content"
 
 import { Section } from "./section"
@@ -73,7 +74,7 @@ export function About({
             ))}
           </Stagger>
 
-          <Link href={ctaHref} className={`${buttonVariants({ size: "lg" })} mt-8 h-11 gap-2 rounded-full px-6 !text-white`}>
+          <Link href={ctaHref} className={cn(buttonVariants({ size: "lg" }), "mt-8 h-11 gap-2 rounded-full px-6 !text-white")}>
             {ctaLabel}
             <ArrowRight className="size-4" />
           </Link>

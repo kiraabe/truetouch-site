@@ -13,9 +13,9 @@ export default function CTA({ className = "" }: CTAProps) {
   return (
     <section id="about-cta" className={`py-8 sm:py-20 ${className}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-16">
-        <div className="relative flex min-h-96 items-center justify-center overflow-hidden rounded-3xl border border-border bg-background px-6 text-foreground">
+        <div className="isolate relative flex min-h-96 items-center justify-center overflow-hidden rounded-3xl border border-border bg-background px-6 text-foreground before:pointer-events-none before:absolute before:inset-x-0 before:top-24 before:z-0 before:h-4/5 before:w-full before:rounded-full before:bg-linear-to-r before:from-sky-100 before:from-15% before:via-background before:via-55% before:to-amber-100 before:to-90% before:blur-3xl before:content-[''] dark:before:from-sky-400/10 dark:before:from-40% dark:before:via-background dark:before:via-55% dark:before:to-amber-300/10 dark:before:to-60%">
           <div
-            className="hero-in mx-auto flex flex-col items-center gap-6"
+            className="hero-in relative z-10 mx-auto flex flex-col items-center gap-6"
             style={{ animationDuration: "1s", animationDelay: "800ms" }}
           >
             <div className="flex flex-col items-center gap-3 text-center">
