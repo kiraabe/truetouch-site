@@ -40,8 +40,11 @@ function Avatar({ t, className }: { t: Testimonial; className: string }) {
 
 const roleOf = (t: Testimonial) => [t.designation, t.company_name].filter(Boolean).join(", ")
 
-export function Testimonials({ sampleFallback = true }: { sampleFallback?: boolean } = {}) {
-  const { data, loading } = useApi(getTestimonials)
+export function Testimonials({
+  sampleFallback = true,
+  initial = null,
+}: { sampleFallback?: boolean; initial?: { data: Testimonial[]; total: number } | null } = {}) {
+  const { data, loading } = useApi(getTestimonials, [], initial)
   const track = useRef<HTMLDivElement>(null)
 
   const live = data?.data ?? []

@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { getCandidates } from "@/lib/api";
-import type { CandidateSummary } from "@/lib/api";
+import type { CandidateSummary, Paginated } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { DbImage } from "@/components/ui/db-image";
 import { CandidateProfileDialog } from "./candidate-profile-dialog";
@@ -93,7 +93,7 @@ const CandidateCardButton = ({
   );
 };
 
-const Candidates = () => {
+const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> | null } = {}) => {
   const [search, setSearch] = useState<CandidateSearchState>({
     query: "",
     scope: "all",
@@ -103,7 +103,7 @@ const Candidates = () => {
   );
   const [sort, setSort] = useState<SortOption>("name-asc");
   const [selected, setSelected] = useState<CandidateSummary | null>(null);
-  const { data, loading, error } = useApi(loadCandidates);
+  const { data, loading, error } = useApi(loadCandidates, [], initial);
 
   const all: CandidateSummary[] = data?.data ?? [];
   const live: Candidate[] = all.map((c) => ({

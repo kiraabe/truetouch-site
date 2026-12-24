@@ -12,8 +12,12 @@ interface ApiState<T> {
  * Runs `fetcher` in the browser once on mount (and again whenever `deps` change).
  * Everything here is client-side because the site is a static export.
  */
-export function useApi<T>(fetcher: () => Promise<T>, deps: React.DependencyList = []): ApiState<T> {
-  const [state, setState] = React.useState<ApiState<T>>({ data: null, error: null, loading: true })
+export function useApi<T>(
+  fetcher: () => Promise<T>,
+  deps: React.DependencyList = [],
+  initial: T | null = null
+): ApiState<T> {
+  const [state, setState] = React.useState<ApiState<T>>({ data: initial, error: null, loading: initial === null })
 
   React.useEffect(() => {
     let cancelled = false

@@ -4,7 +4,7 @@ import Link from "next/link"
 
 import { Skeleton } from "@/components/ui/skeleton"
 import { useApi } from "@/hooks/use-api"
-import { getLatestBlogs } from "@/lib/api"
+import { getLatestBlogs, type BlogSummary, type Paginated } from "@/lib/api"
 
 import { BlogCard } from "./blog-card"
 import { Section } from "./section"
@@ -15,6 +15,7 @@ interface BlogLatestProps {
   eyebrow?: string
   title?: string
   description?: string
+  initial?: Paginated<BlogSummary> | null
 }
 
 /** Latest published posts from the admin. Hides itself when there are none. */
@@ -23,8 +24,9 @@ export function BlogLatest({
   eyebrow = "BLOG",
   title = "Latest Articles",
   description,
+  initial = null,
 }: BlogLatestProps) {
-  const { data, loading, error } = useApi(() => getLatestBlogs(limit), [limit])
+  const { data, loading, error } = useApi(() => getLatestBlogs(limit), [limit], initial)
   const posts = data?.data ?? []
 
   if (!loading && (error || posts.length === 0)) return null

@@ -9,8 +9,11 @@ import Hero78Page from "@/components/shadcn-space/blocks/hero-78"
 import { Product } from "@/components/landing/product"
 import { RolesGallery } from "@/components/landing/roles-gallery"
 import { Testimonials } from "@/components/landing/testimonials"
+import { getHomeInitialData } from "@/lib/api/server"
 
-export default function HomePage() {
+export default async function HomePage() {
+  const initial = await getHomeInitialData()
+
   return (
     <>
       <Hero78Page showNavbar={false} />
@@ -18,10 +21,10 @@ export default function HomePage() {
       <Product />
       <Features />
       <RolesGallery />
-      <Candidates />     {/* data from the admin: available candidates */}
+      <Candidates initial={initial.candidates} />     {/* data from the admin: available candidates */}
       <GovernmentPlatforms />
-      <Testimonials />   {/* data from the admin: testimonials */}
-      <BlogLatest />     {/* data from the admin: latest blog posts */}
+      <Testimonials initial={initial.testimonials} />   {/* data from the admin: testimonials */}
+      <BlogLatest initial={initial.blogs} />     {/* data from the admin: latest blog posts */}
       <Faqs />
       <ContactSection />
     </>
