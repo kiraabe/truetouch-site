@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, Search } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ArrowRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useApi } from "@/hooks/use-api";
 import { getCandidates } from "@/lib/api";
@@ -14,6 +13,15 @@ import { cn } from "@/lib/utils";
 import { DbImage } from "@/components/ui/db-image";
 import { CandidateProfileDialog } from "./candidate-profile-dialog";
 import { SectionHeading } from "@/components/landing/section-heading";
+import DropdownMenu08, {
+  matchesCandidateSearch,
+  type CandidateSearchState,
+} from "@/components/shadcn-space/dropdown-menu/dropdown-menu-08";
+import DropdownMenu09, {
+  EMPTY_CANDIDATE_FILTERS,
+  matchesCandidateFilters,
+  type CandidateFilters,
+} from "@/components/shadcn-space/dropdown-menu/dropdown-menu-09";
 
 interface Candidate {
   id: string;
@@ -32,7 +40,6 @@ const sortOptions: { value: SortOption; label: string }[] = [
   { value: "profession-asc", label: "Profession (A–Z)" },
 ];
 
-const ALL = "All";
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 const loadCandidates = () => {
   const params = new URLSearchParams(window.location.search);
@@ -86,13 +93,19 @@ const CandidateCardButton = ({
 };
 
 const Candidates = () => {
-  const [activeFilter, setActiveFilter] = useState(ALL);
-  const [query, setQuery] = useState("");
+  const [search, setSearch] = useState<CandidateSearchState>({
+    query: "",
+    scope: "all",
+  });
+  const [filters, setFilters] = useState<CandidateFilters>(
+    EMPTY_CANDIDATE_FILTERS,
+  );
   const [sort, setSort] = useState<SortOption>("name-asc");
   const [selected, setSelected] = useState<CandidateSummary | null>(null);
   const { data, loading, error } = useApi(loadCandidates);
 
-  const live: Candidate[] = (data?.data ?? []).map((c) => ({
+  const all: CandidateSummary[] = data?.data ?? [];
+  const live: Candidate[] = all.map((c) => ({
     id: c.id,
     name: c.full_name,
     profession: c.profession?.trim() ?? "",
@@ -107,20 +120,12 @@ const Candidates = () => {
     image: c.profile_picture_url,
     source: c,
   }));
-  const candidates = live;
-  const filters = [
-    ALL,
-    ...new Set(candidates.map((c) => c.profession).filter(Boolean)),
-  ].slice(0, 6);
 
-  const search = query.trim().toLowerCase();
-  const visible = candidates
-    .filter((c) => activeFilter === ALL || c.profession === activeFilter)
+  const visible = live
     .filter(
       (c) =>
-        !search ||
-        c.name.toLowerCase().includes(search) ||
-        c.profession.toLowerCase().includes(search),
+        matchesCandidateFilters(c.source, filters) &&
+        matchesCandidateSearch(c.source, search),
     )
     .sort((a, b) => {
       if (sort === "name-desc") return b.name.localeCompare(a.name);
@@ -143,50 +148,30 @@ const Candidates = () => {
               description="Browse by profession, then tell us who you need."
             />
 
-            {/* Centered Filters */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1, ease }}
-              className="flex min-h-9 flex-wrap justify-center gap-2"
+              className="flex w-full flex-col items-center gap-3"
             >
-              {!loading &&
-                filters.map((filter) => (
-                  <Button
-                    key={filter}
-                    variant={activeFilter === filter ? "default" : "outline"}
-                    aria-pressed={activeFilter === filter}
-                    onClick={() => setActiveFilter(filter)}
-                    className={cn(
-                      "rounded-lg px-5 h-9 text-sm font-medium transition-all duration-200 cursor-pointer",
-                      activeFilter === filter
-                        ? "bg-foreground text-background hover:bg-foreground/90 border-transparent"
-                        : "border-border text-foreground hover:bg-accent dark:bg-background dark:border-border",
-                    )}
-                  >
-                    {filter}
-                  </Button>
-                ))}
+              <DropdownMenu08
+                candidates={all}
+                search={search}
+                onSearchChange={setSearch}
+                onSelect={setSelected}
+              />
+              <DropdownMenu09
+                candidates={all}
+                value={filters}
+                onChange={setFilters}
+                matchCount={visible.length}
+              />
             </motion.div>
+          </div>
 
-            {/* Search and Sort */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15, ease }}
-              className="flex w-full max-w-xl flex-col gap-2 sm:flex-row"
-            >
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search by name or profession"
-                  aria-label="Search candidates"
-                  className="h-9 pl-9"
-                />
-              </div>
+          {/* Responsive Grid */}
+          <div className="w-full">
+            <div className="mb-4 flex justify-end">
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortOption)}
@@ -199,11 +184,7 @@ const Candidates = () => {
                   </option>
                 ))}
               </select>
-            </motion.div>
-          </div>
-
-          {/* Responsive Grid */}
-          <div className="w-full">
+            </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {loading &&
                 Array.from({ length: 4 }, (_, i) => (
