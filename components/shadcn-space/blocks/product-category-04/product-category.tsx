@@ -41,6 +41,7 @@ const sortOptions: { value: SortOption; label: string }[] = [
 ];
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
+const HOME_PREVIEW_COUNT = 6;
 const loadCandidates = () => {
   const params = new URLSearchParams(window.location.search);
   return getCandidates({
@@ -186,12 +187,12 @@ const Candidates = () => {
                 </select>
               </div>
             </motion.div>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {loading &&
-                Array.from({ length: 4 }, (_, i) => (
+                Array.from({ length: HOME_PREVIEW_COUNT }, (_, i) => (
                   <Skeleton key={i} className="aspect-[3/4] w-full rounded-xl" />
                 ))}
-              {visible.map((candidate, index) => (
+              {visible.slice(0, HOME_PREVIEW_COUNT).map((candidate, index) => (
                 <motion.div
                   key={candidate.id}
                   initial={{ opacity: 0, y: 20 }}
