@@ -237,7 +237,7 @@ const Candidates = () => {
                 "h-9 px-6 rounded-lg font-medium border-border group hover:bg-accent dark:bg-background dark:border-border",
               )}
             >
-              Request candidates
+              See more
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </motion.div>
