@@ -2,16 +2,17 @@
 
 import {
   MonitorIcon,
+  MoonIcon,
   PaletteIcon,
-  PlaneIcon,
+  SunIcon,
 } from "lucide-react"
 import { useTheme } from "@/components/ui/theme-provider"
 
 import { cn } from "@/lib/utils"
 
 const themes = [
-  { value: "light", icon: PlaneIcon, label: "Light" },
-  { value: "dark", icon: PlaneIcon, label: "Dark" },
+  { value: "light", icon: SunIcon, label: "Light" },
+  { value: "dark", icon: MoonIcon, label: "Dark" },
   { value: "system", icon: MonitorIcon, label: "System" },
 ] as const
 
@@ -27,7 +28,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
   }
 
   if (compact) {
-    const Icon = PlaneIcon
+    const Icon = theme === "dark" ? MoonIcon : SunIcon
 
     return (
       <button
