@@ -11,6 +11,8 @@ import { ApiError, submitContact } from "@/lib/api"
 
 type Status = "idle" | "sending" | "sent" | "error"
 
+const CONTACT_SUBJECT = "Website enquiry"
+
 /**
  * Posts to POST /api/contact-us. Messages show up in the admin's "Contact Messages"
  * page (and notify admins). Drop it anywhere: <ContactForm />.
@@ -33,10 +35,10 @@ export function ContactForm({ className = "" }: { className?: string }) {
     setDetails([])
     try {
       await submitContact({
-        name: `${field("firstName")} ${field("lastName")}`.trim(),
+        name: field("fullName").trim(),
         email: field("email"),
         phone: field("phone"),
-        subject: field("subject"),
+        subject: CONTACT_SUBJECT,
         message: field("message"),
         website: field("website"),
       })
@@ -69,15 +71,9 @@ export function ContactForm({ className = "" }: { className?: string }) {
 
   return (
     <form onSubmit={onSubmit} className={`grid gap-5 ${className}`} noValidate={false}>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="grid gap-2">
-          <Label htmlFor="cf-first-name">First name</Label>
-          <Input id="cf-first-name" name="firstName" autoComplete="given-name" placeholder="First name" required maxLength={127} className="h-10 px-3 shadow-xs" />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="cf-last-name">Last name</Label>
-          <Input id="cf-last-name" name="lastName" autoComplete="family-name" placeholder="Last name" required maxLength={127} className="h-10 px-3 shadow-xs" />
-        </div>
+      <div className="grid gap-2">
+        <Label htmlFor="cf-full-name">Full name</Label>
+        <Input id="cf-full-name" name="fullName" autoComplete="name" placeholder="Full name" required maxLength={255} className="h-10 px-3 shadow-xs" />
       </div>
 
       <div className="grid gap-2">
@@ -85,19 +81,9 @@ export function ContactForm({ className = "" }: { className?: string }) {
         <Input id="cf-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={255} className="h-10 px-3 shadow-xs" />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="grid gap-2">
-          <Label htmlFor="cf-phone">Phone (optional)</Label>
-          <Input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder="Your phone number" maxLength={20} className="h-10 px-3 shadow-xs" />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="cf-subject">How can we help?</Label>
-          <select id="cf-subject" name="subject" required defaultValue="General inquiry" className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50">
-            <option value="Domestic worker recruitment">Domestic worker recruitment</option>
-            <option value="Professional worker recruitment">Professional worker recruitment</option>
-            <option value="General inquiry">General inquiry</option>
-          </select>
-        </div>
+      <div className="grid gap-2">
+        <Label htmlFor="cf-phone">Phone (optional)</Label>
+        <Input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder="Your phone number" maxLength={20} className="h-10 px-3 shadow-xs" />
       </div>
 
       <div className="grid gap-2">
