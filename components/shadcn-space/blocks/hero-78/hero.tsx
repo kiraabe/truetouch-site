@@ -67,93 +67,87 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
       <section
         ref={sectionRef}
         aria-label="International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
-        className="relative bg-neutral-950"
+        className="relative isolate flex min-h-svh flex-col bg-neutral-950 pt-28 pb-6 text-white"
       >
-        <div className="relative isolate flex min-h-svh flex-col text-white">
-          <div className="absolute inset-0 -z-10 overflow-hidden">
-            {moments.map((item, index) => (
-              <motion.img
-                key={item.id}
-                src={item.image}
-                alt={index === active ? item.alt : ""}
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "auto"}
-                initial={false}
-                animate={{
-                  opacity: index === active ? 1 : 0,
-                  scale: index === active || reduceMotion ? 1 : 1.06,
-                }}
-                transition={{ duration: 1.6, ease: "easeInOut" }}
-                className="absolute inset-0 size-full object-cover"
-              />
-            ))}
-
-            <DaySky
-              active={active}
-              isCovered={false}
-              reduceMotion={reduceMotion}
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          {moments.map((item, index) => (
+            <motion.img
+              key={item.id}
+              src={item.image}
+              alt={index === active ? item.alt : ""}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              initial={false}
+              animate={{
+                opacity: index === active ? 1 : 0,
+                scale: index === active || reduceMotion ? 1 : 1.06,
+              }}
+              transition={{ duration: 1.6, ease: "easeInOut" }}
+              className="absolute inset-0 size-full object-cover"
             />
+          ))}
 
-            <div className="absolute inset-0 bg-linear-to-r from-black/65 via-black/20 to-transparent" />
-            <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-black/35" />
-          </div>
+          <DaySky
+            active={active}
+            isCovered={false}
+            reduceMotion={reduceMotion}
+          />
 
-          <div className="relative flex flex-1 flex-col">
-            {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
-
-            <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 lg:px-16">
-              <div className="flex min-w-0 flex-col items-start gap-3 md:gap-5">
-                <SkyBadge place="Your Partner in Global Recruitment" />
-
-                <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl">
-                  {headline.map((line, index) => (
-                    <span
-                      key={line.text}
-                      className="block overflow-hidden pb-2"
-                    >
-                      <motion.span
-                        initial={{ y: "110%" }}
-                        animate={{ y: "0%" }}
-                        transition={{
-                          duration: 1.1,
-                          ease: EASE,
-                          delay: 0.3 + index * 0.16,
-                        }}
-                        className={cn(
-                          "block",
-                          line.accent && "text-[#A9C731]",
-                        )}
-                      >
-                        {line.text}{" "}
-                      </motion.span>
-                    </span>
-                  ))}
-                </h1>
-
-                <p className="max-w-2xl text-sm text-white/90 md:text-base">
-                  True Touch connects employers with vetted, skilled professionals from Asia and Africa. We provide reliable domestic helpers, healthcare workers, chefs, and skilled labor across the Gulf, Middle East, and beyond.
-                </p>
-              </div>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 48 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
-              className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 pt-8 pb-24 sm:pb-28 md:px-8 md:pb-24 lg:px-16"
-            >
-              <TimeBar
-                moments={moments}
-                active={active}
-                isPlaying={isPlaying}
-                reduceMotion={reduceMotion}
-                duration={AUTOPLAY_MS / 1000}
-                onSelect={setActive}
-              />
-              <BookingBar isHighlighted={isHighlighted} />
-            </motion.div>
-          </div>
+          <div className="absolute inset-0 bg-linear-to-r from-black/65 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-black/35" />
         </div>
+
+        {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
+
+        <div className="my-auto mx-auto flex w-full max-w-7xl flex-col items-start gap-3 px-4 md:gap-5 md:px-8 lg:px-16">
+          <SkyBadge place="Your Partner in Global Recruitment" />
+
+          <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl">
+            {headline.map((line, index) => (
+              <span
+                key={line.text}
+                className="block overflow-hidden pb-2"
+              >
+                <motion.span
+                  initial={{ y: "110%" }}
+                  animate={{ y: "0%" }}
+                  transition={{
+                    duration: 1.1,
+                    ease: EASE,
+                    delay: 0.3 + index * 0.16,
+                  }}
+                  className={cn(
+                    "block",
+                    line.accent && "text-[#A9C731]",
+                  )}
+                >
+                  {line.text}{" "}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+
+          <p className="max-w-2xl text-sm text-white/90 md:text-base">
+            True Touch connects employers with vetted, skilled professionals from Asia and Africa. We provide reliable domestic helpers, healthcare workers, chefs, and skilled labor across the Gulf, Middle East, and beyond.
+          </p>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 48 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
+          className="mx-auto mt-8 flex w-full max-w-7xl flex-col gap-3 px-4 md:px-8 lg:px-16"
+        >
+          <TimeBar
+            moments={moments}
+            active={active}
+            isPlaying={isPlaying}
+            reduceMotion={reduceMotion}
+            duration={AUTOPLAY_MS / 1000}
+            onSelect={setActive}
+          />
+          <BookingBar isHighlighted={isHighlighted} />
+        </motion.div>
       </section>
     </MotionConfig>
   );
