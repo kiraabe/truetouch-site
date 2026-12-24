@@ -9,37 +9,37 @@ import { SectionHeading } from "./section-heading"
 
 const roles = [
   {
-    label: "Household support",
-    title: "A little more help at home.",
-    description: "Find household support suited to your family's needs and day-to-day routine.",
+    label: "Airport departure",
+    title: "Ready for the journey ahead.",
+    description: "Candidates arrive at the airport with their luggage and travel papers, ready to fly out.",
     image: "/images/who-we-help-1.webp",
     alt: "Two candidates with luggage at Addis Ababa Bole International Airport",
   },
   {
-    label: "Childcare",
-    title: "Care for growing families.",
-    description: "Explore childcare and caregiving roles for the people who matter most.",
+    label: "Group travel",
+    title: "Travelling together, prepared as one team.",
+    description: "Matching uniforms make groups easy to find and guide through airport procedures.",
     image: "/images/who-we-help-2.webp",
     alt: "Group of candidates in matching green uniforms and white shirts",
   },
   {
-    label: "Culinary",
-    title: "Good work starts in the kitchen.",
-    description: "Connect with culinary professionals for homes and hospitality teams.",
+    label: "Team transfer",
+    title: "Organised from the first step.",
+    description: "Large groups are gathered and checked in together before their flight.",
     image: "/images/who-we-help-3.webp",
     alt: "Larger group of candidates in green uniforms outside the airport",
   },
   {
-    label: "Healthcare",
-    title: "Support with care at its heart.",
-    description: "Find experienced people for healthcare and elderly care roles.",
+    label: "Travel documents",
+    title: "Every passport and document in order.",
+    description: "Passports and paperwork are checked before candidates set off.",
     image: "/images/who-we-help-4.webp",
     alt: "Three candidates holding passports and documents at the airport",
   },
   {
-    label: "Skilled work",
-    title: "The right skills for the job.",
-    description: "Source skilled and semi-skilled professionals for your business.",
+    label: "Arrival support",
+    title: "Supported at every airport step.",
+    description: "From the terminal to the gate, our team keeps candidates informed as they travel.",
     image: "/images/who-we-help-5.webp",
     alt: "Five candidates in blue headscarves in front of the airport terminal",
   },
@@ -53,9 +53,9 @@ export function RolesGallery() {
       <Reveal>
         <SectionHeading
           align="left"
-          eyebrow="WHO WE HELP"
-          title="People for the Work and Care That Matter."
-          description="Explore the kinds of roles our team helps families and businesses recruit for across Saudi Arabia."
+          eyebrow="TRAVEL SUPPORT"
+          title="Employees Travelling With Care."
+          description="See how our team prepares and accompanies candidates on their journey from departure to their new workplace in Saudi Arabia."
         />
       </Reveal>
 
