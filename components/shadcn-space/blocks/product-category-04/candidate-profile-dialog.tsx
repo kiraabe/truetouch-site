@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Dialog } from "@base-ui/react/dialog";
 import { Tabs } from "@base-ui/react/tabs";
 import { ChevronLeft, ChevronRight, Download, Mail, X } from "lucide-react";
@@ -14,6 +13,7 @@ import { apiUrl } from "@/lib/api/client";
 import type { CandidateProfile, CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { DbImage } from "@/components/ui/db-image";
+import { siteConfig } from "@/lib/site-config";
 
 interface CandidateProfileDialogProps {
   candidate: CandidateSummary | null;
@@ -43,6 +43,26 @@ const CandidateProfileDialog = ({ candidate, onClose }: CandidateProfileDialogPr
       </Dialog.Portal>
     </Dialog.Root>
   );
+};
+
+const WHATSAPP_NUMBER = siteConfig.contact.phone.replace(/\D/g, "");
+
+const whatsappEnquiryUrl = (summary: CandidateSummary) => {
+  const message = [
+    "Hello TruTouch,",
+    "",
+    "I am interested in hiring the following candidate:",
+    "",
+    `Name: ${summary.full_name}`,
+    `Profession: ${summary.profession ?? "N/A"}`,
+    `Nationality: ${summary.nationality ?? "N/A"}`,
+    `Preferred Country: ${summary.preferred_work_country ?? "N/A"}`,
+    "",
+    "Could you please provide more information about this candidate and the recruitment process?",
+    "",
+    "Thank you.",
+  ].join("\n");
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 };
 
 const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
@@ -103,13 +123,15 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
 
           <div className="flex flex-wrap gap-3">
             <CvButton name={summary.full_name} url={profile?.cv_url ?? null} loading={loading} />
-            <Link
-              href="/contact/"
+            <a
+              href={whatsappEnquiryUrl(summary)}
+              target="_blank"
+              rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "default" }), "h-9 gap-2 rounded-lg px-5 text-white")}
             >
               <Mail className="size-4" />
               Contact / Enquire About Candidate
-            </Link>
+            </a>
           </div>
 
           <ProfileTabs summary={summary} profile={profile} />
