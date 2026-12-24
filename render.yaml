@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: truetouch-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
+      - key: FILE_SERVER_URL
+        sync: false
+      # Website origin(s), comma-separated, no trailing slash
+      - key: CORS_ORIGIN
+        sync: false
+
+  - type: web
+    name: truetouch-site
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # API origin, no trailing slash. Inlined at build time, so redeploy after changing it.
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
