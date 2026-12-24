@@ -105,7 +105,7 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
             <CvButton name={summary.full_name} url={profile?.cv_url ?? null} loading={loading} />
             <Link
               href="/contact/"
-              className={cn(buttonVariants({ variant: "default" }), "h-9 gap-2 rounded-lg px-5")}
+              className={cn(buttonVariants({ variant: "default" }), "h-9 gap-2 rounded-lg px-5 text-white")}
             >
               <Mail className="size-4" />
               Contact / Enquire About Candidate
