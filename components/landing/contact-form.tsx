@@ -92,8 +92,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
         </div>
         <div className="grid gap-2">
           <Label htmlFor="cf-subject">How can we help?</Label>
-          <select id="cf-subject" name="subject" required defaultValue="" className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50">
-            <option value="" disabled>Select a service</option>
+          <select id="cf-subject" name="subject" required defaultValue="General inquiry" className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50">
             <option value="Domestic worker recruitment">Domestic worker recruitment</option>
             <option value="Professional worker recruitment">Professional worker recruitment</option>
             <option value="General inquiry">General inquiry</option>
