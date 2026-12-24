@@ -15,7 +15,7 @@ services:
       - key: SERVE_FRONTEND_DIR
         value: ../out
       - key: NEXT_PUBLIC_API_URL
-        value: https://truetouch.onrender.com
+        value: https://truetouch-site-dec24-4.onrender.com
       - key: DATABASE_URL
         sync: false
       - key: FILE_SERVER_URL
