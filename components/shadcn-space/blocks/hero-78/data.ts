@@ -2,8 +2,6 @@ export type Moment = {
   id: string;
   label: string;
   time: string;
-  title: string;
-  note: string;
   image: string;
   alt: string;
 };

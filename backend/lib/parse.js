@@ -41,7 +41,7 @@ function parseList(raw) {
     if (Array.isArray(input)) { input.forEach((i) => visit(i, depth)); return; }
     const s = String(input).trim();
     if (!s) return;
-    if (depth > 4) { push(s); return; }
+    if (depth > 12) { push(s); return; }
 
     if (s.startsWith('[') || (s.startsWith('"') && s.endsWith('"'))) {
       try { visit(JSON.parse(s), depth + 1); return; } catch { /* not JSON */ }

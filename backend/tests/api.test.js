@@ -23,6 +23,7 @@ const mockDb = {
       body_en: '<p>Body</p>', author_bio_en: 'Bio', pull_quote_en: null, previous_post_slug: null, next_post_slug: null, view_count: 4,
     }] };
     if (/FROM testimonials/.test(sql)) return { rows: [{ id: 1, client_name: 'Sam', company_name: 'Co', designation: 'CEO', rating: 5, testimonial_text: 'Great', avatar_image: 'testimonials/x.png' }] };
+    if (/SELECT DISTINCT TRIM\(skill_level\)/.test(sql)) return { rows: [{ v: '{Skilled,"Semi-skilled"}' }, { v: 'Organization,Organizatio,Time Management\\\\' }] };
     if (/FROM candidates/.test(sql)) return { rows: [{
       id: '22222222-2222-2222-2222-222222222222', full_name: 'Jane', profession: 'Chef', location: 'Dubai',
       preferred_work_country: 'UAE', profile_picture: 'p.jpg', religion: null, nationality: 'X', gender: 'F', status: 'available',
@@ -74,6 +75,21 @@ test('candidate SQL never selects private columns', async () => {
   for (const secret of ['passport_number', 'phone_number', 'medical_status', 'password_hash', 'SELECT *']) {
     assert.ok(!sql.includes(secret), `SQL must not contain ${secret}`);
   }
+});
+
+test('candidate search filters by profession, destination and skill', async () => {
+  await get('/api/candidates?profession=Chef&country=UAE&skill=Meal%20Preparation');
+  const list = calls.filter((call) => /FROM candidates/.test(call.sql) && !/COUNT/.test(call.sql)).at(-1);
+  assert.match(list.sql, /LOWER\(TRIM\(job_category\)\) = LOWER\(\$1\)/);
+  assert.match(list.sql, /LOWER\(TRIM\(preferred_work_country\)\) = LOWER\(\$2\)/);
+  assert.match(list.sql, /skill_level ILIKE \$3/);
+  assert.deepEqual(list.params, ['Chef', 'UAE', '%Meal Preparation%', 100, 0]);
+});
+
+test('candidate filter options include parsed skill values', async () => {
+  const { status, body } = await get('/api/candidates/filter-options');
+  assert.equal(status, 200);
+  assert.deepEqual(body.skillLevels, ['Organization', 'Semi-skilled', 'Skilled']);
 });
 
 test('candidate detail shapes skills, languages and cv', async () => {

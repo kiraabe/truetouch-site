@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
-import { ConciergeBell, Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -31,14 +33,15 @@ const Navbar = ({ navData, onBook }: NavbarProps) => {
   return (
     <header className="mx-auto w-full max-w-7xl px-4 pt-3 md:px-8 md:pt-4 lg:px-16">
       <div className="flex w-full items-center justify-between gap-4 rounded-full bg-white/10 py-2 pr-1.5 pl-2 backdrop-blur-md">
-        <a href="#" className="shrink-0 transition-opacity hover:opacity-80">
-          <img
-            src="https://images.shadcnspace.com/assets/logo/shadcnspace-logo-white.svg"
-            alt="shadcnspace"
+        <Link href="/" className="shrink-0 transition-opacity hover:opacity-80">
+          <Image
+            src="/images/truetouch-logo.webp"
+            alt="TrueTouch"
             width={147}
             height={40}
+            className="brightness-0 invert"
           />
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
           {navData.map((item) => {
@@ -71,10 +74,10 @@ const Navbar = ({ navData, onBook }: NavbarProps) => {
                 transition={{ duration: 1, repeat: Infinity, repeatDelay: 2.5 }}
                 className="flex origin-bottom"
               >
-                <ConciergeBell className="size-4" />
+                <Search className="size-4" />
               </motion.span>
             </span>
-            Reserve
+            Search candidates
           </Button>
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>

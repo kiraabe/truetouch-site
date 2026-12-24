@@ -65,6 +65,8 @@ test('parseList: all stored shapes', () => {
   assert.deepEqual(parseList('{Skilled,"Semi-skilled"}'), ['Skilled', 'Semi-skilled']);
   assert.deepEqual(parseList('["English","Arabic"]'), ['English', 'Arabic']);
   assert.deepEqual(parseList('{"[\\"English\\",\\"Arabic\\"]","English"}'), ['English', 'Arabic']);
+  const nestedSkills = Array.from({ length: 8 }, () => null).reduce((value) => JSON.stringify([value]), 'Dishwashing');
+  assert.deepEqual(parseList(nestedSkills), ['Dishwashing']);
   assert.deepEqual(parseList(null), []);
   assert.deepEqual(parseList(''), []);
 });

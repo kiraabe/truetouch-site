@@ -1,4 +1,4 @@
-import { TreePalm } from "lucide-react";
+import { Globe2 } from "lucide-react";
 
 type SkyBadgeProps = {
   place: string;
@@ -10,7 +10,7 @@ const SkyBadge = ({ place }: SkyBadgeProps) => (
       aria-hidden="true"
       className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950"
     >
-      <TreePalm className="size-4" />
+      <Globe2 className="size-4" />
     </span>
     <p className="text-xs font-medium tracking-widest uppercase">{place}</p>
   </div>

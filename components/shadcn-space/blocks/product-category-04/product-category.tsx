@@ -33,7 +33,15 @@ const sortOptions: { value: SortOption; label: string }[] = [
 
 const ALL = "All";
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
-const loadCandidates = () => getCandidates({ limit: 12 });
+const loadCandidates = () => {
+  const params = new URLSearchParams(window.location.search);
+  return getCandidates({
+    limit: 12,
+    profession: params.get("profession") ?? undefined,
+    country: params.get("country") ?? undefined,
+    skill: params.get("skill") ?? undefined,
+  });
+};
 
 const CandidateCardButton = ({
   candidate,

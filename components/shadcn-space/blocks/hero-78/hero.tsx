@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  AnimatePresence,
   MotionConfig,
   motion,
   useReducedMotion,
@@ -14,10 +13,7 @@ import Navbar, {
 } from "@/components/shadcn-space/blocks/hero-78/navbar";
 import SkyBadge from "@/components/shadcn-space/blocks/hero-78/sky-badge";
 import TimeBar from "@/components/shadcn-space/blocks/hero-78/time-bar";
-import type {
-  Moment,
-  Room,
-} from "@/components/shadcn-space/blocks/hero-78/data";
+import type { Moment } from "@/components/shadcn-space/blocks/hero-78/data";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -25,30 +21,26 @@ const HIGHLIGHT_MS = 1800;
 const AUTOPLAY_MS = 5000;
 
 const headline = [
-  { text: "Your island stay,", accent: false },
-  { text: "made for rest.", accent: true },
+  { text: "Hire Skilled Workers", accent: false },
+  { text: "with True Touch", accent: true },
 ];
 
 type HeroProps = {
   navData: NavLinkItem[];
   moments: Moment[];
-  rooms: Room[];
   showNavbar?: boolean;
 };
 
-const Hero78 = ({ navData, moments, rooms, showNavbar = true }: HeroProps) => {
+const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
   const reduceMotion = Boolean(useReducedMotion());
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const [roomIndex, setRoomIndex] = useState(0);
   const [isHighlighted, setIsHighlighted] = useState(false);
 
   const isPlaying = true;
-  const moment = moments[active];
   const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
 
-  const bookRoom = (index: number) => {
-    setRoomIndex(index);
+  const focusSearch = () => {
     setIsHighlighted(true);
     sectionRef.current?.scrollIntoView({ behavior });
   };
@@ -72,7 +64,7 @@ const Hero78 = ({ navData, moments, rooms, showNavbar = true }: HeroProps) => {
     <MotionConfig reducedMotion="user">
       <section
         ref={sectionRef}
-        aria-label="A day at the resort"
+        aria-label="International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
         className="relative bg-neutral-950"
       >
         <div className="sticky top-0 isolate flex h-svh min-h-160 flex-col overflow-hidden text-white">
@@ -103,13 +95,11 @@ const Hero78 = ({ navData, moments, rooms, showNavbar = true }: HeroProps) => {
           </div>
 
           <div className="relative flex min-h-0 flex-1 flex-col">
-            {showNavbar && (
-              <Navbar navData={navData} onBook={() => bookRoom(roomIndex)} />
-            )}
+            {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
 
             <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-end gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 lg:px-16">
               <div className="flex min-w-0 flex-col items-start gap-3 md:gap-5">
-                <SkyBadge place="Solmara Lagoon" />
+                <SkyBadge place="Your Partner in Global Recruitment" />
 
                 <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl">
                   {headline.map((line, index) => (
@@ -136,24 +126,9 @@ const Hero78 = ({ navData, moments, rooms, showNavbar = true }: HeroProps) => {
                   ))}
                 </h1>
 
-                <div
-                  aria-live={reduceMotion ? "polite" : "off"}
-                  className="grid"
-                >
-                  <AnimatePresence initial={false}>
-                    <motion.p
-                      key={moment.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -12 }}
-                      transition={{ duration: 0.6, ease: EASE }}
-                      className="col-start-1 row-start-1 text-sm text-white/90 md:text-base"
-                    >
-                      <span className="font-semibold">{moment.title}.</span>{" "}
-                      {moment.note}.
-                    </motion.p>
-                  </AnimatePresence>
-                </div>
+                <p className="max-w-2xl text-sm text-white/90 md:text-base">
+                  True Touch connects employers with vetted, skilled professionals from Asia and Africa. We provide reliable domestic helpers, healthcare workers, chefs, and skilled labor across the Gulf, Middle East, and beyond.
+                </p>
               </div>
             </div>
 
@@ -171,12 +146,7 @@ const Hero78 = ({ navData, moments, rooms, showNavbar = true }: HeroProps) => {
                 duration={AUTOPLAY_MS / 1000}
                 onSelect={setActive}
               />
-              <BookingBar
-                rooms={rooms}
-                roomIndex={roomIndex}
-                onRoomChange={setRoomIndex}
-                isHighlighted={isHighlighted}
-              />
+              <BookingBar isHighlighted={isHighlighted} />
             </motion.div>
           </div>
         </div>

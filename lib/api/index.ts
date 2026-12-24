@@ -34,8 +34,27 @@ export const getTestimonials = () =>
 export const submitContact = (payload: ContactPayload) =>
   apiFetch<ContactResponse>("/api/contact-us", { method: "POST", body: payload })
 
-export const getCandidates = (params: { limit?: number } = {}) =>
-  apiFetch<Paginated<CandidateSummary>>(`/api/candidates${params.limit ? `?limit=${params.limit}` : ""}`)
+export const getCandidates = (params: {
+  limit?: number
+  profession?: string
+  country?: string
+  skill?: string
+} = {}) => {
+  const query = new URLSearchParams()
+  if (params.limit) query.set("limit", String(params.limit))
+  if (params.profession) query.set("profession", params.profession)
+  if (params.country) query.set("country", params.country)
+  if (params.skill) query.set("skill", params.skill)
+  const qs = query.toString()
+  return apiFetch<Paginated<CandidateSummary>>(`/api/candidates${qs ? `?${qs}` : ""}`)
+}
+
+export const getCandidateFilterOptions = () =>
+  apiFetch<{
+    professions: string[]
+    preferredWorkCountries: string[]
+    skillLevels: string[]
+  }>("/api/candidates/filter-options")
 
 export const getCandidate = (id: string) =>
   apiFetch<CandidateProfile>(`/api/candidates/${encodeURIComponent(id)}`)

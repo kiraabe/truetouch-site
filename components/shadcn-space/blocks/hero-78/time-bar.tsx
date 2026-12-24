@@ -29,7 +29,7 @@ const TimeBar = ({
   return (
     <div
       role="group"
-      aria-label="Time of day"
+      aria-label="Recruitment stages"
       className="relative flex w-full items-start justify-between px-4 md:px-6"
     >
       <div

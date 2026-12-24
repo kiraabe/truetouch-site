@@ -42,7 +42,7 @@ function shapeListItem(r) {
   };
 }
 
-// GET /api/candidates?limit=&offset=&q=&profession=&location=&country=&religion=
+// GET /api/candidates?limit=&offset=&q=&profession=&location=&country=&religion=&skill=
 router.get('/candidates', asyncHandler(async (req, res) => {
   const limit = clampInt(req.query.limit, 100, 1, 500);
   const offset = clampInt(req.query.offset, 0, 0, 1e6);
@@ -58,6 +58,11 @@ router.get('/candidates', asyncHandler(async (req, res) => {
   if (q) {
     params.push(`%${q.replace(/[%_\\]/g, '\\$&')}%`);
     where.push(`(name ILIKE $${params.length} OR job_category ILIKE $${params.length})`);
+  }
+  const skill = typeof req.query.skill === 'string' ? req.query.skill.trim().slice(0, 100) : '';
+  if (skill) {
+    params.push(`%${skill.replace(/[%_\\]/g, '\\$&')}%`);
+    where.push(`skill_level ILIKE $${params.length}`);
   }
   const whereSql = where.join(' AND ');
 
@@ -76,27 +81,26 @@ router.get('/candidates', asyncHandler(async (req, res) => {
 // GET /api/candidates/filter-options
 router.get('/candidates/filter-options', asyncHandler(async (req, res) => {
   // Column names are constants (never user input), so interpolation is safe.
-  const distinct = async (col) => {
+  const distinct = async (col, publicOnly = true) => {
+    const where = publicOnly ? PUBLIC_LIST : 'TRUE';
     const { rows } = await db.query(
       `SELECT DISTINCT TRIM(${col}) AS v FROM candidates
-       WHERE ${PUBLIC_LIST} AND ${col} IS NOT NULL AND TRIM(${col}) <> '' ORDER BY v`,
+       WHERE ${where} AND ${col} IS NOT NULL AND TRIM(${col}) <> '' ORDER BY v`,
     );
     return rows.map((r) => r.v);
   };
   const [professions, locations, preferredWorkCountries, religions, rawSkills] = await Promise.all([
-    distinct('job_category'),
+    distinct('job_category', false),
     distinct('current_location'),
-    distinct('preferred_work_country'),
+    distinct('preferred_work_country', false),
     distinct('religion'),
-    distinct('skill_level'),
+    distinct('skill_level', false),
   ]);
-  res.json({
-    professions,
-    locations,
-    preferredWorkCountries,
-    religions,
-    skillLevels: [...new Set(rawSkills.flatMap(parseList))].sort(),
-  });
+  const skillLevels = [...new Set(rawSkills.flatMap(parseList))]
+    .filter((skill) => /^[\p{L}\p{N}][\p{L}\p{N} &/()+,-]*$/u.test(skill))
+    .filter((skill, _, skills) => !skills.some((other) => other.length > skill.length && other.startsWith(skill)))
+    .sort();
+  res.json({ professions, locations, preferredWorkCountries, religions, skillLevels });
 }));
 
 // GET /api/candidates/:id  (UUID)
