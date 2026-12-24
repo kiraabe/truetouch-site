@@ -183,7 +183,7 @@ const DropdownMenu08 = ({
         <div
           style={{ borderRadius: open ? 24 : 9999 }}
           className={cn(
-            "relative overflow-hidden border border-border",
+            "relative w-full overflow-hidden border border-border",
             open &&
               "absolute left-0 top-0 z-50 w-[min(28rem,calc(100vw-2rem))] bg-background shadow-lg",
           )}
