@@ -33,10 +33,10 @@ export const homeAboutContent = {
     { title: "A straightforward process", text: "You know which step your request is on and what is needed from you." },
     { title: "Support after arrival", text: "We stay in touch and help resolve questions once work begins." },
   ],
-  experience: { value: "00+", label: "Years experience" },
+  experience: { value: "7+", label: "Years experience" },
   stats: [
-    { value: "00+", label: "Happy clients" },
-    { value: "00+", label: "Workers placed" },
+    { value: "15+", label: "Happy clients" },
+    { value: "5000+", label: "Workers placed" },
   ],
   cta: { label: "Learn more", href: "/about/" },
 }

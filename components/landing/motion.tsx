@@ -1,13 +1,15 @@
 "use client"
 
 import {
+  animate,
   motion,
+  useInView,
   useReducedMotion,
   type HTMLMotionProps,
   type Variants,
 } from "motion/react"
 
-import { type CSSProperties } from "react"
+import { useEffect, useRef, type CSSProperties } from "react"
 
 /* ---------- Tokens (change once, updates everywhere) ---------- */
 export const EASE = [0.22, 1, 0.36, 1] as const
@@ -98,6 +100,36 @@ export function Item({
   ...props
 }: HTMLMotionProps<"div"> & { variant?: Variant }) {
   return <motion.div variants={variantMap[variant]} {...props} />
+}
+
+/** Counts from 0 to the number in `value` (e.g. "15+") once scrolled into view. */
+export function CountUp({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true })
+  const reduce = useReducedMotion()
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node || !inView || reduce) return
+
+    const target = parseInt(value, 10)
+    const suffix = value.slice(String(target).length)
+    const controls = animate(0, target, {
+      duration: 2,
+      ease: EASE,
+      onUpdate: (n) => {
+        node.textContent = `${Math.round(n)}${suffix}`
+      },
+    })
+
+    return () => controls.stop()
+  }, [inView, reduce, value])
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {value}
+    </span>
+  )
 }
 
 /* ---------- Shared hover/tap presets ---------- */

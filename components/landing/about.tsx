@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 import { homeAboutContent as about } from "@/lib/home-content"
 
 import { Section } from "./section"
-import { Item, Reveal, Stagger } from "./motion"
+import { CountUp, Item, Reveal, Stagger } from "./motion"
 
 export function About({
   showStats = true,
@@ -37,7 +37,9 @@ export function About({
             />
             {showStats && (
               <div className="absolute -bottom-7 start-4 flex items-center gap-3 rounded-2xl bg-[#A9C731] px-6 py-5 text-white shadow-lg sm:start-6 sm:gap-4 sm:px-8 sm:py-6">
-                <p className="text-4xl font-bold leading-none sm:text-5xl">{about.experience.value}</p>
+                <p className="text-4xl font-bold leading-none sm:text-5xl">
+                  <CountUp value={about.experience.value} />
+                </p>
                 <p className="text-sm font-semibold">{about.experience.label}</p>
               </div>
             )}
@@ -47,7 +49,9 @@ export function About({
             <dl className="mt-10 grid grid-cols-2 gap-4">
               {about.stats.map((stat) => (
                 <div key={stat.label} className="rounded-2xl border bg-card px-4 py-8 text-center shadow-xs sm:px-6">
-                  <dd className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">{stat.value}</dd>
+                  <dd className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+                    <CountUp value={stat.value} />
+                  </dd>
                   <dt className="mt-3 text-sm text-muted-foreground">{stat.label}</dt>
                 </div>
               ))}
