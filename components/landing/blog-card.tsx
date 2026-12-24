@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { DbImage } from "@/components/ui/db-image"
 import type { BlogSummary } from "@/lib/api"
 
 export const blogHref = (slug: string) => `/blog/post/?slug=${encodeURIComponent(slug)}`
@@ -14,15 +15,10 @@ export function BlogCard({ post }: { post: BlogSummary }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:bg-muted/30"
     >
       <div className="aspect-video w-full overflow-hidden bg-muted">
-        {post.image_url && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={post.image_url}
-            alt=""
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        )}
+        <DbImage
+          src={post.image_url}
+          className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+        />
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-5">

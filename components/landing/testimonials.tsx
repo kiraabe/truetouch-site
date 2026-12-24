@@ -4,6 +4,7 @@ import { useRef } from "react"
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { DbImage } from "@/components/ui/db-image"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useApi } from "@/hooks/use-api"
 import { getTestimonials, type Testimonial } from "@/lib/api"
@@ -28,8 +29,7 @@ function Stars({ rating, className }: { rating: number; className: string }) {
 
 function Avatar({ t, className }: { t: Testimonial; className: string }) {
   if (t.avatar_url) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img src={t.avatar_url} alt="" loading="lazy" className={`${className} rounded-full object-cover`} />
+    return <DbImage src={t.avatar_url} className={`${className} rounded-full object-cover`} />
   }
   return (
     <div className={`${className} flex items-center justify-center rounded-full bg-background text-xs font-bold text-foreground`}>

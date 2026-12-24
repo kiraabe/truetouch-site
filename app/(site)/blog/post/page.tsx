@@ -8,6 +8,7 @@ import { ArrowLeft } from "lucide-react"
 
 import { blogHref, formatDate } from "@/components/landing/blog-card"
 import { Section } from "@/components/landing/section"
+import { DbImage } from "@/components/ui/db-image"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useApi } from "@/hooks/use-api"
 import { ApiError, getBlog, type BlogPost } from "@/lib/api"
@@ -43,8 +44,7 @@ function Article({ post }: { post: BlogPost }) {
       {post.author.name && (
         <div className="mt-6 flex items-center gap-3">
           {post.author.avatar_url && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={post.author.avatar_url} alt="" className="size-10 rounded-full object-cover" />
+            <DbImage src={post.author.avatar_url} className="size-10 rounded-full object-cover" />
           )}
           <div className="text-sm leading-tight">
             <div className="font-medium">{post.author.name}</div>
@@ -53,10 +53,7 @@ function Article({ post }: { post: BlogPost }) {
         </div>
       )}
 
-      {post.image_url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={post.image_url} alt="" className="mt-8 aspect-video w-full rounded-2xl object-cover" />
-      )}
+      <DbImage src={post.image_url} className="mt-8 aspect-video w-full rounded-2xl object-cover" />
 
       <PostBody content={post.content} />
 
