@@ -154,7 +154,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName }: Props) => {
           render={
             <Button
               variant="outline"
-              className={cn("h-auto min-w-56 cursor-pointer justify-between gap-3 rounded-full py-2 pr-3", triggerClassName)}
+              className={cn("h-auto cursor-pointer justify-between gap-2 rounded-full py-1 pr-2 pl-3", triggerClassName)}
             />
           }
         >

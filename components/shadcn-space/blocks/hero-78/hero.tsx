@@ -67,7 +67,7 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
       <section
         ref={sectionRef}
         aria-label="International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
-        className="relative isolate flex min-h-svh flex-col bg-neutral-950 pt-28 pb-6 text-white"
+        className="relative isolate flex min-h-svh flex-col bg-neutral-950 pt-24 pb-6 text-white"
       >
         <div className="absolute inset-0 -z-10 overflow-hidden">
           {moments.map((item, index) => (
@@ -99,54 +99,58 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
 
         {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
 
-        <div className="my-auto mx-auto flex w-full max-w-7xl flex-col items-start gap-3 px-4 md:gap-5 md:px-8 lg:px-16">
-          <SkyBadge place="Your Partner in Global Recruitment" />
+        <div className="my-auto w-full px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-start gap-3 md:gap-5 short-viewport:gap-2">
+            <SkyBadge place="Your Partner in Global Recruitment" />
 
-          <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl">
-            {headline.map((line, index) => (
-              <span
-                key={line.text}
-                className="block overflow-hidden pb-2"
-              >
-                <motion.span
-                  initial={{ y: "110%" }}
-                  animate={{ y: "0%" }}
-                  transition={{
-                    duration: 1.1,
-                    ease: EASE,
-                    delay: 0.3 + index * 0.16,
-                  }}
-                  className={cn(
-                    "block",
-                    line.accent && "text-[#A9C731]",
-                  )}
+            <h1 className="text-[clamp(2rem,min(4vw,7vh),3.5rem)] leading-none font-semibold">
+              {headline.map((line, index) => (
+                <span
+                  key={line.text}
+                  className="block overflow-hidden pb-2"
                 >
-                  {line.text}{" "}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
+                  <motion.span
+                    initial={{ y: "110%" }}
+                    animate={{ y: "0%" }}
+                    transition={{
+                      duration: 1.1,
+                      ease: EASE,
+                      delay: 0.3 + index * 0.16,
+                    }}
+                    className={cn(
+                      "block",
+                      line.accent && "text-[#A9C731]",
+                    )}
+                  >
+                    {line.text}{" "}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
 
-          <p className="max-w-2xl text-sm text-white/90 md:text-base">
-            True Touch connects employers with vetted, skilled professionals from Asia and Africa. We provide reliable domestic helpers, healthcare workers, chefs, and skilled labor across the Gulf, Middle East, and beyond.
-          </p>
+            <p className="max-w-2xl text-sm text-white/90 md:text-base">
+              Vetted, skilled workers from Asia and Africa for homes and businesses.
+            </p>
+          </div>
         </div>
 
         <motion.div
           initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
-          className="mx-auto mt-8 flex w-full max-w-7xl flex-col gap-3 px-4 md:px-8 lg:px-16"
+          className="mt-8 w-full px-4 sm:px-6 lg:px-8 short-viewport:mt-4"
         >
-          <TimeBar
-            moments={moments}
-            active={active}
-            isPlaying={isPlaying}
-            reduceMotion={reduceMotion}
-            duration={AUTOPLAY_MS / 1000}
-            onSelect={setActive}
-          />
-          <BookingBar isHighlighted={isHighlighted} />
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 short-viewport:gap-2">
+            <TimeBar
+              moments={moments}
+              active={active}
+              isPlaying={isPlaying}
+              reduceMotion={reduceMotion}
+              duration={AUTOPLAY_MS / 1000}
+              onSelect={setActive}
+            />
+            <BookingBar isHighlighted={isHighlighted} />
+          </div>
         </motion.div>
       </section>
     </MotionConfig>

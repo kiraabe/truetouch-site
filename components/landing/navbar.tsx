@@ -73,14 +73,15 @@ export function Navbar() {
         scrolled
           ? "border-b bg-background/85 shadow-sm backdrop-blur-xl"
           : "bg-transparent",
+        overHero ? "px-4 sm:px-6 lg:px-8" : "",
       ].join(" ")}
     >
       <div
         className={[
           "mx-auto flex max-w-7xl items-center justify-between transition-colors",
           overHero
-            ? "mt-3 h-20 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
-            : "h-20 px-4 sm:px-6 lg:px-8",
+            ? "mt-3 h-15 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
+            : "h-15 px-4 sm:px-6 lg:px-8",
         ].join(" ")}
       >
         {/* Logo */}
@@ -94,9 +95,9 @@ export function Navbar() {
           style={step(0)}
         >
           <img
-            src="/images/truetouch-logo.webp"
+            src="/images/truetouch-logo-compact.webp"
             alt={siteConfig.name}
-            className="h-16 w-auto"
+            className="h-10 w-auto"
           />
         </Link>
 
@@ -120,7 +121,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={[
-                  "relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+                  "relative rounded-full px-3.5 py-1 text-[13px] font-medium transition-colors",
                   overHero
                     ? active
                       ? "text-neutral-950"
