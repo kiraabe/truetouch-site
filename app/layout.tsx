@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import CookieConsent from "@/components/shadcn-space/blocks/cookie-consent-01"
 import { ThemeProvider } from "@/components/ui/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { siteConfig } from "@/lib/site-config"
@@ -28,7 +29,10 @@ export default function RootLayout({
     <html data-scroll-behavior="smooth" lang="en" suppressHydrationWarning>
       <body>
         <ThemeProvider>
-          <TooltipProvider>{children}</TooltipProvider>
+          <TooltipProvider>
+            {children}
+            <CookieConsent />
+          </TooltipProvider>
         </ThemeProvider>
       </body>
     </html>

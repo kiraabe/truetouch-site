@@ -13,6 +13,7 @@ import {
 } from "react-icons/fa"
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react"
 
+import { openCookiePreferences } from "@/lib/cookie-consent"
 import { siteConfig } from "@/lib/site-config"
 
 import { Item, Reveal, Stagger } from "./motion"
@@ -174,6 +175,13 @@ export function Footer() {
             </p>
 
             <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={openCookiePreferences}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground active:scale-95"
+              >
+                Cookie preferences
+              </button>
               <button
                 type="button"
                 onClick={() =>
