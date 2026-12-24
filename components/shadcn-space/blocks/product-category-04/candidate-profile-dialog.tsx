@@ -101,7 +101,7 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
           {loading && <Skeleton className="h-4 w-40" />}
 
           <div className="flex flex-wrap gap-3">
-            <CvButton url={profile?.cv_url ?? null} loading={loading} />
+            <CvButton name={summary.full_name} url={profile?.cv_url ?? null} loading={loading} />
             <Link
               href="/contact/"
               className={cn(buttonVariants({ variant: "default" }), "h-9 gap-2 rounded-lg px-5")}
@@ -184,21 +184,63 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
   );
 };
 
-const CvButton = ({ url, loading }: { url: string | null; loading: boolean }) => {
+const CvButton = ({
+  name,
+  url,
+  loading,
+}: {
+  name: string;
+  url: string | null;
+  loading: boolean;
+}) => {
+  const [error, setError] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState(false);
+
   if (loading && !url) return <Skeleton className="h-9 w-32" />;
-  if (!url) return null;
+
+  const download = async () => {
+    if (!url) {
+      setError("CV not available.");
+      return;
+    }
+    setDownloading(true);
+    setError(null);
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Download failed");
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = `${name} CV.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(objectUrl);
+    } catch {
+      setError("CV could not be downloaded. Please try again.");
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      download
-      className={cn(buttonVariants({ variant: "outline" }), "h-9 gap-2 rounded-lg px-5")}
-    >
-      <Download className="size-4" />
-      Download CV
-    </a>
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        onClick={download}
+        disabled={downloading}
+        className={cn(buttonVariants({ variant: "outline" }), "h-9 w-fit gap-2 rounded-lg px-5")}
+      >
+        <Download className="size-4" />
+        Download CV
+      </button>
+      {error && (
+        <p role="status" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+    </div>
   );
 };
 
