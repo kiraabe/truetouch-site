@@ -27,7 +27,7 @@ export const homeAboutContent = {
   title: "Your recruitment partner in Saudi Arabia",
   intro:
     "TrueTouch is a recruitment company serving families and businesses. We help you define who you need, prepare the paperwork and follow your request through to arrival, in line with Saudi regulations.",
-  image: { src: "/images/about.jpg", alt: "Man in traditional Saudi dress" },
+  image: { src: "/images/about-office.webp", alt: "TrueTouch recruitment office with a candidate portal on screen" },
   strengths: [
     { title: "Candidates matched to your needs", text: "Profiles are shortlisted by profession, experience and nationality." },
     { title: "A straightforward process", text: "You know which step your request is on and what is needed from you." },
