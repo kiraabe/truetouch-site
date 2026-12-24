@@ -11,6 +11,7 @@ import { useApi } from "@/hooks/use-api";
 import { getCandidates } from "@/lib/api";
 import type { CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { DbImage } from "@/components/ui/db-image";
 import { CandidateProfileDialog } from "./candidate-profile-dialog";
 import { SectionHeading } from "@/components/landing/section-heading";
 
@@ -53,11 +54,9 @@ const CandidateCardButton = ({
   const content = (
     <>
       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <DbImage
           src={candidate.image}
           alt={candidate.name}
-          loading="lazy"
           className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
         />
       </div>

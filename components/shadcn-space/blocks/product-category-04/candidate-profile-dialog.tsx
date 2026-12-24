@@ -12,6 +12,7 @@ import { useApi } from "@/hooks/use-api";
 import { getCandidate } from "@/lib/api";
 import type { CandidateProfile, CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { DbImage } from "@/components/ui/db-image";
 
 interface CandidateProfileDialogProps {
   candidate: CandidateSummary | null;
@@ -128,14 +129,11 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
   return (
     <div className="flex flex-col gap-4">
       <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-muted">
-        {current && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={current}
-            alt={name}
-            className="h-full w-full object-cover transition-opacity duration-300"
-          />
-        )}
+        <DbImage
+          src={current}
+          alt={name}
+          className="h-full w-full object-cover transition-opacity duration-300"
+        />
         {hasMany && (
           <>
             <Button
