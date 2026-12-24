@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import {
   MotionConfig,
   motion,
@@ -33,6 +34,7 @@ type HeroProps = {
 
 const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
   const reduceMotion = Boolean(useReducedMotion());
+  if (moments[0]) preload(moments[0].image, { as: "image", fetchPriority: "high" });
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [isHighlighted, setIsHighlighted] = useState(false);
@@ -74,6 +76,8 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
                 key={item.id}
                 src={item.image}
                 alt={index === active ? item.alt : ""}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
                 initial={false}
                 animate={{
                   opacity: index === active ? 1 : 0,
