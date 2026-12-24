@@ -145,7 +145,7 @@ const DropdownMenu09 = ({
 
   return (
     <div className={cn("relative flex w-full items-start justify-center px-4", className)}>
-      <div className="flex w-full max-w-sm justify-center">
+      <div className="flex w-full justify-center">
         <div
           style={{ borderRadius: open ? 24 : 9999 }}
           className={cn(

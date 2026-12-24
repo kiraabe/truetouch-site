@@ -179,7 +179,7 @@ const DropdownMenu08 = ({
 
   return (
     <div className={cn("relative flex w-full items-start justify-center px-4", className)}>
-      <div className="flex w-full max-w-sm justify-center">
+      <div className="flex w-full justify-center">
         <div
           style={{ borderRadius: open ? 24 : 9999 }}
           className={cn(
@@ -194,10 +194,10 @@ const DropdownMenu08 = ({
                 variant="ghost"
                 aria-expanded={open}
                 onClick={() => setOpen(true)}
-                className="h-auto w-full justify-start gap-3 rounded-full px-4 py-2.5 font-normal text-muted-foreground hover:bg-transparent hover:text-muted-foreground dark:hover:bg-transparent cursor-pointer"
+                className="h-12 w-full justify-start gap-3 rounded-full px-5 font-normal text-muted-foreground hover:bg-transparent hover:text-muted-foreground dark:hover:bg-transparent cursor-pointer"
               >
-                <Search className="size-4 shrink-0" />
-                <span className="truncate text-sm">
+                <Search className="size-5 shrink-0" />
+                <span className="truncate text-base">
                   {search.query || "Search candidates..."}
                 </span>
               </Button>
