@@ -1,10 +1,9 @@
 services:
   - type: web
-    name: truetouch-api
+    name: truetouch
     runtime: node
-    rootDir: backend
-    buildCommand: npm ci
-    startCommand: npm start
+    buildCommand: npm ci --include=dev && npm run build && npm --prefix backend ci
+    startCommand: npm --prefix backend start
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
@@ -13,20 +12,11 @@ services:
         value: production
       - key: TRUST_PROXY
         value: "1"
+      - key: SERVE_FRONTEND_DIR
+        value: ../out
+      - key: NEXT_PUBLIC_API_URL
+        value: https://truetouch.onrender.com
       - key: DATABASE_URL
         sync: false
       - key: FILE_SERVER_URL
         sync: false
-      - key: CORS_ORIGIN
-        value: https://truetouch-site.onrender.com
-
-  - type: web
-    name: truetouch-site
-    runtime: static
-    buildCommand: npm ci --include=dev && npm run build
-    staticPublishPath: ./out
-    envVars:
-      - key: NODE_VERSION
-        value: "22"
-      - key: NEXT_PUBLIC_API_URL
-        value: https://truetouch-api.onrender.com
