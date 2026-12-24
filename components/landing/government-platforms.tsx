@@ -70,6 +70,7 @@ export function GovernmentPlatforms() {
         <SectionHeading
           eyebrow={governmentContent.eyebrow}
           title={governmentContent.title}
+          description={governmentContent.description}
         />
       </Reveal>
 

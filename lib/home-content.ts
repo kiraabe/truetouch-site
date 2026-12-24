@@ -85,8 +85,8 @@ export const faqContent = [
 
 export const governmentContent = {
   eyebrow: "OFFICIAL PLATFORMS",
-  title: "Official Government Platforms",
-  description: "Direct links to the Saudi government services most relevant to recruitment.",
+  title: "Trusted Platforms & Partners",
+  description: "Trusted organizations we work with.",
   platforms: [
     {
       name: "Musaned",
