@@ -25,7 +25,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <About showStats={false} ctaHref="/contact/" ctaLabel="Speak with our team" />
+      <About ctaHref="/contact/" ctaLabel="Speak with our team" />
 
       <Product />
       <Features />
