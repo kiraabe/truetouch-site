@@ -64,13 +64,11 @@ export function Reveal({
   delay = 0,
   ...props
 }: HTMLMotionProps<"div"> & { variant?: Variant; delay?: number }) {
-  const reduce = useReducedMotion()
-
   return (
     <motion.div
       variants={variantMap[variant]}
       custom={delay}
-      initial={reduce ? false : "hidden"}
+      initial={false}
       whileInView="show"
       viewport={VIEWPORT}
       {...props}
@@ -83,12 +81,10 @@ export function Stagger({
   delay = 0,
   ...props
 }: HTMLMotionProps<"div"> & { delay?: number }) {
-  const reduce = useReducedMotion()
-
   return (
     <motion.div
       variants={stagger(delay)}
-      initial={reduce ? false : "hidden"}
+      initial={false}
       whileInView="show"
       viewport={VIEWPORT}
       {...props}
