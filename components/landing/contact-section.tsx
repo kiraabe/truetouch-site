@@ -210,14 +210,14 @@ export function ContactSection() {
                   {channels.map(({ label, value, href, icon: Icon, animate, transition }) => (
                     <li key={label} className="py-3 last:pb-0">
                       <a href={href} className="group flex items-center gap-3 outline-none focus-visible:ring-3 focus-visible:ring-gray-400/50">
-                        <motion.span className="flex text-blue-500" animate={animate} transition={transition}>
+                        <motion.span className="flex text-[#A9C731]" animate={animate} transition={transition}>
                           <Icon className="size-5" />
                         </motion.span>
                         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                           <span className={`text-xs ${muted}`}>{label}</span>
-                          <span className="truncate text-sm font-medium transition-colors group-hover:text-blue-500">{value}</span>
+                          <span className="truncate text-sm font-medium transition-colors group-hover:text-[#A9C731]">{value}</span>
                         </span>
-                        <ArrowUpRight className={`size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-500 ${muted}`} />
+                        <ArrowUpRight className={`size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A9C731] ${muted}`} />
                       </a>
                     </li>
                   ))}
@@ -227,14 +227,14 @@ export function ContactSection() {
               <div className="relative h-44 overflow-hidden rounded-3xl border border-gray-200 bg-gray-100 dark:border-border dark:bg-muted">
                 <MapArt />
                 <div className="absolute top-1/2 left-1/2 flex size-10 -translate-1/2 items-center justify-center">
-                  <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-blue-500/30 motion-reduce:hidden" />
-                  <span className="relative flex size-9 items-center justify-center rounded-full bg-blue-500 text-white">
+                  <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-[#A9C731]/30 motion-reduce:hidden" />
+                  <span className="relative flex size-9 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950">
                     <MapPin className="size-4" />
                   </span>
                 </div>
                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white/90 px-3 py-2 text-xs backdrop-blur-sm dark:border-border dark:bg-card/90">
                   <span className="truncate font-medium">{address}</span>
-                  <a href={directionsUrl} target={directionsUrl === "#" ? undefined : "_blank"} rel="noreferrer" className="shrink-0 font-medium text-blue-500 hover:underline">
+                  <a href={directionsUrl} target={directionsUrl === "#" ? undefined : "_blank"} rel="noreferrer" className="shrink-0 font-medium text-[#A9C731] hover:underline">
                     Directions
                   </a>
                 </div>
