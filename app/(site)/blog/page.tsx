@@ -1,9 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
-
 import { BlogCard } from "@/components/landing/blog-card"
+import { PaginationNav } from "@/components/landing/pagination-nav"
 import { Section } from "@/components/landing/section"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -26,8 +25,6 @@ export default function BlogIndexPage() {
   const tags = tagsData ?? []
   const failed = Boolean(error)
   const pageCount = Math.ceil(total / PAGE_SIZE)
-  const pageStart = Math.min(Math.max(page - 2, 1), Math.max(pageCount - 4, 1))
-  const visiblePages = Array.from({ length: Math.min(pageCount, 5) }, (_, index) => pageStart + index)
 
   const selectTag = (tag: string) => {
     setActiveTag(tag)
@@ -94,68 +91,9 @@ export default function BlogIndexPage() {
           </div>
         )}
         {!loading && !failed && pageCount > 1 && (
-          <nav aria-label="Blog pagination" className="mt-12 flex flex-wrap items-center justify-center gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Previous page"
-              disabled={page === 1}
-              onClick={() => setPage((current) => current - 1)}
-              className="rounded-full"
-            >
-              <ChevronLeft aria-hidden="true" />
-            </Button>
-            {pageStart > 1 && (
-              <>
-                <PageButton pageNumber={1} currentPage={page} onSelect={setPage} />
-                {pageStart > 2 && <span className="px-1 text-muted-foreground" aria-hidden="true">…</span>}
-              </>
-            )}
-            {visiblePages.map((pageNumber) => (
-              <PageButton key={pageNumber} pageNumber={pageNumber} currentPage={page} onSelect={setPage} />
-            ))}
-            {visiblePages.at(-1)! < pageCount && (
-              <>
-                {visiblePages.at(-1)! < pageCount - 1 && <span className="px-1 text-muted-foreground" aria-hidden="true">…</span>}
-                <PageButton pageNumber={pageCount} currentPage={page} onSelect={setPage} />
-              </>
-            )}
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Next page"
-              disabled={page === pageCount}
-              onClick={() => setPage((current) => current + 1)}
-              className="rounded-full"
-            >
-              <ChevronRight aria-hidden="true" />
-            </Button>
-          </nav>
+          <PaginationNav page={page} pageCount={pageCount} onPageChange={setPage} label="Blog pagination" />
         )}
       </Section>
     </>
-  )
-}
-
-function PageButton({
-  pageNumber,
-  currentPage,
-  onSelect,
-}: {
-  pageNumber: number
-  currentPage: number
-  onSelect: (page: number) => void
-}) {
-  const current = pageNumber === currentPage
-  return (
-    <Button
-      variant={current ? "default" : "outline"}
-      aria-current={current ? "page" : undefined}
-      aria-label={`Page ${pageNumber}`}
-      onClick={() => onSelect(pageNumber)}
-      className="size-9 rounded-full p-0"
-    >
-      {pageNumber}
-    </Button>
   )
 }

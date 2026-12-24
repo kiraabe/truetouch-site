@@ -231,7 +231,7 @@ const Candidates = () => {
             transition={{ duration: 0.5, delay: 0.6, ease }}
           >
             <Link
-              href="/contact/"
+              href="/candidates/"
               className={cn(
                 buttonVariants({ variant: "outline" }),
                 "h-9 px-6 rounded-lg font-medium border-border group hover:bg-accent dark:bg-background dark:border-border",
