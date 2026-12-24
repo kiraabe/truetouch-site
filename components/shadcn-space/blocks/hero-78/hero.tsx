@@ -69,8 +69,8 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
         aria-label="International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
         className="relative bg-neutral-950"
       >
-        <div className="sticky top-0 isolate flex min-h-svh flex-col overflow-hidden text-white">
-          <div className="absolute inset-0 -z-10">
+        <div className="sticky top-0 isolate flex min-h-svh flex-col text-white">
+          <div className="absolute inset-0 -z-10 overflow-hidden">
             {moments.map((item, index) => (
               <motion.img
                 key={item.id}
@@ -105,7 +105,7 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
               <div className="flex min-w-0 flex-col items-start gap-3 md:gap-5">
                 <SkyBadge place="Your Partner in Global Recruitment" />
 
-                <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl 2xl:text-8xl">
+                <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl">
                   {headline.map((line, index) => (
                     <span
                       key={line.text}
