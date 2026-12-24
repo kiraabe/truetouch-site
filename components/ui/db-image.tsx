@@ -1,8 +1,11 @@
 "use client"
 
 import { useState } from "react"
+import { apiUrl } from "@/lib/api/client"
 
 const PLACEHOLDER_SRC = "/images/image-placeholder.svg"
+
+type Stage = "direct" | "proxy" | "failed"
 
 export function DbImage({
   src,
@@ -15,18 +18,25 @@ export function DbImage({
   className?: string
   loading?: "lazy" | "eager"
 }) {
-  const [failedSrc, setFailedSrc] = useState<string | null>(null)
-  const resolved = src && src !== failedSrc ? src : PLACEHOLDER_SRC
+  const [state, setState] = useState<{ src: string; stage: Stage } | null>(null)
+  const stage: Stage = state && state.src === src ? state.stage : "direct"
+
+  const resolved =
+    !src || stage === "failed"
+      ? PLACEHOLDER_SRC
+      : stage === "direct"
+        ? src
+        : apiUrl(`/api/proxy-file?url=${encodeURIComponent(src)}`)
 
   return (
     <img
       src={resolved}
       alt={alt}
       loading={loading}
-      referrerPolicy="no-referrer"
       className={className}
       onError={() => {
-        if (src) setFailedSrc(src)
+        if (!src) return
+        setState({ src, stage: stage === "direct" ? "proxy" : "failed" })
       }}
     />
   )

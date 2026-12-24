@@ -2,6 +2,9 @@
 
 const BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").trim().replace(/\/+$/, "")
 
+export const apiUrl = (path: string) =>
+  `${BASE_URL}${BASE_URL ? path : path.replace(/^\/api(?=\/)/, "/backend-api")}`
+
 export class ApiError extends Error {
   status: number
   /** Field-level messages from the backend's validation (HTTP 400). */
@@ -21,16 +24,12 @@ interface RequestOptions extends Omit<RequestInit, "body"> {
 }
 
 export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const requestPath = !BASE_URL
-    ? path.replace(/^\/api(?=\/)/, "/backend-api")
-    : path
-
   const { body, timeoutMs = 15000, headers, ...init } = options
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
-    const res = await fetch(`${BASE_URL}${requestPath}`, {
+    const res = await fetch(apiUrl(path), {
       ...init,
       headers: {
         Accept: "application/json",
