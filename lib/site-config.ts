@@ -14,11 +14,11 @@ export const siteConfig = {
 
   // Footer social icons. Keys: facebook, instagram, linkedin, twitter, youtube, telegram, whatsapp, tiktok
   socials: [
-    { label: "Facebook", href: "#", icon: "facebook" },
-    { label: "Instagram", href: "#", icon: "instagram" },
-    { label: "LinkedIn", href: "#", icon: "linkedin" },
-    { label: "TikTok", href: "#", icon: "tiktok" },
-    { label: "YouTube", href: "#", icon: "youtube" },
+    { label: "Facebook", href: "https://www.facebook.com", icon: "facebook" },
+    { label: "Instagram", href: "https://www.instagram.com", icon: "instagram" },
+    { label: "LinkedIn", href: "https://www.linkedin.com", icon: "linkedin" },
+    { label: "TikTok", href: "https://www.tiktok.com", icon: "tiktok" },
+    { label: "YouTube", href: "https://www.youtube.com", icon: "youtube" },
   ] as { label: string; href: string; icon: "facebook" | "instagram" | "linkedin" | "twitter" | "youtube" | "telegram" | "whatsapp" | "tiktok" }[],
 }
 
