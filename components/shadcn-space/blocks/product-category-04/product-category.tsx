@@ -65,9 +65,11 @@ const CandidateCardButton = ({
         <p className="text-base font-medium text-foreground">
           {candidate.name}
         </p>
-        <p className="text-sm text-muted-foreground">
-          {candidate.detail}
-        </p>
+        {candidate.detail && (
+          <p className="line-clamp-2 text-sm text-muted-foreground">
+            {candidate.detail}
+          </p>
+        )}
       </div>
     </>
   );
@@ -95,7 +97,14 @@ const Candidates = () => {
     id: c.id,
     name: c.full_name,
     profession: c.profession?.trim() ?? "",
-    detail: [c.profession, c.nationality].filter(Boolean).join(" · "),
+    detail: [
+      c.profession,
+      c.nationality,
+      c.location,
+      c.skills.length ? c.skills.join(", ") : null,
+    ]
+      .filter((value): value is string => Boolean(value?.trim()))
+      .join(" · "),
     image: c.profile_picture_url,
     source: c,
   }));

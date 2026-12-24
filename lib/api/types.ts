@@ -65,17 +65,20 @@ export interface CandidateSummary {
   id: string
   full_name: string
   profession: string | null
-  nationality: string | null
-  profile_picture_url: string
-}
-
-export interface CandidateProfile extends CandidateSummary {
   location: string | null
   preferred_work_country: string | null
+  religion: string | null
+  nationality: string | null
   gender: string | null
   age: number | null
   status: string
   skills: string[]
+  skill_level: string
+  profile_picture_url: string
+}
+
+export interface CandidateProfile extends CandidateSummary {
+  marital_status: string | null
   education_level: string | null
   languages: string[]
   city: string | null

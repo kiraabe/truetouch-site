@@ -13,8 +13,6 @@ import { getCandidate } from "@/lib/api";
 import type { CandidateProfile, CandidateSummary } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
-const NOT_PROVIDED = "Not provided";
-
 interface CandidateProfileDialogProps {
   candidate: CandidateSummary | null;
   onClose: () => void;
@@ -52,6 +50,21 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
   );
   const profile = data;
   const images = [summary.profile_picture_url].filter(Boolean);
+  const facts = [
+    { label: "Nationality", value: summary.nationality },
+    {
+      label: "Current location",
+      value: [summary.location, profile?.city, profile?.country]
+        .filter((part): part is string => Boolean(part?.trim()))
+        .filter((part, index, parts) => parts.indexOf(part) === index)
+        .join(", "),
+    },
+    { label: "Age", value: summary.age ? `${summary.age} years` : null },
+    { label: "Gender", value: summary.gender },
+    { label: "Religion", value: summary.religion },
+    { label: "Marital status", value: profile?.marital_status },
+    { label: "Preferred work country", value: summary.preferred_work_country },
+  ].filter(({ value }) => Boolean(value?.trim()));
 
   return (
     <div className="flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10">
@@ -66,19 +79,23 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
             <h2 className="text-3xl font-medium tracking-tight text-foreground">
               {summary.full_name}
             </h2>
-            <p className="text-base text-muted-foreground">
-              {summary.profession || NOT_PROVIDED}
-            </p>
+            {summary.profession && (
+              <p className="text-base text-muted-foreground">
+                {summary.profession}
+              </p>
+            )}
           </div>
 
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y py-5 text-sm">
-            <Fact label="Nationality" value={summary.nationality} />
-            <Fact label="Current location" value={profile?.location ?? profile?.city ?? null} />
-            <Fact label="Age" value={profile?.age ? `${profile.age} years` : null} />
-            <Fact label="Gender" value={profile?.gender} />
-            <Fact label="Years of experience" value={null} />
-            <Fact label="Preferred country" value={profile?.preferred_work_country} />
-          </dl>
+          {facts.length > 0 && (
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y py-5 text-sm">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="text-muted-foreground">{label}</dt>
+                  <dd className="mt-1 font-medium text-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           {loading && <Skeleton className="h-4 w-40" />}
 
@@ -170,26 +187,20 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
 };
 
 const CvButton = ({ url, loading }: { url: string | null; loading: boolean }) => {
-  if (url) {
-    return (
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        download
-        className={cn(buttonVariants({ variant: "outline" }), "h-9 gap-2 rounded-lg px-5")}
-      >
-        <Download className="size-4" />
-        Download CV
-      </a>
-    );
-  }
+  if (loading && !url) return <Skeleton className="h-9 w-32" />;
+  if (!url) return null;
 
   return (
-    <Button type="button" variant="outline" disabled className="h-9 gap-2 rounded-lg px-5">
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      download
+      className={cn(buttonVariants({ variant: "outline" }), "h-9 gap-2 rounded-lg px-5")}
+    >
       <Download className="size-4" />
-      {loading ? "Loading CV…" : "CV not available"}
-    </Button>
+      Download CV
+    </a>
   );
 };
 
@@ -200,78 +211,70 @@ const ProfileTabs = ({
   summary: CandidateSummary;
   profile: CandidateProfile | null | undefined;
 }) => {
-  const skills = profile?.skills ?? [];
+  const skills = summary.skills;
   const languages = profile?.languages ?? [];
-  const place = [profile?.city, profile?.country].filter(Boolean).join(", ") || profile?.location;
+  const place = [profile?.city, profile?.country].filter(Boolean).join(", ") || summary.location;
+  const overview = [
+    summary.profession,
+    summary.nationality ? `from ${summary.nationality}` : null,
+    place ? `based in ${place}` : null,
+  ].filter(Boolean);
+  const hasQualifications =
+    skills.length > 0 || languages.length > 0 || Boolean(profile?.education_level);
+
+  if (!overview.length && !hasQualifications) return null;
 
   return (
     <Tabs.Root defaultValue="overview" className="flex flex-col gap-4">
       <Tabs.List className="flex gap-6 border-b">
-        {[
-          { value: "overview", label: "Overview" },
-          { value: "experience", label: "Experience" },
-          { value: "skills", label: "Skills & Qualifications" },
-        ].map((tab) => (
+        <Tabs.Tab
+          value="overview"
+          className="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground"
+        >
+          Overview
+        </Tabs.Tab>
+        {hasQualifications && (
           <Tabs.Tab
-            key={tab.value}
-            value={tab.value}
+            value="skills"
             className="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground"
           >
-            {tab.label}
+            Skills &amp; Qualifications
           </Tabs.Tab>
-        ))}
+        )}
       </Tabs.List>
 
       <Tabs.Panel value="overview" className="text-sm leading-7 text-muted-foreground">
-        <p>
-          {summary.full_name} is a {summary.profession || "candidate"}
-          {summary.nationality ? ` from ${summary.nationality}` : ""}
-          {place ? `, currently based in ${place}` : ""}.
-        </p>
+        {overview.length > 0 && <p>{overview.join(", ")}.</p>}
       </Tabs.Panel>
 
-      <Tabs.Panel value="experience" className="text-sm leading-7 text-muted-foreground">
-        <p>Employment history has not been added to this profile yet.</p>
-        {profile?.preferred_work_country && (
-          <p className="mt-2">Preferred work country: {profile.preferred_work_country}</p>
-        )}
-      </Tabs.Panel>
-
-      <Tabs.Panel value="skills" className="flex flex-col gap-5 text-sm">
-        <div className="space-y-2">
-          <h3 className="font-medium text-foreground">Skills</h3>
-          {skills.length ? (
-            <div className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <Badge key={skill} variant="outline">{skill}</Badge>
-              ))}
+      {hasQualifications && (
+        <Tabs.Panel value="skills" className="flex flex-col gap-5 text-sm">
+          {skills.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="font-medium text-foreground">Skills</h3>
+              <div className="flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <Badge key={skill} variant="outline">{skill}</Badge>
+                ))}
+              </div>
             </div>
-          ) : (
-            <p className="text-muted-foreground">{NOT_PROVIDED}</p>
           )}
-        </div>
-        <div className="space-y-2">
-          <h3 className="font-medium text-foreground">Education &amp; qualifications</h3>
-          <p className="text-muted-foreground">{profile?.education_level || NOT_PROVIDED}</p>
-        </div>
-        <div className="space-y-2">
-          <h3 className="font-medium text-foreground">Languages</h3>
-          {languages.length ? (
-            <p className="text-muted-foreground">{languages.join(", ")}</p>
-          ) : (
-            <p className="text-muted-foreground">{NOT_PROVIDED}</p>
+          {profile?.education_level && (
+            <div className="space-y-2">
+              <h3 className="font-medium text-foreground">Education &amp; qualifications</h3>
+              <p className="text-muted-foreground">{profile.education_level}</p>
+            </div>
           )}
-        </div>
-      </Tabs.Panel>
+          {languages.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="font-medium text-foreground">Languages</h3>
+              <p className="text-muted-foreground">{languages.join(", ")}</p>
+            </div>
+          )}
+        </Tabs.Panel>
+      )}
     </Tabs.Root>
   );
 };
-
-const Fact = ({ label, value }: { label: string; value: string | null | undefined }) => (
-  <div>
-    <dt className="text-muted-foreground">{label}</dt>
-    <dd className="mt-1 font-medium text-foreground">{value || NOT_PROVIDED}</dd>
-  </div>
-);
 
 export { CandidateProfileDialog };
