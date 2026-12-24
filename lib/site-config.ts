@@ -6,7 +6,7 @@ export const siteConfig = {
   description: "Recruitment of domestic and professional workers for households and businesses in Saudi Arabia.",
 
   contact: {
-    email: "truetouch@truetouchaddis.com",
+    email: "info@truetouchaddis.com",
     phone: "+251 91 120 8322",
     address: "Addis Ababa, Ethiopia",
     hours: "",
