@@ -132,7 +132,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
       />
       <Button
         type="submit"
-        className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-5 text-base font-medium text-neutral-950 hover:bg-[#A9C731]/80 lg:px-6 xl:h-16 xl:gap-2.5 xl:px-9 xl:text-lg"
+        className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-5 text-base font-medium text-neutral-950 hover:bg-[#A9C731]/80 lg:h-16 lg:gap-2.5 lg:px-9 lg:text-lg"
       >
         <Search className="size-5" aria-hidden="true" />
         Search Candidates

@@ -101,11 +101,11 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
           <div className="relative flex min-h-0 flex-1 flex-col">
             {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
 
-            <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-end gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 lg:px-16 2xl:max-w-[1600px]">
+            <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-end gap-4 px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 lg:px-16">
               <div className="flex min-w-0 flex-col items-start gap-3 md:gap-5">
                 <SkyBadge place="Your Partner in Global Recruitment" />
 
-                <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl">
+                <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl">
                   {headline.map((line, index) => (
                     <span
                       key={line.text}
@@ -130,7 +130,7 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
                   ))}
                 </h1>
 
-                <p className="max-w-2xl text-sm text-white/90 md:text-base xl:text-lg 2xl:max-w-3xl">
+                <p className="max-w-2xl text-sm text-white/90 md:text-base">
                   True Touch connects employers with vetted, skilled professionals from Asia and Africa. We provide reliable domestic helpers, healthcare workers, chefs, and skilled labor across the Gulf, Middle East, and beyond.
                 </p>
               </div>
@@ -140,7 +140,7 @@ const Hero78 = ({ navData, moments, showNavbar = true }: HeroProps) => {
               initial={{ opacity: 0, y: 48 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
-              className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 pb-4 md:px-8 md:pb-5 lg:px-16 2xl:max-w-[1600px]"
+              className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 pb-24 sm:pb-28 md:px-8 md:pb-24 lg:px-16"
             >
               <TimeBar
                 moments={moments}
