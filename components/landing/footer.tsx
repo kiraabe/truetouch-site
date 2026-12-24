@@ -66,7 +66,7 @@ export function Footer() {
               className="inline-flex items-center gap-2.5"
             >
               <img
-                src="https://cdn.builder.io/api/v1/image/assets%2Fb0e5761ce98e4213af220a8a8b276961%2F75eaec3f1e394676ba84f7b501b86b2c?format=webp&width=800&height=1200"
+                src="/images/truetouch-logo.webp"
                 alt={siteConfig.name}
                 className="h-16 w-auto"
               />
