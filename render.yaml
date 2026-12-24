@@ -17,9 +17,8 @@ services:
         sync: false
       - key: FILE_SERVER_URL
         sync: false
-      # The website's address, e.g. https://truetouch-site.onrender.com (no trailing slash)
       - key: CORS_ORIGIN
-        sync: false
+        value: https://truetouch-site.onrender.com
 
   - type: web
     name: truetouch-site
@@ -29,6 +28,5 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      # The API's address, e.g. https://truetouch-api.onrender.com (read at build time)
       - key: NEXT_PUBLIC_API_URL
-        sync: false
+        value: https://truetouch-api.onrender.com
