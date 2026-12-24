@@ -59,7 +59,7 @@ export function Footer() {
           {/* Brand */}
           <Reveal
             variant="slideLeft"
-            className="text-left lg:col-span-5"
+            className="flex flex-col items-start text-left lg:col-span-5"
           >
             <Link
               href="/"
@@ -68,7 +68,7 @@ export function Footer() {
               <img
                 src="/images/truetouch-logo.webp"
                 alt={siteConfig.name}
-                className="h-24 w-auto"
+                className="h-24 w-auto -translate-x-[14.5%]"
               />
             </Link>
 
