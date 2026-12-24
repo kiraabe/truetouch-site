@@ -1,10 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Select } from "@base-ui/react/select"
 import { MotionConfig, motion, type Transition } from "motion/react"
 import { SectionHeading } from "./section-heading"
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleCheck, CircleX, Clock, Mail, MapPin, Phone, Video } from "lucide-react"
+import { ArrowRight, ArrowUpRight, CircleCheck, CircleX, Clock, Mail, MapPin, Phone, Video } from "lucide-react"
 
 import { ApiError, submitContact } from "@/lib/api"
 import { siteConfig } from "@/lib/site-config"
@@ -48,7 +47,7 @@ const channels = [
   },
 ]
 
-const reasons = ["Start a project", "Ask a question", "Get support", "Partner with us"]
+const CONTACT_SUBJECT = "Website enquiry"
 
 const card = "rounded-3xl border border-gray-200 bg-white dark:border-border dark:bg-card"
 const muted = "text-gray-600 dark:text-muted-foreground"
@@ -111,7 +110,7 @@ export function ContactSection() {
         name: field("name"),
         email: field("email"),
         phone: field("phone"),
-        subject: field("reason"),
+        subject: CONTACT_SUBJECT,
         message: company ? `Company: ${company}\n\n${field("message")}` : field("message"),
         website: field("website"),
       })
@@ -147,32 +146,6 @@ export function ContactSection() {
           <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[1.53fr_1fr]">
             <form onSubmit={onSubmit} className={`${card} flex min-w-0 flex-col gap-4 p-6 sm:p-8`}>
               <h3 className="text-2xl font-semibold tracking-tight">Send us a message</h3>
-
-              <div className="flex flex-col gap-2">
-                <label id="contact-reason-label" className="text-sm leading-none font-medium">
-                  I would like to
-                </label>
-                <Select.Root name="reason" defaultValue={reasons[0]}>
-                  <Select.Trigger aria-labelledby="contact-reason-label" className={`${control} flex h-10 cursor-default items-center justify-between !text-sm select-none`}>
-                    <Select.Value />
-                    <ChevronDown className={`size-4 ${muted}`} />
-                  </Select.Trigger>
-                  <Select.Portal>
-                    <Select.Positioner className="z-50 outline-none" sideOffset={4}>
-                      <Select.Popup className={`w-(--anchor-width) min-w-(--anchor-width) origin-(--transform-origin) rounded-lg bg-white text-sm text-gray-950 shadow-md ring-1 ring-gray-950/10 transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 dark:bg-popover dark:text-popover-foreground dark:ring-border`}>
-                        {reasons.map((reason) => (
-                          <Select.Item key={reason} value={reason} className="flex h-7 cursor-default items-center justify-between rounded-md px-1.5 outline-none select-none data-highlighted:bg-gray-100 dark:data-highlighted:bg-accent">
-                            <Select.ItemText>{reason}</Select.ItemText>
-                            <Select.ItemIndicator>
-                              <Check className="size-4" />
-                            </Select.ItemIndicator>
-                          </Select.Item>
-                        ))}
-                      </Select.Popup>
-                    </Select.Positioner>
-                  </Select.Portal>
-                </Select.Root>
-              </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field name="name" label="Full name" placeholder="Jane Smith" autoComplete="name" maxLength={255} />
