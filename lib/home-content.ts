@@ -84,27 +84,14 @@ export const faqContent = [
 ]
 
 export const governmentContent = {
-  eyebrow: "OFFICIAL PLATFORMS",
+  eyebrow: "OUR PARTNERS",
   title: "Trusted Platforms & Partners",
   description: "Trusted organizations we work with.",
   platforms: [
-    {
-      name: "Musaned",
-      description: "Domestic labor services, including recruitment requests and contracts.",
-      href: "https://musaned.gov.sa",
-      logo: "/gov/musaned.webp",
-    },
-    {
-      name: "Ministry of Human Resources and Social Development",
-      description: "Labor regulations and services for employers and workers.",
-      href: "https://www.hrsd.gov.sa",
-      logo: "/gov/hrsd.png",
-    },
-    {
-      name: "Absher",
-      description: "Ministry of Interior services for residency and visa matters.",
-      href: "https://www.absher.sa",
-      logo: "",
-    },
+    { name: "Recruitment partner", logo: "/gov/company5.webp" },
+    { name: "Jordan Sun Company", logo: "/gov/company2.webp" },
+    { name: "Orient", logo: "/gov/company1.webp" },
+    { name: "Friends of the World for Recruitment", logo: "/gov/company3.webp" },
+    { name: "Mohammad Al-Daihani", logo: "/gov/company4.webp" },
   ],
 }

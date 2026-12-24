@@ -92,22 +92,15 @@ export function GovernmentPlatforms() {
             >
               {logoPlatforms.map((platform) => (
                 <li key={platform.name} className="shrink-0">
-                  <a
-                    href={platform.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={platform.name}
-                    tabIndex={copy > 0 ? -1 : undefined}
-                    className="flex h-48 w-64 items-center justify-center rounded-2xl border bg-white p-8 shadow-xs transition-colors hover:bg-neutral-50 sm:h-56 sm:w-72"
-                  >
+                  <div className="flex h-48 w-64 items-center justify-center rounded-2xl border bg-white p-8 shadow-xs sm:h-56 sm:w-72">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={platform.logo}
-                      alt=""
+                      alt={platform.name}
                       loading="lazy"
                       className="max-h-full max-w-full object-contain"
                     />
-                  </a>
+                  </div>
                 </li>
               ))}
             </ul>
