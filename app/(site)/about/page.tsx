@@ -4,7 +4,6 @@ import { About } from "@/components/landing/about"
 import { Features } from "@/components/landing/features"
 import { GovernmentPlatforms } from "@/components/landing/government-platforms"
 import { Product } from "@/components/landing/product"
-import { Team } from "@/components/landing/team"
 import { Testimonials } from "@/components/landing/testimonials"
 
 export const metadata: Metadata = {
@@ -36,7 +35,6 @@ export default function AboutPage() {
         title="Our Clients & Partners"
         description="Organizations in our recruitment network help connect employers and candidates across borders."
       />
-      <Team />
       <Testimonials sampleFallback={false} />
 
       <CTA />
