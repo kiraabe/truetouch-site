@@ -16,12 +16,12 @@ export default function AboutPage() {
   return (
     <>
       <section className="border-b px-4 pb-12 pt-32 sm:px-6 sm:pt-36 md:pb-16 md:pt-40 lg:px-8">
-        <div className="hero-in mx-auto max-w-4xl text-center">
-          <h1 className="text-balance text-4xl font-medium leading-tight tracking-[-0.04em] sm:text-5xl lg:text-[56px]">
-            Connecting employers with the people they need
+        <div className="hero-in mx-auto max-w-6xl text-center">
+          <h1 className="text-balance text-4xl font-medium leading-tight tracking-[-0.04em] sm:text-5xl lg:text-5xl xl:whitespace-nowrap">
+            Connecting employers with talent
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-            TrueTouch Foreign Employment supports households and businesses with domestic and professional recruitment, coordinating a clear journey from candidate search to deployment.
+            Recruitment for households and businesses, from search to deployment.
           </p>
         </div>
       </section>
