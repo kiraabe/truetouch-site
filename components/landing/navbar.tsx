@@ -170,13 +170,25 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
           </div>
 
           <motion.div {...pressable}>
-            <Link
-              href="/contact/"
-              className={`${buttonVariants({ size: "sm" })} gap-1.5 ${overHero ? "bg-white !text-neutral-950 hover:bg-[#A9C731]" : "!text-white"}`}
-            >
-              Contact us
-              <ArrowUpRight className="size-4" />
-            </Link>
+            {overHero ? (
+              <Link
+                href="/contact/"
+                className="group inline-flex items-center gap-2 rounded-full bg-white py-1 pr-5 pl-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[#A9C731]"
+              >
+                <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] transition-colors group-hover:bg-white">
+                  <ArrowUpRight className="size-4" />
+                </span>
+                Contact us
+              </Link>
+            ) : (
+              <Link
+                href="/contact/"
+                className={`${buttonVariants({ size: "sm" })} gap-1.5 !text-white`}
+              >
+                Contact us
+                <ArrowUpRight className="size-4" />
+              </Link>
+            )}
           </motion.div>
         </div>
 
