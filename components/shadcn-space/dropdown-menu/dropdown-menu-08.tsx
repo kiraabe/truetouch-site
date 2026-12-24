@@ -79,6 +79,7 @@ type Props = {
   search: CandidateSearchState;
   onSearchChange: (search: CandidateSearchState) => void;
   onSelect: (candidate: CandidateSummary) => void;
+  className?: string;
 };
 
 const DropdownMenu08 = ({
@@ -86,6 +87,7 @@ const DropdownMenu08 = ({
   search,
   onSearchChange,
   onSelect,
+  className,
 }: Props) => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -176,11 +178,15 @@ const DropdownMenu08 = ({
     );
 
   return (
-    <div className="flex w-full items-start justify-center px-4">
+    <div className={cn("relative flex w-full items-start justify-center px-4", className)}>
       <div className="flex w-full max-w-sm justify-center">
         <div
           style={{ borderRadius: open ? 24 : 9999 }}
-          className="relative w-full overflow-hidden border border-border"
+          className={cn(
+            "relative overflow-hidden border border-border",
+            open &&
+              "absolute left-0 top-0 z-50 w-[min(28rem,calc(100vw-2rem))] bg-background shadow-lg",
+          )}
         >
           {!open ? (
             <div key="trigger">

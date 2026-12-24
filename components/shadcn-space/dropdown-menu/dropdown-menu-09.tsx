@@ -90,9 +90,16 @@ type Props = {
   value: CandidateFilters;
   onChange: (filters: CandidateFilters) => void;
   matchCount: number;
+  className?: string;
 };
 
-const DropdownMenu09 = ({ candidates, value, onChange, matchCount }: Props) => {
+const DropdownMenu09 = ({
+  candidates,
+  value,
+  onChange,
+  matchCount,
+  className,
+}: Props) => {
   const id = useId();
   const [open, setOpen] = useState(false);
 
@@ -137,13 +144,15 @@ const DropdownMenu09 = ({ candidates, value, onChange, matchCount }: Props) => {
   };
 
   return (
-    <div className="flex w-full items-start justify-center px-4">
+    <div className={cn("relative flex w-full items-start justify-center px-4", className)}>
       <div className="flex w-full max-w-sm justify-center">
         <div
           style={{ borderRadius: open ? 24 : 9999 }}
           className={cn(
             "relative overflow-hidden border border-border",
-            open ? "w-full" : "w-50",
+            open
+              ? "absolute left-0 top-0 z-50 w-[min(28rem,calc(100vw-2rem))] bg-background shadow-lg"
+              : "w-full",
           )}
         >
           {!open ? (
