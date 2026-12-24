@@ -157,14 +157,14 @@ const Candidates = () => {
               transition={{ duration: 0.5, delay: 0.1, ease }}
               className="mb-6 flex w-full flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
             >
-              <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center lg:w-auto">
-                <DropdownMenu08
-                  candidates={all}
-                  search={search}
-                  onSearchChange={setSearch}
-                  onSelect={setSelected}
-                  className="px-0 sm:w-72 lg:w-80"
-                />
+              <DropdownMenu08
+                candidates={all}
+                search={search}
+                onSearchChange={setSearch}
+                onSelect={setSelected}
+                className="px-0 sm:w-80 lg:w-96"
+              />
+              <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-end lg:w-auto">
                 <DropdownMenu09
                   candidates={all}
                   value={filters}
@@ -172,19 +172,19 @@ const Candidates = () => {
                   matchCount={visible.length}
                   className="px-0 sm:w-44"
                 />
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as SortOption)}
+                  aria-label="Sort candidates"
+                  className="h-10 w-full rounded-full border border-input bg-background px-4 text-sm text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto lg:min-w-44"
+                >
+                  {sortOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
               </div>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as SortOption)}
-                aria-label="Sort candidates"
-                className="h-10 w-full rounded-full border border-input bg-background px-4 text-sm text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto lg:min-w-44"
-              >
-                {sortOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
             </motion.div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {loading &&
