@@ -23,6 +23,7 @@ export function DbImage({
       src={resolved}
       alt={alt}
       loading={loading}
+      referrerPolicy="no-referrer"
       className={className}
       onError={() => {
         if (src) setFailedSrc(src)
