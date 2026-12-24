@@ -34,7 +34,7 @@ const footerNavigation = [
       { label: "Features", href: "/#features" },
       { label: "Testimonials", href: "/#testimonials" },
       { label: "FAQs", href: "/#faqs" },
-      { label: "Government Platforms", href: "/#government-platforms" },
+      { label: "OUR PARTNERS", href: "/#government-platforms" },
     ],
   },
 ]
