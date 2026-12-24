@@ -59,7 +59,7 @@ export function Footer() {
           {/* Brand */}
           <Reveal
             variant="slideLeft"
-            className="lg:col-span-5"
+            className="text-left lg:col-span-5"
           >
             <Link
               href="/"
