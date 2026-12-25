@@ -9,6 +9,9 @@ const LOCALE = 'ar';
 const BASE_BACKOFF_SECONDS = 30;
 const MAX_BACKOFF_SECONDS = 3600;
 
+// LibreTranslate only reads English, so text without Latin letters (e.g. Amharic script) is kept as written.
+const isEnglish = (text) => /[A-Za-z]/.test(text);
+
 // Splits one record's translatable values into glossary hits, text jobs and body jobs.
 function planRecord(spec, row) {
   const out = {};
@@ -22,13 +25,15 @@ function planRecord(spec, row) {
       items.forEach((item, index) => {
         const hit = kind === 'list' ? lookupFixed(item) : null;
         if (hit) out[name][index] = hit;
+        else if (!isEnglish(item)) out[name][index] = item;
         else textJobs.push({ target: out[name], index, text: item });
       });
     } else if (kind === 'body') {
-      if (raw && raw.trim()) bodyJobs.push({ name, text: raw });
+      if (raw && raw.trim() && isEnglish(raw)) bodyJobs.push({ name, text: raw });
     } else if (raw && String(raw).trim()) {
       const hit = kind === 'fixed' ? lookupFixed(raw) : null;
       if (hit) out[name] = hit;
+      else if (!isEnglish(String(raw))) out[name] = String(raw);
       else textJobs.push({ target: out, key: name, text: String(raw) });
     }
   }

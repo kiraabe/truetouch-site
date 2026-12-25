@@ -2,6 +2,7 @@
 const config = require('./lib/config');
 const db = require('./lib/db');
 const { buildApp } = require('./app');
+const translationWorker = require('./lib/translation/worker');
 
 const app = buildApp();
 const server = app.listen(config.port, () => {
@@ -11,6 +12,7 @@ const server = app.listen(config.port, () => {
   db.checkConnection()
     .then(() => console.log('✓ Database connection successful'))
     .catch((err) => console.error('✗ Database connection failed:', err.message));
+  translationWorker.start();
 });
 
 server.on('error', (err) => { console.error('Server error:', err.message); process.exit(1); });

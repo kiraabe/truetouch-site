@@ -20,3 +20,9 @@ services:
         sync: false
       - key: FILE_SERVER_URL
         sync: false
+  - type: pserv
+    name: libretranslate
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./libretranslate/Dockerfile
+    dockerContext: ./libretranslate
