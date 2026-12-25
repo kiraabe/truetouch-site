@@ -60,14 +60,14 @@ const labelOffsets: Record<string, [number, number]> = {
 const START_PHI = 3.9
 
 const demoConfig = {
-  theta: 0.25,
+  theta: 0.2,
   dark: 0,
-  mapBrightness: 6,
-  baseColor: [0.98, 0.97, 0.95] as [number, number, number],
-  markerColor: [0.94, 0.52, 0.18] as [number, number, number],
-  arcColor: [0.19, 0.48, 0.76] as [number, number, number],
-  markerSize: 0.045,
-  markerElevation: 0.035,
+  mapBrightness: 10,
+  baseColor: [1, 1, 1] as [number, number, number],
+  markerColor: [0.3, 0.45, 0.85] as [number, number, number],
+  arcColor: [0.3, 0.45, 0.85] as [number, number, number],
+  markerSize: 0.025,
+  markerElevation: 0.01,
 }
 
 // ---------------------------------------------------------------------------
@@ -416,14 +416,14 @@ export function DefaultShowcaseGlobe({
               style={anchorLabelStyle(p.id)}
             >
               <span
-                className="absolute top-0 left-0 block h-px origin-left bg-chart-3 dark:bg-chart-2"
+                className="absolute top-0 left-0 block h-px origin-left bg-[#4d73d9] dark:bg-chart-2"
                 style={{
                   width: toCqw(Math.hypot(x, y)),
                   transform: `rotate(${Math.atan2(y, x)}rad)`,
                 }}
               />
               <span
-                className="absolute block -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm border border-chart-4/80 bg-chart-3 px-2 py-1 font-mono text-[9px] text-white uppercase tracking-wide shadow-sm sm:text-[10px] dark:border-chart-2/70 dark:bg-chart-2 dark:text-background"
+                className="absolute block -translate-x-1/2 -translate-y-1/2 rounded-[3px] bg-[#4d73d9] px-2 py-1 font-mono text-[10px] whitespace-nowrap text-white uppercase dark:bg-chart-2 dark:text-background"
                 style={{ left: toCqw(x), top: toCqw(y) }}
               >
                 {t(p.label)}
