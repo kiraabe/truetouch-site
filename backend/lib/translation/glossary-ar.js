@@ -7,7 +7,7 @@ const ENTRIES = {
   // Job categories (existing)
   'Cleaners': 'عمال نظافة',
   'Electricians': 'كهربائيون',
-  'Housekeepers': 'تدبير منزلي',
+  'Housekeepers': 'عاملات منازل',
   'Kitchen helpers': 'مساعدو مطبخ',
   'Laundry services': 'خدمات غسيل',
   'Nannies and caregivers': 'مربيات ومقدمو رعاية',
@@ -30,6 +30,8 @@ const ENTRIES = {
 
   // Nationalities
   'Ethiopian': 'إثيوبي',
+  'eth': 'إثيوبي',
+  'philipense': 'فلبيني',
 
   // Religion
   'Buddhism': 'البوذية',
@@ -71,10 +73,40 @@ const ENTRIES = {
   'Skilled': 'ماهر',
   'Semi-skilled': 'شبه ماهر',
 
+  // Candidate skills
+  'Attention to Detail': 'الاهتمام بالتفاصيل',
+  'Chemical Knowledge': 'المعرفة بالمواد الكيميائية',
+  'Circuit Installation': 'تركيب الدوائر الكهربائية',
+  'Cleaning': 'التنظيف',
+  'Dishwashing': 'غسل الأطباق',
+  'Defensive Driving': 'القيادة الدفاعية',
+  'Electrical Wiring': 'التمديدات الكهربائية',
+  'Equipment Operation': 'تشغيل المعدات',
+  'First Aid/CPR': 'الإسعافات الأولية والإنعاش القلبي الرئوي',
+  'Floor Cleaning': 'تنظيف الأرضيات',
+  'Forklift Operation': 'تشغيل الرافعة الشوكية',
+  'Inventory Management': 'إدارة المخزون',
+  'Laundry': 'الغسيل',
+  'Meal Preparation': 'تحضير الوجبات',
+  'Organization': 'التنظيم',
+  'Patience': 'الصبر',
+  'Physical Stamina': 'التحمل البدني',
+  'Safety Procedures': 'إجراءات السلامة',
+  'Sanitization': 'التعقيم',
+  'Stain Removal': 'إزالة البقع',
+  'Time Management': 'إدارة الوقت',
+  'Vehicle Maintenance': 'صيانة المركبات',
+
+  // Roles
+  'Content Editor': 'محرر محتوى',
+  'HR Director, Doha': 'مدير الموارد البشرية، الدوحة',
+
   // Cities
   'Addis Ababa': 'أديس أبابا',
   'Davao': 'داڤاو',
   'Adama (Nazret)': 'أداما (نازريت)',
+  'Dessie, South Wollo, Amhara Region, Ethiopia': 'دسي، جنوب ولو، إقليم أمهرة، إثيوبيا',
+  'Belg, Kirchberg (Hunsrück), Rhein-Hunsrück-Kreis, Rheinland-Pfalz, Deutschland': 'بيلغ، كيرشبرغ (هونسروك)، منطقة راين هونسروك، راينلاند بفالتس، ألمانيا',
 };
 
 const normalize = (value) => String(value).trim().replace(/\s+/g, ' ').toLowerCase();
