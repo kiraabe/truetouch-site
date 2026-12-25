@@ -13,30 +13,23 @@ const navData: NavLinkItem[] = [
 
 const moments: Moment[] = [
   {
-    id: "sourcing",
-    label: "Talent Sourcing",
-    time: "01",
-    image: "/images/industry-domestic.webp",
-    alt: "Domestic worker preparing a kitchen for the day",
-  },
-  {
     id: "interview",
     label: "Interview & Approval",
-    time: "02",
+    time: "01",
     image: "/images/industry-childcare.webp",
     alt: "Childcare professional caring for a baby",
   },
   {
     id: "documentation",
     label: "Documentation",
-    time: "03",
-    image: "/images/industry-culinary.webp",
-    alt: "Private chef preparing a meal in a modern kitchen",
+    time: "02",
+    image: "/images/industry-elderly-care.webp",
+    alt: "Caregiver supporting an older patient",
   },
   {
     id: "deployment",
     label: "Deployment",
-    time: "04",
+    time: "03",
     image: "/images/industry-healthcare.webp",
     alt: "Caregiver supporting an older patient",
   },
