@@ -8,7 +8,7 @@ import { SectionHeading } from "./section-heading"
 import { Item, Reveal, Stagger } from "./motion"
 
 const features = [
-  { image: "/images/industry-domestic.webp", title: "Domestic Helpers & Housekeeping", icon: House },
+  { image: "/images/industry-domestic-housekeeping.webp", title: "Domestic Helpers & Housekeeping", icon: House },
   { image: "/images/industry-childcare.webp", title: "Childcare & Caregiving", icon: Baby },
   { image: "/images/industry-culinary.webp", title: "Culinary Professionals", icon: ChefHat },
   { image: "/images/industry-healthcare.webp", title: "Healthcare", icon: HeartPulse },
