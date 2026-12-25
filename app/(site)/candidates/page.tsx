@@ -73,6 +73,12 @@ export default function CandidatesPage() {
   const rangeStart = visible.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1
   const rangeEnd = Math.min(currentPage * PAGE_SIZE, visible.length)
 
+  const listTopRef = React.useRef<HTMLDivElement>(null)
+  const changePage = (next: number) => {
+    setPage(next)
+    listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+
   const updateSearch = (next: CandidateSearchState) => {
     setSearch(next)
     setPage(1)
@@ -100,7 +106,7 @@ export default function CandidatesPage() {
       </section>
 
       <Section className="py-16 sm:py-20">
-        <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
+        <div ref={listTopRef} className="scroll-mt-28 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-medium text-muted-foreground">{t("AVAILABLE CANDIDATES")}</p>
             <h2 className="mt-2 text-3xl font-medium tracking-tight">{t("Browse candidates")}</h2>
@@ -194,7 +200,7 @@ export default function CandidatesPage() {
           </p>
         )}
         {!loading && !failed && pageCount > 1 && (
-          <PaginationNav page={currentPage} pageCount={pageCount} onPageChange={setPage} label="Candidate pagination" />
+          <PaginationNav page={currentPage} pageCount={pageCount} onPageChange={changePage} label="Candidate pagination" />
         )}
       </Section>
 
