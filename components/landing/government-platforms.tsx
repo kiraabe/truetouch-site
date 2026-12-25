@@ -78,9 +78,9 @@ export function GovernmentPlatforms({
     <Section id="government-platforms" className="border-t py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          eyebrow={eyebrow ?? t(governmentContent.eyebrow)}
-          title={title ?? t(governmentContent.title)}
-          description={description ?? t(governmentContent.description)}
+          eyebrow={t(eyebrow ?? governmentContent.eyebrow)}
+          title={t(title ?? governmentContent.title)}
+          description={t(description ?? governmentContent.description)}
         />
       </Reveal>
 

@@ -43,7 +43,7 @@ const candidateDetail = (candidate: CandidateSummary) =>
     .join(" · ")
 
 export default function CandidatesPage() {
-  const { locale } = useLocalization()
+  const { locale, t } = useLocalization()
   const [search, setSearch] = React.useState<CandidateSearchState>({ query: "", scope: "all" })
   const [filters, setFilters] = React.useState<CandidateFilters>(EMPTY_CANDIDATE_FILTERS)
   const [sort, setSort] = React.useState<SortOption>("name-asc")
@@ -91,10 +91,10 @@ export default function CandidatesPage() {
       <section className="border-b px-4 pb-12 pt-32 sm:px-6 sm:pt-36 md:pb-16 md:pt-40 lg:px-8">
         <div className="hero-in mx-auto max-w-6xl text-center">
           <h1 className="text-balance text-4xl font-medium leading-tight tracking-[-0.04em] sm:text-5xl lg:text-[56px]">
-            Our candidates
+            {t("Our candidates")}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-            Vetted, skilled professionals from Asia and Africa, ready for placement.
+            {t("Vetted, skilled professionals from Asia and Africa, ready for placement.")}
           </p>
         </div>
       </section>
@@ -102,8 +102,8 @@ export default function CandidatesPage() {
       <Section className="py-16 sm:py-20">
         <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-muted-foreground">AVAILABLE CANDIDATES</p>
-            <h2 className="mt-2 text-3xl font-medium tracking-tight">Browse candidates</h2>
+            <p className="text-sm font-medium text-muted-foreground">{t("AVAILABLE CANDIDATES")}</p>
+            <h2 className="mt-2 text-3xl font-medium tracking-tight">{t("Browse candidates")}</h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-end">
             Search by name, profession, or skill, then narrow the list by country, skill level, and age.
@@ -129,12 +129,12 @@ export default function CandidatesPage() {
             <select
               value={sort}
               onChange={(e) => updateSort(e.target.value as SortOption)}
-              aria-label="Sort candidates"
+              aria-label={t("Sort candidates")}
               className="h-10 w-full rounded-full border border-input bg-background px-4 text-sm text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto lg:min-w-44"
             >
               {sortOptions.map((option) => (
                 <option key={option.value} value={option.value}>
-                  {option.label}
+                  {t(option.label)}
                 </option>
               ))}
             </select>
@@ -143,7 +143,7 @@ export default function CandidatesPage() {
 
         {!loading && !failed && visible.length > 0 && (
           <p className="mt-6 text-sm text-muted-foreground">
-            Showing {rangeStart}–{rangeEnd} of {visible.length} candidates
+            {t("Showing ${start}–${end} of ${total} candidates", { start: rangeStart, end: rangeEnd, total: visible.length })}
           </p>
         )}
 
@@ -158,7 +158,7 @@ export default function CandidatesPage() {
                 <button
                   type="button"
                   onClick={() => setSelected(candidate)}
-                  aria-label={`View ${candidate.full_name} profile`}
+                  aria-label={t("View ${candidate.name} profile", { "candidate.name": candidate.full_name })}
                   className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
@@ -181,15 +181,15 @@ export default function CandidatesPage() {
 
         {!loading && failed && (
           <div className="mt-10 text-center">
-            <p className="mb-3 text-sm text-destructive">Could not load candidates.</p>
+            <p className="mb-3 text-sm text-destructive">{t("Could not load candidates.")}</p>
             <Button variant="outline" onClick={() => setRetry((attempt) => attempt + 1)}>
-              Try again
+              {t("Try again")}
             </Button>
           </div>
         )}
         {!loading && !failed && visible.length === 0 && (
           <p className="mt-12 text-center text-muted-foreground" role="status">
-            {all.length === 0 ? "No candidates are currently available." : "No candidates match your search."}
+            {all.length === 0 ? t("No candidates are currently available.") : t("No candidates match your search.")}
           </p>
         )}
         {!loading && !failed && pageCount > 1 && (

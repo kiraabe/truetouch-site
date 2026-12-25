@@ -13,7 +13,7 @@ import { useLocalization } from "@/lib/localization"
 const PAGE_SIZE = Number(process.env.NEXT_PUBLIC_BLOG_PAGE_SIZE ?? 9)
 
 export default function BlogIndexPage() {
-  const { locale } = useLocalization()
+  const { locale, t } = useLocalization()
   const [activeTag, setActiveTag] = React.useState("")
   const [page, setPage] = React.useState(1)
   const [retry, setRetry] = React.useState(0)
@@ -38,10 +38,10 @@ export default function BlogIndexPage() {
       <section className="border-b px-4 pb-12 pt-32 sm:px-6 sm:pt-36 md:pb-16 md:pt-40 lg:px-8">
         <div className="hero-in mx-auto max-w-6xl text-center">
           <h1 className="text-balance text-4xl font-medium leading-tight tracking-[-0.04em] sm:text-5xl lg:text-[56px]">
-            Insights &amp; updates
+            {t("Insights & updates")}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-            News, guidance, and stories from the TrueTouch team.
+            {t("News, guidance, and stories from the TrueTouch team.")}
           </p>
         </div>
       </section>
@@ -49,8 +49,8 @@ export default function BlogIndexPage() {
       <Section className="py-16 sm:py-20">
         <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-muted-foreground">THE BLOG</p>
-            <h2 className="mt-2 text-3xl font-medium tracking-tight">Latest articles</h2>
+            <p className="text-sm font-medium text-muted-foreground">{t("THE BLOG")}</p>
+            <h2 className="mt-2 text-3xl font-medium tracking-tight">{t("Latest articles")}</h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-end">
             Browse practical insights on recruitment, staffing, and working with TrueTouch.
@@ -58,7 +58,7 @@ export default function BlogIndexPage() {
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter articles by category">
-          {[{ label: "All articles", value: "" }, ...tags.map((tag) => ({ label: tag, value: tag }))].map(({ label, value }) => {
+          {[{ label: t("All articles"), value: "" }, ...tags.map((tag) => ({ label: tag, value: tag }))].map(({ label, value }) => {
             const selected = activeTag === value
             return (
               <button
@@ -83,13 +83,13 @@ export default function BlogIndexPage() {
 
         {!loading && !failed && posts.length === 0 && (
           <p className="mt-12 text-center text-muted-foreground">
-            {activeTag ? "No articles in this category yet." : "No articles yet."}
+            {activeTag ? t("No articles in this category yet.") : t("No articles yet.")}
           </p>
         )}
         {failed && (
           <div className="mt-10 text-center">
-            <p className="mb-3 text-sm text-destructive">Could not load articles.</p>
-            <Button variant="outline" onClick={() => setRetry((attempt) => attempt + 1)}>Try again</Button>
+            <p className="mb-3 text-sm text-destructive">{t("Could not load articles.")}</p>
+            <Button variant="outline" onClick={() => setRetry((attempt) => attempt + 1)}>{t("Try again")}</Button>
           </div>
         )}
         {!loading && !failed && pageCount > 1 && (

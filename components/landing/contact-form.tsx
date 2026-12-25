@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { ApiError, submitContact } from "@/lib/api"
+import { useLocalization } from "@/lib/localization"
 
 type Status = "idle" | "sending" | "sent" | "error"
 
@@ -18,6 +19,7 @@ const CONTACT_SUBJECT = "Website enquiry"
  * page (and notify admins). Drop it anywhere: <ContactForm />.
  */
 export function ContactForm({ className = "" }: { className?: string }) {
+  const { t } = useLocalization()
   const [status, setStatus] = React.useState<Status>("idle")
   const [error, setError] = React.useState<string>("")
   const [details, setDetails] = React.useState<string[]>([])
@@ -51,7 +53,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
           ? "Too many messages from this connection. Please try again later."
           : api?.status === 400
             ? "Please check the form and try again."
-            : api?.message || "Something went wrong. Please try again."
+            : api?.message || t("Something went wrong. Please try again.")
       )
       setDetails(api?.details ?? [])
       setStatus("error")
@@ -62,9 +64,9 @@ export function ContactForm({ className = "" }: { className?: string }) {
     return (
       <div role="status" className={`flex flex-col items-center gap-3 rounded-2xl border bg-card p-10 text-center ${className}`}>
         <CheckCircle2 className="size-10 text-primary" />
-        <p className="text-lg font-semibold">Thank you! Your message has been received.</p>
-        <p className="text-sm text-muted-foreground">We will contact you soon.</p>
-        <Button variant="outline" onClick={() => setStatus("idle")}>Send another message</Button>
+        <p className="text-lg font-semibold">{t("Thank you! Your message has been received.")}</p>
+        <p className="text-sm text-muted-foreground">{t("We will contact you soon.")}</p>
+        <Button variant="outline" onClick={() => setStatus("idle")}>{t("Send another message")}</Button>
       </div>
     )
   }
@@ -72,22 +74,22 @@ export function ContactForm({ className = "" }: { className?: string }) {
   return (
     <form onSubmit={onSubmit} className={`grid gap-5 ${className}`} noValidate={false}>
       <div className="grid gap-2">
-        <Label htmlFor="cf-full-name">Full name</Label>
-        <Input id="cf-full-name" name="fullName" autoComplete="name" placeholder="Full name" required maxLength={255} className="h-10 px-3 shadow-xs" />
+        <Label htmlFor="cf-full-name">{t("Full name")}</Label>
+        <Input id="cf-full-name" name="fullName" autoComplete="name" placeholder={t("Full name")} required maxLength={255} className="h-10 px-3 shadow-xs" />
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="cf-email">Email</Label>
+        <Label htmlFor="cf-email">{t("Email")}</Label>
         <Input id="cf-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={255} className="h-10 px-3 shadow-xs" />
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="cf-phone">Phone (optional)</Label>
+        <Label htmlFor="cf-phone">{t("Phone (optional)")}</Label>
         <Input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder="Your phone number" maxLength={20} className="h-10 px-3 shadow-xs" />
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="cf-message">Message</Label>
+        <Label htmlFor="cf-message">{t("Message")}</Label>
         <Textarea id="cf-message" name="message" placeholder="Tell us a little about your recruitment needs" required maxLength={5000} rows={4} className="min-h-24 resize-none shadow-xs" />
       </div>
 
@@ -110,7 +112,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
       )}
 
       <Button type="submit" disabled={status === "sending"} className="h-10 w-full bg-[#111827] px-4 text-white hover:bg-[#111827]/90">
-        <Send /> {status === "sending" ? "Sending..." : "Submit inquiry"}
+        <Send /> {status === "sending" ? t("Sending...") : t("Submit inquiry")}
       </Button>
     </form>
   )

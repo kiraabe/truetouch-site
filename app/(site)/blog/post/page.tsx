@@ -34,6 +34,7 @@ function PostBody({ content }: { content: string }) {
 }
 
 function Article({ post }: { post: BlogPost }) {
+  const { t } = useLocalization()
   return (
     <article>
       <p className="text-sm text-muted-foreground">
@@ -75,8 +76,8 @@ function Article({ post }: { post: BlogPost }) {
 
       {(post.previous_post_slug || post.next_post_slug) && (
         <nav className="mt-12 flex justify-between border-t pt-6 text-sm font-medium">
-          {post.previous_post_slug ? <Link href={blogHref(post.previous_post_slug)}>← Previous</Link> : <span />}
-          {post.next_post_slug ? <Link href={blogHref(post.next_post_slug)}>Next →</Link> : <span />}
+          {post.previous_post_slug ? <Link href={blogHref(post.previous_post_slug)}>{t("← Previous")}</Link> : <span />}
+          {post.next_post_slug ? <Link href={blogHref(post.next_post_slug)}>{t("Next →")}</Link> : <span />}
         </nav>
       )}
     </article>
@@ -86,6 +87,7 @@ function Article({ post }: { post: BlogPost }) {
 function PostLoader({ slug }: { slug: string }) {
   const { locale } = useLocalization()
   const { data, error, loading } = useApi(() => getBlog(slug, locale), [slug, locale])
+  const { t } = useLocalization()
 
   if (loading) {
     return (
@@ -101,8 +103,8 @@ function PostLoader({ slug }: { slug: string }) {
     const notFound = error instanceof ApiError && error.status === 404
     return (
       <div className="py-20 text-center">
-        <h1 className="text-2xl font-semibold">{notFound ? "Article not found" : "Could not load this article"}</h1>
-        <p className="mt-2 text-muted-foreground">{notFound ? "It may have been removed or unpublished." : "Please try again in a moment."}</p>
+        <h1 className="text-2xl font-semibold">{notFound ? t("Article not found") : t("Could not load this article")}</h1>
+        <p className="mt-2 text-muted-foreground">{notFound ? t("It may have been removed or unpublished.") : t("Please try again in a moment.")}</p>
       </div>
     )
   }
@@ -110,23 +112,25 @@ function PostLoader({ slug }: { slug: string }) {
 }
 
 function PostPageInner() {
+  const { t } = useLocalization()
   const slug = useSearchParams().get("slug")
   return slug ? (
     <PostLoader slug={slug} />
   ) : (
     <div className="py-20 text-center">
-      <h1 className="text-2xl font-semibold">Article not found</h1>
+      <h1 className="text-2xl font-semibold">{t("Article not found")}</h1>
     </div>
   )
 }
 
 export default function BlogPostPage() {
+  const { t } = useLocalization()
   return (
     <>
       <Section className="pt-32 sm:pt-40">
           <div className="mx-auto max-w-3xl">
             <Link href="/blog/" className="mb-8 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-              <ArrowLeft className="size-4" /> All articles
+              <ArrowLeft className="size-4" /> {t("All articles")}
             </Link>
             {/* useSearchParams needs a Suspense boundary for static export */}
             <React.Suspense fallback={<Skeleton className="h-10 w-3/4" />}>
