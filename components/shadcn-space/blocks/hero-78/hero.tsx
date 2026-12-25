@@ -75,7 +75,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
         {navbar}
         {showNavbar && <Navbar navData={navData} onBook={focusSearch} />}
 
-        <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
           {moments.map((item, index) => (
             <motion.img
               key={item.id}
@@ -84,12 +84,10 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "auto"}
               initial={false}
-              animate={{
-                opacity: index === active ? 1 : 0,
-                scale: index === active || reduceMotion ? 1 : 1.06,
-              }}
+              animate={{ opacity: index === active ? 1 : 0 }}
               transition={{ duration: 1.6, ease: "easeInOut" }}
-              className="absolute inset-0 size-full object-cover"
+              style={{ objectPosition: item.objectPosition }}
+              className="absolute inset-0 h-full w-full object-cover"
             />
           ))}
 

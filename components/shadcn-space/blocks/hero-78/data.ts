@@ -3,6 +3,7 @@ export type Moment = {
   label: string;
   time: string;
   image: string;
+  objectPosition: string;
   alt: string;
 };
 
