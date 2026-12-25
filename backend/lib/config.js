@@ -27,4 +27,7 @@ module.exports = {
   exposeCandidateCv: process.env.EXPOSE_CANDIDATE_CV !== 'false',
   countBlogViews: process.env.COUNT_BLOG_VIEWS !== 'false',
   trustProxy: trustProxy === undefined ? false : /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy === 'true',
+  libretranslateUrl: trimSlash(process.env.LIBRETRANSLATE_URL),
+  translationPollMs: Number(process.env.TRANSLATION_POLL_MS) || 30000,
+  translationBatchSize: Number(process.env.TRANSLATION_BATCH_SIZE) || 20,
 };

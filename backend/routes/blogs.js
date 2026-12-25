@@ -4,29 +4,36 @@ const db = require('../lib/db');
 const config = require('../lib/config');
 const { resolveFileUrl } = require('../lib/fileUrl');
 const { UUID_RE, asyncHandler, clampInt } = require('../lib/http');
+const { SPECS, hashSql, pick, pickList, listItems, usableTranslation } = require('../lib/translation/entities');
+const { requestedLocale, loadReadyTranslations } = require('../lib/translation/read');
+
+const spec = SPECS.blog;
 
 // Only "published" posts whose publish date has arrived. Drafts AND archived stay private.
 const PUBLISHED = `status = 'published' AND (publish_date IS NULL OR publish_date <= NOW())`;
 
 const LIST_COLUMNS = `id, slug, title_en, title_am, excerpt_en, featured_image,
-  author_name, author_avatar, author_role_en, publish_date, created_at, reading_time, tags`;
+  author_name, author_avatar, author_role_en, publish_date, created_at, reading_time, tags,
+  ${hashSql(spec)} AS source_hash`;
 
-function shapeListItem(r) {
+function shapeListItem(r, stored) {
+  const fields = usableTranslation(stored, r.source_hash);
   return {
     id: r.id,
     slug: r.slug,
-    title: r.title_en,
+    title: pick(fields, 'title_en', r.title_en),
     title_am: r.title_am,
-    excerpt: r.excerpt_en,
+    excerpt: pick(fields, 'excerpt_en', r.excerpt_en),
     image_url: resolveFileUrl(r.featured_image, 'blogs'),
     author: {
       name: r.author_name,
-      role: r.author_role_en,
+      role: pick(fields, 'author_role_en', r.author_role_en),
       avatar_url: resolveFileUrl(r.author_avatar, 'blogs'),
     },
     published_at: r.publish_date || r.created_at,
-    reading_time: r.reading_time,
-    tags: r.tags || [],
+    reading_time: pick(fields, 'reading_time', r.reading_time),
+    tags: pickList(fields, 'tags', listItems('textlist', r.tags)),
+    translated: Boolean(fields),
   };
 }
 
@@ -46,7 +53,13 @@ async function list(req, res, defaultLimit) {
     ),
     db.query(`SELECT COUNT(*)::int AS total FROM blogs WHERE ${PUBLISHED}${tagFilter}`, filterValues),
   ]);
-  res.json({ data: rows.rows.map(shapeListItem), total: count.rows[0].total, limit, offset });
+  const stored = await loadReadyTranslations(spec, rows.rows.map((r) => r.id), requestedLocale(req.query));
+  res.json({
+    data: rows.rows.map((r) => shapeListItem(r, stored.get(String(r.id)))),
+    total: count.rows[0].total,
+    limit,
+    offset,
+  });
 }
 
 router.get('/blogs/tags', asyncHandler(async (_req, res) => {
@@ -59,13 +72,13 @@ router.get('/blogs/tags', asyncHandler(async (_req, res) => {
   res.json(rows.map(({ tag }) => tag));
 }));
 
-// GET /api/blogs?limit=&offset=&tag=
+// GET /api/blogs?limit=&offset=&tag=&lang=
 router.get('/blogs', asyncHandler((req, res) => list(req, res, 10)));
 
-// GET /api/blogs/latest?limit=3   (declared before /:idOrSlug)
+// GET /api/blogs/latest?limit=3&lang=   (declared before /:idOrSlug)
 router.get('/blogs/latest', asyncHandler((req, res) => list(req, res, 3)));
 
-// GET /api/blogs/:idOrSlug
+// GET /api/blogs/:idOrSlug?lang=
 router.get('/blogs/:idOrSlug', asyncHandler(async (req, res) => {
   const key = req.params.idOrSlug;
   const byId = UUID_RE.test(key);
@@ -81,13 +94,17 @@ router.get('/blogs/:idOrSlug', asyncHandler(async (req, res) => {
   if (config.countBlogViews) {
     db.query('UPDATE blogs SET view_count = view_count + 1 WHERE id = $1', [r.id]).catch(() => {});
   }
-  const item = shapeListItem(r);
+  const stored = await loadReadyTranslations(spec, [r.id], requestedLocale(req.query));
+  const fields = usableTranslation(stored.get(String(r.id)), r.source_hash);
+  const item = shapeListItem(r, stored.get(String(r.id)));
   res.json({
     ...item,
-    author: { ...item.author, bio: r.author_bio_en },
+    author: { ...item.author, bio: pick(fields, 'author_bio_en', r.author_bio_en) },
     // Raw HTML/Markdown written in the admin editor: sanitize before rendering.
-    content: r.body_en,
-    pull_quote: r.pull_quote_en ? { text: r.pull_quote_en, author: r.pull_quote_author } : null,
+    content: pick(fields, 'body_en', r.body_en),
+    pull_quote: r.pull_quote_en
+      ? { text: pick(fields, 'pull_quote_en', r.pull_quote_en), author: r.pull_quote_author }
+      : null,
     previous_post_slug: r.previous_post_slug,
     next_post_slug: r.next_post_slug,
     view_count: r.view_count,
