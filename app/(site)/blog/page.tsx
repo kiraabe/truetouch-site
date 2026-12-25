@@ -53,7 +53,7 @@ export default function BlogIndexPage() {
             <h2 className="mt-2 text-3xl font-medium tracking-tight">{t("Latest articles")}</h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-end">
-            Browse practical insights on recruitment, staffing, and working with TrueTouch.
+            {t("Browse practical insights on recruitment, staffing, and working with TrueTouch.")}
           </p>
         </div>
 

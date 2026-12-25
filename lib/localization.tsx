@@ -344,6 +344,7 @@ const amharic: Record<string, string> = {
   "Could not load candidates.": "እጩዎችን መጫን አልተቻለም።",
   "Showing ${start}–${end} of ${total} candidates": "ከ ${total} እጩዎች ${start}–${end} በመታየት ላይ",
   "Let’s talk about your hiring needs": "ስለ ቅጥር ፍላጎትዎ እንነጋገር",
+  "Browse practical insights on recruitment, staffing, and working with TrueTouch.": "ስለ ምልመላ፣ የሰው ኃይል አቅርቦት እና ከTrueTouch ጋር አብሮ ስለ መሥራት ተግባራዊ ግንዛቤዎችን ይመልከቱ።",
   "Get in touch with us": "ያግኙን",
   "Recruitment services": "የምልመላ አገልግሎቶች",
   "Start a conversation": "ውይይት ይጀምሩ",

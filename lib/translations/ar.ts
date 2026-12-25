@@ -339,4 +339,5 @@ export const arabic: Record<string, string> = {
   "Send another message": "إرسال رسالة أخرى",
   "Something went wrong. Please try again.": "حدث خطأ ما. يرجى المحاولة مجددًا.",
   "Get directions": "الحصول على الاتجاهات",
+  "Browse practical insights on recruitment, staffing, and working with TrueTouch.": "تصفّح رؤى عملية حول التوظيف وتوفير الكفاءات والعمل مع TrueTouch.",
 }
