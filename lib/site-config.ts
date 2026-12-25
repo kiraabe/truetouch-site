@@ -7,7 +7,7 @@ export const siteConfig = {
 
   contact: {
     email: "info@truetouchaddis.com",
-    phone: "+251 91 120 8322",
+    phone: "094 842 9999",
     address: "Addis Ababa, Ethiopia",
     hours: "",
   },
