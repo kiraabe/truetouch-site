@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
+import { useLocalization } from "@/lib/localization";
 import {
   getCookieConsent,
   onOpenCookiePreferences,
@@ -32,6 +33,7 @@ const cookieCategories = [
 ] as const;
 
 const CookieConsent = () => {
+  const { t } = useLocalization();
   const consent = useCookieConsent();
   const [delayPassed, setDelayPassed] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
@@ -58,7 +60,7 @@ const CookieConsent = () => {
     saveCookieConsent(choice);
     setManualOpen(false);
     setCustomizing(false);
-    toast.success(message, { position: "top-right" });
+    toast.success(t(message), { position: "top-right" });
   };
 
   const acceptAll = () => save({ analytics: true, marketing: true }, "Cookies accepted.");
@@ -74,7 +76,7 @@ const CookieConsent = () => {
   return (
     <div
       role="region"
-      aria-label="Cookie consent"
+      aria-label={t("Cookie consent")}
       className={cn(
         "fixed inset-x-0 bottom-0 z-50 p-4 transition-all duration-500 sm:p-6",
         open ? "visible translate-y-0 opacity-100" : "invisible translate-y-full opacity-0 pointer-events-none"
@@ -84,7 +86,7 @@ const CookieConsent = () => {
         {consent !== null && (
           <button
             type="button"
-            aria-label="Close cookie preferences"
+            aria-label={t("Close cookie preferences")}
             onClick={closeManually}
             className="absolute right-3 top-3 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -98,10 +100,9 @@ const CookieConsent = () => {
               <Cookie className="size-4 text-secondary-foreground" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-sm font-semibold text-foreground">We value your privacy</h2>
+              <h2 className="text-sm font-semibold text-foreground">{t("We value your privacy")}</h2>
               <p className="text-sm text-muted-foreground">
-                We use necessary cookies to run this site. With your permission, we also use analytics and
-                marketing cookies. You can change your choice any time from the footer.
+                {t("We use necessary cookies to run this site. With your permission, we also use analytics and marketing cookies. You can change your choice any time from the footer.")}
               </p>
             </div>
           </div>
@@ -110,13 +111,13 @@ const CookieConsent = () => {
             <div className="flex flex-col gap-2 sm:flex-row md:shrink-0">
               <Button variant="ghost" onClick={() => setCustomizing(true)} className="rounded-lg">
                 <Settings2 />
-                Customize
+                {t("Customize")}
               </Button>
               <Button variant="outline" onClick={rejectNonEssential} className="rounded-lg">
-                Reject Non-Essential
+                {t("Reject Non-Essential")}
               </Button>
               <Button onClick={acceptAll} className="rounded-lg">
-                Accept All
+                {t("Accept All")}
               </Button>
             </div>
           )}
@@ -131,11 +132,11 @@ const CookieConsent = () => {
                 return (
                   <li key={category.key} className="flex items-center justify-between gap-4 p-4">
                     <div className="space-y-0.5">
-                      <p className="text-sm font-medium text-foreground">{category.label}</p>
-                      <p className="text-sm text-muted-foreground">{category.description}</p>
+                      <p className="text-sm font-medium text-foreground">{t(category.label)}</p>
+                      <p className="text-sm text-muted-foreground">{t(category.description)}</p>
                     </div>
                     <Switch
-                      aria-label={`${category.label} cookies`}
+                      aria-label={t("${category.label} cookies", { "category.label": t(category.label) })}
                       checked={checked}
                       disabled={isNecessary}
                       onCheckedChange={(value) =>
@@ -149,13 +150,13 @@ const CookieConsent = () => {
 
             <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
               <Button variant="outline" onClick={rejectNonEssential} className="rounded-lg">
-                Reject Non-Essential
+                {t("Reject Non-Essential")}
               </Button>
               <Button variant="secondary" onClick={savePreferences} className="rounded-lg">
-                Save Preferences
+                {t("Save Preferences")}
               </Button>
               <Button onClick={acceptAll} className="rounded-lg">
-                Accept All
+                {t("Accept All")}
               </Button>
             </div>
           </div>

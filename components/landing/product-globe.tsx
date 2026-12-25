@@ -5,6 +5,7 @@ import createGlobe, { type Arc, type Marker } from "cobe"
 import { useInView, useReducedMotion } from "motion/react"
 
 import { useTheme } from "@/components/ui/theme-provider"
+import { useLocalization } from "@/lib/localization"
 import { cn } from "@/lib/utils"
 
 const globeSize = 520
@@ -114,6 +115,7 @@ export function ProductGlobe({ className }: { className?: string }) {
   const inView = useInView(rootRef, { once: false, margin: "120px" })
   const reduceMotion = useReducedMotion()
   const { theme } = useTheme()
+  const { t } = useLocalization()
   const [systemDark, setSystemDark] = React.useState(false)
   const phiRef = React.useRef(0)
   const pointerRef = React.useRef<{ x: number; y: number } | null>(null)
@@ -254,7 +256,7 @@ export function ProductGlobe({ className }: { className?: string }) {
         height={globeSize * 2}
         onPointerDown={onPointerDown}
         onPointerEnter={() => {}}
-        aria-label="Interactive globe showing connections from Ethiopia to Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
+        aria-label={t("Interactive globe showing connections from Ethiopia to Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon")}
         role="img"
         className="relative z-10 block size-full cursor-grab touch-none"
         style={{ contain: "layout paint size" }}
@@ -266,7 +268,7 @@ export function ProductGlobe({ className }: { className?: string }) {
             className="pointer-events-none z-20 rounded-sm border border-chart-4/80 bg-chart-3 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white shadow-sm sm:text-[10px] dark:border-chart-2/70 dark:bg-chart-2 dark:text-background"
             style={labelStyle(marker.id)}
           >
-            {marker.label}
+            {t(marker.label)}
           </span>
         </React.Fragment>
       ))}

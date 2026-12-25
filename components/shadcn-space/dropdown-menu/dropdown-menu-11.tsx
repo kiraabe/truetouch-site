@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronsUpDown, Globe, Sparkles } from "lucide-react";
 import { cn } from "cn";
+import { useLocalization, type Locale } from "@/lib/localization";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -87,10 +88,12 @@ const LanguageItem = ({
   item,
   index,
   selected,
+  t,
 }: {
   item: Language;
   index: number;
   selected: boolean;
+  t: (source: string) => string;
 }) => (
   <motion.div
     initial={{ opacity: 0, x: -14 }}
@@ -121,12 +124,12 @@ const LanguageItem = ({
       </span>
       {!ENABLED_LANGUAGE_CODES.includes(item.code) ? (
         <Badge variant="outline" className="mr-5 shrink-0">
-          Coming soon
+          {t("Coming soon")}
         </Badge>
       ) : (
         item.rtl && (
           <Badge variant="outline" className="mr-5 shrink-0">
-            RTL
+            {t("RTL")}
           </Badge>
         )
       )}
@@ -142,8 +145,14 @@ type Props = {
 
 const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl = false }: Props) => {
   const [open, setOpen] = useState(defaultOpen);
-  const [selected, setSelected] = useState("EN");
+  const { locale, setLocale, t } = useLocalization();
   const [autoTranslate, setAutoTranslate] = useState(true);
+  const selected = locale;
+  const handleLocaleChange = (value: string) => {
+    if (value === "EN" || value === "AR" || value === "AM") {
+      setLocale(value as Locale);
+    }
+  };
 
   const current =
     ALL_LANGUAGES.find((item) => item.code === selected) ?? ALL_LANGUAGES[0];
@@ -156,7 +165,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
             <Button
               variant="outline"
               className={cn("h-auto cursor-pointer justify-between gap-2 rounded-full py-1 pr-2 pl-3", triggerClassName)}
-              aria-label={compactUntilXl ? `Language: ${current.name}` : undefined}
+              aria-label={compactUntilXl ? t("Language: ${current.name}", { "current.name": current.name }) : undefined}
             />
           }
         >
@@ -194,9 +203,9 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
         </DropdownMenuTrigger>
 
         <DropdownMenuContent align="center" sideOffset={10} className="w-80 p-2">
-          <DropdownMenuRadioGroup value={selected} onValueChange={setSelected}>
+          <DropdownMenuRadioGroup value={selected} onValueChange={handleLocaleChange}>
             <DropdownMenuLabel className="px-2 pt-2 text-xs uppercase tracking-wide text-muted-foreground">
-              Popular
+              {t("Popular")}
             </DropdownMenuLabel>
             {sortByName(POPULAR).map((item, index) => (
               <LanguageItem
@@ -204,6 +213,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
                 item={item}
                 index={index}
                 selected={item.code === selected}
+                t={t}
               />
             ))}
           </DropdownMenuRadioGroup>
@@ -212,7 +222,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
 
           <DropdownMenuGroup>
             <DropdownMenuLabel className="px-2 pt-1 text-xs uppercase tracking-wide text-muted-foreground">
-              More regions
+              {t("More regions")}
             </DropdownMenuLabel>
             {REGIONS.map((region, index) => {
               const active = region.languages.some(
@@ -227,7 +237,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
                 >
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger className={itemClass}>
-                      <span className="flex-1 font-medium">{region.label}</span>
+                      <span className="flex-1 font-medium">{t(region.label)}</span>
                       <AnimatePresence initial={false}>
                         {active && (
                           <motion.span
@@ -247,7 +257,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
                     <DropdownMenuSubContent className="w-64 p-2">
                       <DropdownMenuRadioGroup
                         value={selected}
-                        onValueChange={setSelected}
+                        onValueChange={handleLocaleChange}
                       >
                         {sortByName(region.languages).map((item, i) => (
                           <LanguageItem
@@ -255,6 +265,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
                             item={item}
                             index={i}
                             selected={item.code === selected}
+                            t={t}
                           />
                         ))}
                       </DropdownMenuRadioGroup>
@@ -294,9 +305,9 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
                 />
               </motion.span>
               <span className="flex flex-col leading-tight">
-                <span className="text-sm font-medium">Auto-translate pages</span>
+                <span className="text-sm font-medium">{t("Auto-translate pages")}</span>
                 <span className="text-xs text-muted-foreground">
-                  Translate content on the fly
+                  {t("Translate content on the fly")}
                 </span>
               </span>
             </DropdownMenuCheckboxItem>

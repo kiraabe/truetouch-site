@@ -3,6 +3,8 @@
 import Image from "next/image"
 import { useState } from "react"
 
+import { useLocalization } from "@/lib/localization"
+
 import { Reveal } from "./motion"
 import { Section } from "./section"
 import { SectionHeading } from "./section-heading"
@@ -47,6 +49,7 @@ const roles = [
 
 export function RolesGallery() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const { t } = useLocalization()
 
   return (
     <Section className="border-t bg-muted/20 py-20 sm:py-24">
@@ -68,7 +71,7 @@ export function RolesGallery() {
               <button
                 key={role.label}
                 type="button"
-                aria-label={`${role.label}: ${role.title}`}
+                aria-label={`${t(role.label)}: ${t(role.title)}`}
                 aria-expanded={isActive}
                 aria-controls={`role-gallery-panel-${index}`}
                 onClick={() => setActiveIndex(index)}
@@ -76,7 +79,7 @@ export function RolesGallery() {
               >
                 <Image
                   src={role.image}
-                  alt={role.alt}
+                  alt={t(role.alt)}
                   fill
                   sizes="(min-width: 768px) 60vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -84,7 +87,7 @@ export function RolesGallery() {
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/5" />
 
                 <span className={`absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/35 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm md:left-1/2 md:top-5 md:-translate-x-1/2 md:translate-y-0 ${isActive ? "md:hidden" : "md:[writing-mode:vertical-rl] md:rotate-180 md:whitespace-nowrap"}`}>
-                  {role.label}
+                  {t(role.label)}
                 </span>
 
                 <span
@@ -92,9 +95,9 @@ export function RolesGallery() {
                   className={`absolute inset-x-4 bottom-4 text-white transition-opacity duration-300 sm:inset-x-6 sm:bottom-6 ${isActive ? "opacity-100" : "pointer-events-none opacity-0"}`}
                   hidden={!isActive}
                 >
-                  <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/75">0{index + 1} / 0{roles.length} · {role.label}</span>
-                  <span className="mt-2 block max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">{role.title}</span>
-                  <span className="mt-2 block max-w-lg text-sm leading-6 text-white/85 sm:text-base">{role.description}</span>
+                  <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-white/75">0{index + 1} / 0{roles.length} · {t(role.label)}</span>
+                  <span className="mt-2 block max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">{t(role.title)}</span>
+                  <span className="mt-2 block max-w-lg text-sm leading-6 text-white/85 sm:text-base">{t(role.description)}</span>
                 </span>
               </button>
             )
@@ -102,7 +105,7 @@ export function RolesGallery() {
         </div>
       </Reveal>
 
-      <p className="mt-4 text-xs text-muted-foreground">Select a panel to explore the roles we support.</p>
+      <p className="mt-4 text-xs text-muted-foreground">{t("Select a panel to explore the roles we support.")}</p>
     </Section>
   )
 }

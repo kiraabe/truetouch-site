@@ -6,6 +6,7 @@ import { SectionHeading } from "./section-heading"
 import { ArrowRight, ArrowUpRight, CircleCheck, CircleX, Clock, Mail, MapPin, Phone, Video } from "lucide-react"
 
 import { ApiError, submitContact } from "@/lib/api"
+import { useLocalization } from "@/lib/localization"
 import { siteConfig } from "@/lib/site-config"
 
 
@@ -57,11 +58,13 @@ const control =
 type Toast = { ok: boolean; title: string; text: string }
 
 function Field({ name, label, optional, ...props }: { name: string; label: string; optional?: boolean } & React.ComponentProps<"input">) {
+  const { t } = useLocalization()
+
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={`contact-${name}`} className="flex items-center gap-2 text-sm leading-none font-medium">
-        {label}
-        {optional && <span className={`font-normal ${muted}`}>(optional)</span>}
+        {t(label)}
+        {optional && <span className={`font-normal ${muted}`}>{t("(optional)")}</span>}
       </label>
       <input id={`contact-${name}`} name={name} required={!optional} className={`${control} h-10`} {...props} />
     </div>
@@ -85,6 +88,7 @@ function MapArt() {
 }
 
 export function ContactSection() {
+  const { t } = useLocalization()
   const [sending, setSending] = React.useState(false)
   const [toast, setToast] = React.useState<Toast | null>(null)
 
@@ -115,13 +119,13 @@ export function ContactSection() {
         website: field("website"),
       })
       form.reset()
-      setToast({ ok: true, title: "Message sent!", text: "We will get back to you within one business day." })
+      setToast({ ok: true, title: t("Message sent!"), text: t("We will get back to you within one business day.") })
     } catch (error) {
       const tooMany = error instanceof ApiError && error.status === 429
       setToast({
         ok: false,
-        title: "Message not sent",
-        text: tooMany ? "Too many messages. Please try again later." : "Please check the form and try again.",
+        title: t("Message not sent"),
+        text: tooMany ? t("Too many messages. Please try again later.") : t("Please check the form and try again."),
       })
     } finally {
       setSending(false)
@@ -139,46 +143,46 @@ export function ContactSection() {
               title="Every Message Starts With Hello."
             />
             <p className={`max-w-80 text-sm lg:text-base ${muted}`}>
-              Have a project in mind or just curious? Tell us a little about yourself and we will get back to you within one business day.
+              {t("Have a project in mind or just curious? Tell us a little about yourself and we will get back to you within one business day.")}
             </p>
           </div>
 
           <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[1.53fr_1fr]">
             <form onSubmit={onSubmit} className={`${card} flex min-w-0 flex-col gap-4 p-6 sm:p-8`}>
-              <h3 className="text-2xl font-semibold tracking-tight">Send us a message</h3>
+              <h3 className="text-2xl font-semibold tracking-tight">{t("Send us a message")}</h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field name="name" label="Full name" placeholder="Jane Smith" autoComplete="name" maxLength={255} />
-                <Field name="email" label="Email" type="email" placeholder="jane@company.com" autoComplete="email" maxLength={255} />
-                <Field name="company" label="Company" optional placeholder="Company name" autoComplete="organization" maxLength={255} />
-                <Field name="phone" label="Phone" optional type="tel" placeholder="+1 555 012 3456" autoComplete="tel" maxLength={20} />
+                <Field name="name" label="Full name" placeholder={t("Jane Smith")} autoComplete="name" maxLength={255} />
+                <Field name="email" label="Email" type="email" placeholder={t("jane@company.com")} autoComplete="email" maxLength={255} />
+                <Field name="company" label="Company" optional placeholder={t("Company name")} autoComplete="organization" maxLength={255} />
+                <Field name="phone" label="Phone" optional type="tel" placeholder={t("+1 555 012 3456")} autoComplete="tel" maxLength={20} />
               </div>
 
               <div className="flex flex-col gap-2">
                 <label htmlFor="contact-message" className="text-sm leading-none font-medium">
-                  Message
+                  {t("Message")}
                 </label>
-                <textarea id="contact-message" name="message" required maxLength={5000} placeholder="Tell us about your project or what you are looking for" className={`${control} block field-sizing-content min-h-20 py-2`} />
+                <textarea id="contact-message" name="message" required maxLength={5000} placeholder={t("Tell us about your project or what you are looking for")} className={`${control} block field-sizing-content min-h-20 py-2`} />
               </div>
 
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
               <div className="mt-2 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <button type="submit" disabled={sending} className="group inline-flex h-11 items-center gap-2 rounded-[10px] bg-gray-950 px-6 text-sm font-medium text-white transition-all outline-none hover:bg-gray-950/80 focus-visible:ring-3 focus-visible:ring-gray-400/50 active:translate-y-px disabled:opacity-50 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/80">
-                  Send message
+                  {t("Send message")}
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
                 <p className={`flex items-center gap-2 text-sm ${muted}`}>
                   <Clock className="size-4 shrink-0" />
-                  We reply within one business day.
+                  {t("We reply within one business day.")}
                 </p>
               </div>
             </form>
 
             <div className="flex min-w-0 flex-col gap-6">
               <div className={`${card} p-6`}>
-                <h3 className="text-xl font-semibold tracking-tight">Prefer to talk directly?</h3>
-                <p className={`mt-2 text-sm ${muted}`}>Call or email us. You will always speak to a real person, never a call centre.</p>
+                <h3 className="text-xl font-semibold tracking-tight">{t("Prefer to talk directly?")}</h3>
+                <p className={`mt-2 text-sm ${muted}`}>{t("Call or email us. You will always speak to a real person, never a call centre.")}</p>
                 <ul className="mt-4 divide-y divide-gray-200 dark:divide-border">
                   {channels.map(({ label, value, href, icon: Icon, animate, transition }) => (
                     <li key={label} className="py-3 last:pb-0">
@@ -187,8 +191,8 @@ export function ContactSection() {
                           <Icon className="size-5" />
                         </motion.span>
                         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span className={`text-xs ${muted}`}>{label}</span>
-                          <span className="truncate text-sm font-medium transition-colors group-hover:text-[#A9C731]">{value}</span>
+                          <span className={`text-xs ${muted}`}>{t(label)}</span>
+                          <span className="truncate text-sm font-medium transition-colors group-hover:text-[#A9C731]">{label === "Video call" ? t(value) : value}</span>
                         </span>
                         <ArrowUpRight className={`size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A9C731] ${muted}`} />
                       </a>
@@ -206,9 +210,9 @@ export function ContactSection() {
                   </span>
                 </div>
                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white/90 px-3 py-2 text-xs backdrop-blur-sm dark:border-border dark:bg-card/90">
-                  <span className="truncate font-medium">{address}</span>
+                  <span className="truncate font-medium">{t(address)}</span>
                   <a href={directionsUrl} target={directionsUrl === "#" ? undefined : "_blank"} rel="noreferrer" className="shrink-0 font-medium text-[#A9C731] hover:underline">
-                    Directions
+                    {t("Directions")}
                   </a>
                 </div>
               </div>

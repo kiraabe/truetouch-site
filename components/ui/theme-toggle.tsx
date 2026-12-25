@@ -9,6 +9,7 @@ import {
 import { useTheme } from "@/components/ui/theme-provider"
 
 import { cn } from "@/lib/utils"
+import { useLocalization } from "@/lib/localization"
 
 const themes = [
   { value: "light", icon: SunIcon, label: "Light" },
@@ -22,6 +23,7 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ compact = false }: ThemeToggleProps) {
   const { theme, setTheme } = useTheme()
+  const { t } = useLocalization()
 
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark")
@@ -34,8 +36,8 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
       <button
         type="button"
         onClick={toggleTheme}
-        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-        title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        aria-label={t(theme === "dark" ? "Switch to light mode" : "Switch to dark mode")}
+        title={t(theme === "dark" ? "Switch to light mode" : "Switch to dark mode")}
         className="flex size-8 items-center justify-center rounded-full bg-background transition-colors hover:bg-muted"
       >
         <Icon className="size-4" />
@@ -47,7 +49,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
     <div className="flex items-center justify-between px-2 py-1.5">
       <div className="flex items-center gap-2 text-sm">
         <PaletteIcon className="size-4 text-muted-foreground" />
-        <span className="font-medium">Theme</span>
+        <span className="font-medium">{t("Theme")}</span>
       </div>
 
       <div className="relative flex items-center gap-0.5 rounded-full border bg-muted/50 p-0.5">
@@ -59,7 +61,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
               key={value}
               type="button"
               onClick={() => setTheme(value)}
-              aria-label={label}
+              aria-label={t(label)}
               className={cn(
                 "relative flex size-6 items-center justify-center rounded-full transition-colors",
                 active

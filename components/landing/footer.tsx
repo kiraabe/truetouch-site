@@ -14,6 +14,7 @@ import {
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react"
 
 import { openCookiePreferences } from "@/lib/cookie-consent"
+import { useLocalization } from "@/lib/localization"
 import { siteConfig } from "@/lib/site-config"
 
 import { Item, Reveal, Stagger } from "./motion"
@@ -52,6 +53,8 @@ const socialIcons = {
 }
 
 export function Footer() {
+  const { t } = useLocalization()
+
   return (
     <footer className="relative overflow-hidden border-t bg-background">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -74,7 +77,7 @@ export function Footer() {
             </Link>
 
             <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
-              {siteConfig.description}
+              {t(siteConfig.description)}
             </p>
 
             {siteConfig.socials.length > 0 && (
@@ -87,7 +90,7 @@ export function Footer() {
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={label}
+                      aria-label={t(label)}
                       className="flex size-9 items-center justify-center rounded-lg border bg-card text-muted-foreground transition-all hover:border-foreground/30 hover:text-foreground active:scale-95"
                     >
                       <Icon className="size-4" />
@@ -107,7 +110,7 @@ export function Footer() {
               <Item key={group.title}>
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-                    {group.title}
+                    {t(group.title)}
                   </h4>
 
                   <ul className="mt-5 space-y-3">
@@ -117,7 +120,7 @@ export function Footer() {
                           href={link.href}
                           className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                         >
-                          {link.label}
+                          {t(link.label)}
                         </Link>
                       </li>
                     ))}
@@ -129,14 +132,14 @@ export function Footer() {
             <Item>
               <div>
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-                  Contact Details
+                  {t("Contact Details")}
                 </h4>
 
                 <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
                   {siteConfig.contact.address && (
                     <li className="flex items-start gap-2.5">
                       <MapPin className="mt-0.5 size-4 shrink-0" />
-                      <span>{siteConfig.contact.address}</span>
+                      <span>{t(siteConfig.contact.address)}</span>
                     </li>
                   )}
                   {siteConfig.contact.email && (
@@ -170,8 +173,8 @@ export function Footer() {
         {/* Bottom Bar */}
         <Reveal>
           <div className="flex flex-col gap-4 border-t py-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-muted-foreground">
-              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> {siteConfig.name}. All rights reserved.
+            <p className="text-xs text-muted-foreground" suppressHydrationWarning>
+              {t("© ${year} " + siteConfig.name + ". All rights reserved.", { year: new Date().getFullYear() })}
             </p>
 
             <div className="flex items-center gap-4">
@@ -180,7 +183,7 @@ export function Footer() {
                 onClick={openCookiePreferences}
                 className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground active:scale-95"
               >
-                Cookie preferences
+                {t("Cookie preferences")}
               </button>
               <button
                 type="button"
@@ -192,7 +195,7 @@ export function Footer() {
                 }
                 className="inline-flex h-8 items-center gap-1.5 rounded-lg border bg-card px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground active:scale-95"
               >
-                Back to top
+                {t("Back to top")}
                 <ArrowUp className="size-3.5" />
               </button>
             </div>

@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowUpRight, Check } from "lucide-react"
+import { useLocalization } from "@/lib/localization"
 
 import { Section } from "./section"
 import { SectionHeading } from "./section-heading"
@@ -8,6 +9,8 @@ import { Item, Reveal, Stagger } from "./motion"
 import { ProductGlobe } from "./product-globe"
 
 export function Product() {
+  const { t } = useLocalization()
+
   return (
     <Section
       id="product"
@@ -33,7 +36,7 @@ export function Product() {
         <Reveal variant="slideLeft">
           <div className="max-w-xl">
             <p className="text-base leading-7 text-muted-foreground">
-              We focus on the skills, experience, and role requirements you set, with clear support throughout the recruitment process.
+              {t("We focus on the skills, experience, and role requirements you set, with clear support throughout the recruitment process.")}
             </p>
 
             {/* Benefits */}
@@ -46,11 +49,11 @@ export function Product() {
 
                   <div>
                     <h4 className="text-sm font-semibold">
-                      Source across Asia and Africa
+                      {t("Source across Asia and Africa")}
                     </h4>
 
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                      Reach a broad pool of skilled professionals for your open roles.
+                      {t("Reach a broad pool of skilled professionals for your open roles.")}
                     </p>
                   </div>
                 </div>
@@ -64,11 +67,11 @@ export function Product() {
 
                   <div>
                     <h4 className="text-sm font-semibold">
-                      Vet candidates to your requirements
+                      {t("Vet candidates to your requirements")}
                     </h4>
 
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                      Review candidates for the skills and experience your organization needs.
+                      {t("Review candidates for the skills and experience your organization needs.")}
                     </p>
                   </div>
                 </div>
@@ -82,11 +85,11 @@ export function Product() {
 
                   <div>
                     <h4 className="text-sm font-semibold">
-                      Place staff across 8 destinations
+                      {t("Place staff across 8 destinations")}
                     </h4>
 
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                      We support employers in Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon.
+                      {t("We support employers in Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon.")}
                     </p>
                   </div>
                 </div>
@@ -99,7 +102,7 @@ export function Product() {
                 href="/contact/"
                 className="mt-8 inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-sm font-medium shadow-sm transition-colors hover:bg-muted"
               >
-                Discuss your staffing needs
+                {t("Discuss your staffing needs")}
                 <ArrowUpRight className="size-4" />
               </a>
             </Reveal>

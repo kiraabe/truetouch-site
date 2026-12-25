@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocalization } from "@/lib/localization";
 import { Dialog } from "@base-ui/react/dialog";
 import { Tabs } from "@base-ui/react/tabs";
 import { ChevronLeft, ChevronRight, Download, Mail, X } from "lucide-react";
@@ -21,6 +22,7 @@ interface CandidateProfileDialogProps {
 }
 
 const CandidateProfileDialog = ({ candidate, onClose }: CandidateProfileDialogProps) => {
+  const { t } = useLocalization();
   const [shown, setShown] = useState<CandidateSummary | null>(candidate);
   if (candidate && candidate !== shown) setShown(candidate);
 
@@ -32,7 +34,7 @@ const CandidateProfileDialog = ({ candidate, onClose }: CandidateProfileDialogPr
           className="fixed left-1/2 top-1/2 z-50 flex h-dvh w-full -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden bg-background text-foreground shadow-2xl outline-none transition duration-200 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:h-[min(90dvh,840px)] sm:w-[min(72rem,calc(100vw-2rem))] sm:rounded-2xl sm:border"
         >
           <Dialog.Close
-            aria-label="Close"
+            aria-label={t("Close")}
             className="absolute right-4 top-4 z-10 inline-flex size-9 items-center justify-center rounded-md bg-background/80 text-muted-foreground backdrop-blur transition-colors hover:bg-accent hover:text-foreground"
           >
             <X className="size-4" />
@@ -47,25 +49,29 @@ const CandidateProfileDialog = ({ candidate, onClose }: CandidateProfileDialogPr
 
 const WHATSAPP_NUMBER = siteConfig.contact.phone.replace(/\D/g, "");
 
-const whatsappEnquiryUrl = (summary: CandidateSummary) => {
+const whatsappEnquiryUrl = (
+  summary: CandidateSummary,
+  t: (source: string, values?: Record<string, string | number>) => string,
+) => {
   const message = [
-    "Hello TruTouch,",
+    t("Hello TruTouch,"),
     "",
-    "I am interested in hiring the following candidate:",
+    t("I am interested in hiring the following candidate:"),
     "",
-    `Name: ${summary.full_name}`,
-    `Profession: ${summary.profession ?? "N/A"}`,
-    `Nationality: ${summary.nationality ?? "N/A"}`,
-    `Preferred Country: ${summary.preferred_work_country ?? "N/A"}`,
+    t("Name: ${name}", { name: summary.full_name }),
+    t("Profession: ${profession}", { profession: summary.profession ?? t("N/A") }),
+    t("Nationality: ${nationality}", { nationality: summary.nationality ?? t("N/A") }),
+    t("Preferred Country: ${country}", { country: summary.preferred_work_country ?? t("N/A") }),
     "",
-    "Could you please provide more information about this candidate and the recruitment process?",
+    t("Could you please provide more information about this candidate and the recruitment process?"),
     "",
-    "Thank you.",
+    t("Thank you."),
   ].join("\n");
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 };
 
 const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
+  const { t } = useLocalization();
   const { data, loading } = useApi(
     () => getCandidate(summary.id),
     [summary.id],
@@ -81,7 +87,7 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
         .filter((part, index, parts) => parts.indexOf(part) === index)
         .join(", "),
     },
-    { label: "Age", value: summary.age ? `${summary.age} years` : null },
+    { label: "Age", value: summary.age ? t("${age} years", { age: summary.age }) : null },
     { label: "Gender", value: summary.gender },
     { label: "Religion", value: summary.religion },
     { label: "Marital status", value: profile?.marital_status },
@@ -96,7 +102,7 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
         <div className="flex flex-col gap-6">
           <div className="space-y-3 pr-10">
             <Badge variant="secondary" className="w-fit">
-              Available
+              {t("Available")}
             </Badge>
             <h2 className="text-3xl font-medium tracking-tight text-foreground">
               {summary.full_name}
@@ -112,7 +118,7 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
             <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y py-5 text-sm">
               {facts.map(({ label, value }) => (
                 <div key={label}>
-                  <dt className="text-muted-foreground">{label}</dt>
+                  <dt className="text-muted-foreground">{t(label)}</dt>
                   <dd className="mt-1 font-medium text-foreground">{value}</dd>
                 </div>
               ))}
@@ -124,13 +130,13 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
           <div className="flex flex-wrap gap-3">
             <CvButton name={summary.full_name} url={profile?.cv_url ?? null} loading={loading} />
             <a
-              href={whatsappEnquiryUrl(summary)}
+              href={whatsappEnquiryUrl(summary, t)}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: "default" }), "h-9 gap-2 rounded-lg px-5 text-white")}
             >
               <Mail className="size-4" />
-              Contact / Enquire About Candidate
+              {t("Contact / Enquire About Candidate")}
             </a>
           </div>
 
@@ -142,6 +148,7 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
 };
 
 const Gallery = ({ images, name }: { images: string[]; name: string }) => {
+  const { t } = useLocalization();
   const [index, setIndex] = useState(0);
   const current = images[index] ?? images[0];
   const hasMany = images.length > 1;
@@ -163,7 +170,7 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
               type="button"
               variant="outline"
               size="icon"
-              aria-label="Previous photo"
+              aria-label={t("Previous photo")}
               onClick={() => step(-1)}
               className="absolute left-3 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur"
             >
@@ -173,7 +180,7 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
               type="button"
               variant="outline"
               size="icon"
-              aria-label="Next photo"
+              aria-label={t("Next photo")}
               onClick={() => step(1)}
               className="absolute right-3 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur"
             >
@@ -189,7 +196,7 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
             <button
               key={src + i}
               type="button"
-              aria-label={`Show photo ${i + 1}`}
+              aria-label={t("Show photo ${i + 1}", { "i + 1": i + 1 })}
               aria-current={i === index}
               onClick={() => setIndex(i)}
               className={cn(
@@ -229,6 +236,7 @@ const CvButton = ({
   url: string | null;
   loading: boolean;
 }) => {
+  const { t } = useLocalization();
   const [error, setError] = useState<string | null>(null);
   const [downloading, setDownloading] = useState(false);
 
@@ -236,7 +244,7 @@ const CvButton = ({
 
   const download = async () => {
     if (!url) {
-      setError("CV not available.");
+      setError(t("CV not available."));
       return;
     }
     setDownloading(true);
@@ -246,13 +254,13 @@ const CvButton = ({
       const objectUrl = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = objectUrl;
-      link.download = `${name} CV.pdf`;
+      link.download = t("${name} CV.pdf", { name });
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(objectUrl);
     } catch {
-      setError("CV could not be downloaded. Please try again.");
+      setError(t("CV could not be downloaded. Please try again."));
     } finally {
       setDownloading(false);
     }
@@ -267,7 +275,7 @@ const CvButton = ({
         className={cn(buttonVariants({ variant: "outline" }), "h-9 w-fit gap-2 rounded-lg px-5")}
       >
         <Download className="size-4" />
-        Download CV
+        {t("Download CV")}
       </button>
       {error && (
         <p role="status" className="text-sm text-destructive">
@@ -285,13 +293,14 @@ const ProfileTabs = ({
   summary: CandidateSummary;
   profile: CandidateProfile | null | undefined;
 }) => {
+  const { t } = useLocalization();
   const skills = summary.skills;
   const languages = profile?.languages ?? [];
   const place = [profile?.city, profile?.country].filter(Boolean).join(", ") || summary.location;
   const overview = [
     summary.profession,
-    summary.nationality ? `from ${summary.nationality}` : null,
-    place ? `based in ${place}` : null,
+    summary.nationality ? t("from ${nationality}", { nationality: summary.nationality }) : null,
+    place ? t("based in ${place}", { place }) : null,
   ].filter(Boolean);
   const hasQualifications =
     skills.length > 0 || languages.length > 0 || Boolean(profile?.education_level);
@@ -305,14 +314,14 @@ const ProfileTabs = ({
           value="overview"
           className="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground"
         >
-          Overview
+          {t("Overview")}
         </Tabs.Tab>
         {hasQualifications && (
           <Tabs.Tab
             value="skills"
             className="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:border-foreground aria-selected:text-foreground"
           >
-            Skills &amp; Qualifications
+            {t("Skills & Qualifications")}
           </Tabs.Tab>
         )}
       </Tabs.List>
@@ -325,7 +334,7 @@ const ProfileTabs = ({
         <Tabs.Panel value="skills" className="flex flex-col gap-5 text-sm">
           {skills.length > 0 && (
             <div className="space-y-2">
-              <h3 className="font-medium text-foreground">Skills</h3>
+              <h3 className="font-medium text-foreground">{t("Skills")}</h3>
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <Badge key={skill} variant="outline">{skill}</Badge>
@@ -335,13 +344,13 @@ const ProfileTabs = ({
           )}
           {profile?.education_level && (
             <div className="space-y-2">
-              <h3 className="font-medium text-foreground">Education &amp; qualifications</h3>
+              <h3 className="font-medium text-foreground">{t("Education & qualifications")}</h3>
               <p className="text-muted-foreground">{profile.education_level}</p>
             </div>
           )}
           {languages.length > 0 && (
             <div className="space-y-2">
-              <h3 className="font-medium text-foreground">Languages</h3>
+              <h3 className="font-medium text-foreground">{t("Languages")}</h3>
               <p className="text-muted-foreground">{languages.join(", ")}</p>
             </div>
           )}

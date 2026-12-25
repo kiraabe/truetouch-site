@@ -25,6 +25,7 @@ import { Kbd } from "@/components/ui/kbd";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import type { CandidateSummary } from "@/lib/api";
+import { useLocalization } from "@/lib/localization";
 import { cn } from "@/lib/utils";
 
 export type SearchScope = "all" | "name" | "profession" | "skill";
@@ -89,6 +90,7 @@ const DropdownMenu08 = ({
   onSelect,
   className,
 }: Props) => {
+  const { t } = useLocalization();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [recent, setRecent] = useState<string[]>([]);
@@ -198,7 +200,7 @@ const DropdownMenu08 = ({
               >
                 <Search className="size-5 shrink-0" />
                 <span className="truncate text-base">
-                  {search.query || "Search candidates..."}
+                  {search.query || t("Search candidates...")}
                 </span>
               </Button>
             </div>
@@ -217,7 +219,7 @@ const DropdownMenu08 = ({
                       setActive(0);
                     }}
                     onKeyDown={handleKeyDown}
-                    placeholder="Search name, profession or skill..."
+                    placeholder={t("Search name, profession or skill...")}
                   />
                   <AnimatePresence>
                     {search.query && (
@@ -237,7 +239,7 @@ const DropdownMenu08 = ({
                             }}
                           >
                             <X />
-                            <span className="sr-only">Clear search</span>
+                            <span className="sr-only">{t("Clear search")}</span>
                           </InputGroupButton>
                         </motion.div>
                       </InputGroupAddon>
@@ -256,7 +258,7 @@ const DropdownMenu08 = ({
                     onClick={close}
                   >
                     <ChevronUp className="size-4" />
-                    <span className="sr-only">Close search</span>
+                    <span className="sr-only">{t("Close search")}</span>
                   </Button>
                 </motion.div>
               </div>
@@ -278,7 +280,7 @@ const DropdownMenu08 = ({
                       }}
                       className="rounded-full cursor-pointer"
                     >
-                      {item.label}
+                      {t(item.label)}
                     </Button>
                   </motion.div>
                 ))}
@@ -314,7 +316,7 @@ const DropdownMenu08 = ({
                                   {row.label}
                                 </span>
                                 <span className="truncate text-xs font-normal text-muted-foreground">
-                                  {row.candidate?.profession ?? "Candidate"}
+                                  {row.candidate?.profession ?? t("Candidate")}
                                 </span>
                               </span>
                               <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
@@ -333,10 +335,10 @@ const DropdownMenu08 = ({
                             <SearchX className="size-5 text-muted-foreground" />
                           </span>
                           <p className="text-sm font-medium text-popover-foreground">
-                            No candidates found
+                            {t("No candidates found")}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            Try a different keyword or category.
+                            {t("Try a different keyword or category.")}
                           </p>
                         </motion.div>
                       )}
@@ -347,7 +349,7 @@ const DropdownMenu08 = ({
                         <div className="flex flex-col">
                           <div className="flex items-center justify-between px-3 py-1">
                             <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                              Recent
+                              {t("Recent")}
                             </span>
                             <Button
                               variant="ghost"
@@ -355,7 +357,7 @@ const DropdownMenu08 = ({
                               className="cursor-pointer"
                               onClick={() => setRecent([])}
                             >
-                              Clear all
+                              {t("Clear all")}
                             </Button>
                           </div>
                           <AnimatePresence initial={false}>
@@ -394,7 +396,7 @@ const DropdownMenu08 = ({
                                   }
                                 >
                                   <X className="size-4 text-muted-foreground" />
-                                  <span className="sr-only">Remove {label}</span>
+                                  <span className="sr-only">{t("Remove ${label}", { label })}</span>
                                 </Button>
                               </motion.div>
                             ))}
@@ -406,7 +408,7 @@ const DropdownMenu08 = ({
                         <div className="flex flex-col">
                           <div className="px-3 py-1">
                             <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                              Popular professions
+                              {t("Popular professions")}
                             </span>
                           </div>
                           {trending.map((label, index) => {
@@ -453,18 +455,18 @@ const DropdownMenu08 = ({
                     <Kbd>
                       <ArrowDown />
                     </Kbd>
-                    Navigate
+                    {t("Navigate")}
                   </span>
                   <span className="flex items-center gap-1">
                     <Kbd>
                       <CornerDownLeft />
                     </Kbd>
-                    Select
+                    {t("Select")}
                   </span>
                 </div>
                 <span className="flex items-center gap-1">
                   <Kbd>Esc</Kbd>
-                  Close
+                  {t("Close")}
                 </span>
               </div>
             </div>

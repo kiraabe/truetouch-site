@@ -16,6 +16,7 @@ import SkyBadge from "@/components/shadcn-space/blocks/hero-78/sky-badge";
 import TimeBar from "@/components/shadcn-space/blocks/hero-78/time-bar";
 import type { Moment } from "@/components/shadcn-space/blocks/hero-78/data";
 import { cn } from "@/lib/utils";
+import { useLocalization } from "@/lib/localization";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const HIGHLIGHT_MS = 1800;
@@ -34,6 +35,7 @@ type HeroProps = {
 };
 
 const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
+  const { t } = useLocalization();
   const reduceMotion = Boolean(useReducedMotion());
   if (moments[0]) preload(moments[0].image, { as: "image", fetchPriority: "high" });
   const sectionRef = useRef<HTMLElement>(null);
@@ -67,7 +69,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
     <MotionConfig reducedMotion="user">
       <section
         ref={sectionRef}
-        aria-label="International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon"
+        aria-label={t("International recruitment journey originating in Ethiopia and reaching Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon")}
         className="relative isolate flex h-svh min-h-160 flex-col overflow-hidden bg-neutral-950 text-white"
       >
         {navbar}
@@ -78,7 +80,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
             <motion.img
               key={item.id}
               src={item.image}
-              alt={index === active ? item.alt : ""}
+              alt={index === active ? t(item.alt) : ""}
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "auto"}
               initial={false}
@@ -103,7 +105,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
 
         <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col justify-end px-4 py-4 md:justify-center md:px-8 lg:px-16">
           <div className="flex flex-col items-start gap-3 md:gap-5">
-            <SkyBadge place="Your Partner in Global Recruitment" />
+            <SkyBadge place={t("Your Partner in Global Recruitment")} />
 
             <h1 className="text-4xl leading-none font-semibold sm:text-5xl lg:text-7xl">
               {headline.map((line, index) => (
@@ -124,14 +126,14 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
                       line.accent && "text-[#A9C731]",
                     )}
                   >
-                    {line.text}{" "}
+                    {t(line.text)}{" "}
                   </motion.span>
                 </span>
               ))}
             </h1>
 
             <p className="max-w-2xl text-sm text-white/90 md:text-base">
-              Vetted, skilled workers from Asia and Africa for homes and businesses.
+              {t("Vetted, skilled workers from Asia and Africa for homes and businesses.")}
             </p>
           </div>
         </div>

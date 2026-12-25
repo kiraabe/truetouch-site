@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 
 import { governmentContent } from "@/lib/home-content"
+import { useLocalization } from "@/lib/localization"
 
 import { Section } from "./section"
 import { SectionHeading } from "./section-heading"
@@ -12,14 +13,15 @@ const SPEED_PX_PER_SECOND = 40
 const logoPlatforms = governmentContent.platforms.filter((platform) => platform.logo)
 
 export function GovernmentPlatforms({
-  eyebrow = governmentContent.eyebrow,
-  title = governmentContent.title,
-  description = governmentContent.description,
+  eyebrow,
+  title,
+  description,
 }: {
   eyebrow?: string
   title?: string
   description?: string
 } = {}) {
+  const { t } = useLocalization()
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const firstSequenceRef = useRef<HTMLUListElement>(null)
@@ -76,9 +78,9 @@ export function GovernmentPlatforms({
     <Section id="government-platforms" className="border-t py-20 sm:py-24">
       <Reveal>
         <SectionHeading
-          eyebrow={eyebrow}
-          title={title}
-          description={description}
+          eyebrow={eyebrow ?? t(governmentContent.eyebrow)}
+          title={title ?? t(governmentContent.title)}
+          description={description ?? t(governmentContent.description)}
         />
       </Reveal>
 

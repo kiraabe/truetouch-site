@@ -42,6 +42,13 @@ const amharic: Record<string, string> = {
   "Private chef preparing a meal in a modern kitchen": "የግል ሼፍ ምግብ ሲያዘጋጅ",
   "Caregiver supporting an older patient": "አረጋውያንን የሚንከባከብ ባለሙያ",
   "Recruitment stages": "የምልመላ ደረጃዎች",
+  "RTL": "RTL",
+  "Theme": "ገጽታ",
+  "Light": "ብርሃን",
+  "Dark": "ጨለማ",
+  "System": "ስርዓት",
+  "Switch to light mode": "ወደ ብርሃን ገጽታ ቀይር",
+  "Switch to dark mode": "ወደ ጨለማ ገጽታ ቀይር",
   "Talent Sourcing": "ሠራተኛ ማፈላለግ",
   "Candidate Selection": "እጩ መምረጥ",
   "Interview & Approval": "ቃለ መጠይቅ እና ማጽደቅ",
@@ -185,6 +192,8 @@ const amharic: Record<string, string> = {
   "Religion": "ሃይማኖት",
   "Marital status": "የጋብቻ ሁኔታ",
   "Preferred work country": "ተመራጭ የሥራ ሀገር",
+  "from ${nationality}": "${nationality} ዜጋ",
+  "based in ${place}": "በ${place} የሚገኝ",
   "${age} years": "${age} ዓመት",
   "Download CV": "CV አውርድ",
   "Contact / Enquire About Candidate": "ስለ እጩው ይጠይቁ",
@@ -197,6 +206,16 @@ const amharic: Record<string, string> = {
   "Show photo ${i + 1}": "ፎቶ ${i + 1} አሳይ",
   "CV not available.": "CV አይገኝም።",
   "CV could not be downloaded. Please try again.": "CV ማውረድ አልተቻለም። እንደገና ይሞክሩ።",
+  "${name} CV.pdf": "${name} CV.pdf",
+  "Hello TruTouch,": "ሰላም TrueTouch፣",
+  "I am interested in hiring the following candidate:": "የሚከተለውን እጩ መቅጠር እፈልጋለሁ፡",
+  "Name: ${name}": "ስም፡ ${name}",
+  "Profession: ${profession}": "ሙያ፡ ${profession}",
+  "Nationality: ${nationality}": "ዜግነት፡ ${nationality}",
+  "Preferred Country: ${country}": "ተመራጭ ሀገር፡ ${country}",
+  "Could you please provide more information about this candidate and the recruitment process?": "ስለ እጩው እና ስለ ቅጥር ሂደቱ ተጨማሪ መረጃ ይስጡኝ።",
+  "Thank you.": "አመሰግናለሁ።",
+  "N/A": "የለም",
   "OUR PARTNERS": "አጋሮቻችን",
   "Trusted Platforms & Partners": "ታማኝ መድረኮች እና አጋሮች",
   "Trusted organizations we work with.": "አብረን የምንሠራ ታማኝ ድርጅቶች።",
@@ -261,7 +280,6 @@ const amharic: Record<string, string> = {
   "Message not sent": "መልእክቱ አልተላከም",
   "Too many messages. Please try again later.": "ብዙ መልእክቶች ተልከዋል። ቆይተው ይሞክሩ።",
   "Please check the form and try again.": "ቅጹን ያረጋግጡና እንደገና ይሞክሩ።",
-  "Company": "ድርጅት",
   "Explore": "ያስሱ",
   "About Us": "ስለ እኛ",
   "Features": "ባህሪያት",
@@ -306,7 +324,11 @@ export function LocalizationProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = window.localStorage.getItem("truetouch-locale")
-    if (saved === "EN" || saved === "AR" || saved === "AM") setLocaleState(saved)
+    if (saved === "EN" || saved === "AR" || saved === "AM") {
+      // Restore after hydration so server and initial client locale match.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLocaleState(saved)
+    }
   }, [])
 
   useEffect(() => {

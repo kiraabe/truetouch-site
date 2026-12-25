@@ -11,6 +11,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Slider } from "@/components/ui/slider";
 import type { CandidateSummary } from "@/lib/api";
+import { useLocalization } from "@/lib/localization";
 import { cn } from "@/lib/utils";
 
 export type CandidateFilters = {
@@ -100,6 +101,7 @@ const DropdownMenu09 = ({
   matchCount,
   className,
 }: Props) => {
+  const { t } = useLocalization();
   const id = useId();
   const [open, setOpen] = useState(false);
 
@@ -165,7 +167,7 @@ const DropdownMenu09 = ({
                 >
                   <span className="flex items-center gap-2">
                     <SlidersHorizontal className="size-4" />
-                    <span className="text-sm font-semibold">Filters</span>
+                    <span className="text-sm font-semibold">{t("Filters")}</span>
                   </span>
                   <span className="flex items-center gap-2">
                     {activeCount > 0 && <Badge>{activeCount}</Badge>}
@@ -177,7 +179,7 @@ const DropdownMenu09 = ({
               <div key="content">
                 <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-5">
                   <div className="flex items-center gap-2">
-                    <p className="text-base font-semibold text-foreground">Filters</p>
+                    <p className="text-base font-semibold text-foreground">{t("Filters")}</p>
                     {activeCount > 0 && <Badge>{activeCount}</Badge>}
                   </div>
                   <Button
@@ -187,7 +189,7 @@ const DropdownMenu09 = ({
                     onClick={() => setOpen(false)}
                   >
                     <ChevronUp className="size-4" />
-                    <span className="sr-only">Close filters</span>
+                    <span className="sr-only">{t("Close filters")}</span>
                   </Button>
                 </div>
 
@@ -199,7 +201,7 @@ const DropdownMenu09 = ({
                       <FilterSection
                         key={facet.key}
                         index={index}
-                        header={<Label>{facet.title}</Label>}
+                        header={<Label>{t(facet.title)}</Label>}
                       >
                         <div className="grid grid-cols-2 gap-2">
                           {facet.options.map(([name, count], optionIndex) => {
@@ -240,7 +242,7 @@ const DropdownMenu09 = ({
                         index={facets.length}
                         header={
                           <div className="flex items-center justify-between">
-                            <Label>Age range</Label>
+                            <Label>{t("Age range")}</Label>
                             <span className="text-sm tabular-nums text-muted-foreground">
                               {(value.age ?? ageBounds)[0]} - {(value.age ?? ageBounds)[1]}
                             </span>
@@ -279,7 +281,7 @@ const DropdownMenu09 = ({
                       })
                     }
                   >
-                    Reset
+                    {t("Reset")}
                   </Button>
                   <Button
                     className="flex-1 rounded-full cursor-pointer"
@@ -287,10 +289,12 @@ const DropdownMenu09 = ({
                     onClick={() => setOpen(false)}
                   >
                     {matchCount === 0 ? (
-                      "No results"
+                      t("No results")
                     ) : (
                       <span className="flex items-center gap-1">
-                        Show {matchCount} {matchCount === 1 ? "result" : "results"}
+                        {matchCount === 1
+                          ? t("Show ${matchCount} result", { matchCount })
+                          : t("Show ${matchCount} results", { matchCount })}
                       </span>
                     )}
                   </Button>

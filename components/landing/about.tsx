@@ -5,6 +5,7 @@ import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
+import { useLocalization } from "@/lib/localization"
 import { cn } from "@/lib/utils"
 import { homeAboutContent as about } from "@/lib/home-content"
 
@@ -22,6 +23,8 @@ export function About({
   ctaLabel?: string
   title?: string
 }) {
+  const { t } = useLocalization()
+
   return (
     <Section id="about" className="scroll-mt-16 border-t py-20 sm:py-24">
       <div className="grid gap-12 lg:grid-cols-2 lg:items-stretch lg:gap-16">
@@ -29,7 +32,7 @@ export function About({
           <div className="relative">
             <Image
               src={about.image.src}
-              alt={about.image.alt}
+              alt={t(about.image.alt)}
               width={1200}
               height={800}
               sizes="(min-width: 1024px) 45vw, 100vw"
@@ -40,7 +43,7 @@ export function About({
                 <p className="text-4xl font-bold leading-none sm:text-5xl">
                   <CountUp value={about.experience.value} />
                 </p>
-                <p className="text-sm font-semibold">{about.experience.label}</p>
+                <p className="text-sm font-semibold">{t(about.experience.label)}</p>
               </div>
             )}
           </div>
@@ -52,7 +55,7 @@ export function About({
                   <dd className="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
                     <CountUp value={stat.value} />
                   </dd>
-                  <dt className="mt-3 text-sm text-muted-foreground">{stat.label}</dt>
+                  <dt className="mt-3 text-sm text-muted-foreground">{t(stat.label)}</dt>
                 </div>
               ))}
             </dl>
@@ -60,9 +63,9 @@ export function About({
         </Reveal>
 
         <Reveal>
-          <p className="mb-4 text-sm font-medium text-[#A9C731]">{about.eyebrow}</p>
-          <h2 className="text-balance text-3xl font-semibold uppercase tracking-[-0.035em] sm:text-4xl lg:text-5xl">{title}</h2>
-          <p className="mt-4 text-pretty leading-7 text-muted-foreground">{about.intro}</p>
+          <p className="mb-4 text-sm font-medium text-[#A9C731]">{t(about.eyebrow)}</p>
+          <h2 className="text-balance text-3xl font-semibold uppercase tracking-[-0.035em] sm:text-4xl lg:text-5xl">{t(title)}</h2>
+          <p className="mt-4 text-pretty leading-7 text-muted-foreground">{t(about.intro)}</p>
 
           <Stagger className="mt-8 space-y-5">
             {about.strengths.map((strength) => (
@@ -71,15 +74,15 @@ export function About({
                   <Check className="size-3" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold">{strength.title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">{strength.text}</p>
+                  <h3 className="text-sm font-semibold">{t(strength.title)}</h3>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">{t(strength.text)}</p>
                 </div>
               </Item>
             ))}
           </Stagger>
 
           <Link href={ctaHref} className={cn(buttonVariants({ size: "lg" }), "mt-8 h-11 gap-2 rounded-full px-6 !text-white")}>
-            {ctaLabel}
+            {t(ctaLabel)}
             <ArrowRight className="size-4" />
           </Link>
         </Reveal>

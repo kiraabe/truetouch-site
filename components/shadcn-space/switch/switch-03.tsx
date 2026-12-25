@@ -4,11 +4,13 @@ import { useId } from "react";
 import { Switch } from "@/components/ui/switch";
 import { useTheme } from "@/components/ui/theme-provider";
 import { cn } from "@/lib/utils";
+import { useLocalization } from "@/lib/localization";
 import { MoonIcon, SunIcon } from "lucide-react";
 
 const SwitchToggleThemeDemo = () => {
   const id = useId();
   const { theme, setTheme } = useTheme();
+  const { t } = useLocalization();
   const isDark = theme === "dark";
 
   return (
@@ -30,7 +32,7 @@ const SwitchToggleThemeDemo = () => {
         checked={isDark}
         onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
         aria-labelledby={`${id}-light ${id}-dark`}
-        aria-label="Toggle between dark and light mode"
+        aria-label={t("Toggle between dark and light mode")}
       />
 
       <span

@@ -11,6 +11,7 @@ import DropdownMenu11 from "@/components/shadcn-space/dropdown-menu/dropdown-men
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import SwitchToggleThemeDemo from "@/components/shadcn-space/switch/switch-03"
 import { siteConfig } from "@/lib/site-config"
+import { useLocalization } from "@/lib/localization"
 
 import { EASE, pressable } from "./motion"
 
@@ -46,6 +47,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
   const pathname = usePathname() ?? "/"
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { t } = useLocalization()
 
   const { scrollYProgress } = useScroll()
 
@@ -113,7 +115,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
               : "rounded-full border bg-background/60 px-2 py-1.5 shadow-sm backdrop-blur-md",
           ].join(" ")}
           style={step(1)}
-          aria-label="Main"
+          aria-label={t("Main")}
         >
           {navItems.map((item) => {
             const active = isActive(pathname, item.href)
@@ -145,7 +147,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
                   />
                 )}
 
-                <span className="relative">{item.label}</span>
+                <span className="relative">{t(item.label)}</span>
               </Link>
             )
           })}
@@ -179,14 +181,14 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
                 <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950 transition-colors group-hover:bg-white">
                   <ArrowUpRight className="size-4" />
                 </span>
-                Contact us
+                {t("Contact us")}
               </Link>
             ) : (
               <Link
                 href="/contact/"
                 className={`${buttonVariants({ size: "sm" })} shrink-0 gap-1.5 whitespace-nowrap !text-white`}
               >
-                Contact us
+                {t("Contact us")}
                 <ArrowUpRight className="size-4" />
               </Link>
             )}
@@ -201,7 +203,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
           style={step(2)}
           onClick={() => setMobileMenuOpen((open) => !open)}
           aria-expanded={mobileMenuOpen}
-          aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+          aria-label={t(mobileMenuOpen ? "Close navigation" : "Open navigation")}
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -235,7 +237,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
                 show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } },
               }}
               className="p-3"
-              aria-label="Mobile"
+              aria-label={t("Mobile")}
             >
               <div className="flex flex-col">
                 {navItems.map((item) => {
@@ -254,7 +256,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
                             : "text-muted-foreground hover:bg-muted hover:text-foreground",
                         ].join(" ")}
                       >
-                        {item.label}
+                        {t(item.label)}
                       </Link>
                     </motion.div>
                   )
@@ -275,7 +277,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
                   onClick={closeMobileMenu}
                   className={`${buttonVariants({ size: "default" })} flex-1 shrink-0 gap-1.5 whitespace-nowrap`}
                 >
-                  Contact us
+                  {t("Contact us")}
                   <ArrowUpRight className="size-4" />
                 </Link>
               </motion.div>

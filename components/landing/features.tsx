@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowUpRight, Baby, Building2, ChefHat, HardHat, HeartPulse, House } from "lucide-react"
+import { useLocalization } from "@/lib/localization"
 
 import { Section } from "./section"
 import { SectionHeading } from "./section-heading"
@@ -16,6 +17,8 @@ const features = [
 ]
 
 export function Features() {
+  const { t } = useLocalization()
+
   return (
     <Section id="features">
       {/* Section Heading */}
@@ -48,7 +51,7 @@ export function Features() {
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
                 <div className="flex min-w-0 items-center gap-3 text-white">
                   <Icon aria-hidden="true" className="size-5 shrink-0" />
-                  <h3 className="text-base font-semibold leading-snug sm:text-lg">{feature.title}</h3>
+                  <h3 className="text-base font-semibold leading-snug sm:text-lg">{t(feature.title)}</h3>
                 </div>
                 <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/10 text-white backdrop-blur-sm transition-colors group-hover:bg-white group-hover:text-slate-950">
                   <ArrowUpRight className="size-4" />

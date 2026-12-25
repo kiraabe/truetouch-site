@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocalization } from "@/lib/localization";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -59,6 +60,7 @@ const CandidateCardButton = ({
   candidate: Candidate;
   onSelect: (source: CandidateSummary) => void;
 }) => {
+  const { t } = useLocalization();
   const content = (
     <>
       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
@@ -85,7 +87,7 @@ const CandidateCardButton = ({
     <button
       type="button"
       onClick={() => onSelect(candidate.source)}
-      aria-label={`View ${candidate.name} profile`}
+      aria-label={t("View ${candidate.name} profile", { "candidate.name": candidate.name })}
       className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {content}
@@ -94,6 +96,7 @@ const CandidateCardButton = ({
 };
 
 const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> | null } = {}) => {
+  const { t } = useLocalization();
   const [search, setSearch] = useState<CandidateSearchState>({
     query: "",
     scope: "all",
@@ -144,9 +147,9 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
         <div className="flex flex-col items-center gap-6">
           <div className="flex flex-col items-center gap-5 text-center w-full">
             <SectionHeading
-              eyebrow="AVAILABLE CANDIDATES"
-              title="Meet Our Candidates"
-              description="Browse by profession, then tell us who you need."
+              eyebrow={t("AVAILABLE CANDIDATES")}
+              title={t("Meet Our Candidates")}
+              description={t("Browse by profession, then tell us who you need.")}
             />
           </div>
 
@@ -176,12 +179,12 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortOption)}
-                  aria-label="Sort candidates"
+                  aria-label={t("Sort candidates")}
                   className="h-10 w-full rounded-full border border-input bg-background px-4 text-sm text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto lg:min-w-44"
                 >
                   {sortOptions.map((option) => (
                     <option key={option.value} value={option.value}>
-                      {option.label}
+                      {t(option.label)}
                     </option>
                   ))}
                 </select>
@@ -213,14 +216,14 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
             </div>
             {!loading && error && (
               <p className="py-12 text-center text-sm text-muted-foreground" role="status">
-                Candidates are temporarily unavailable. Please try again later.
+                {t("Candidates are temporarily unavailable. Please try again later.")}
               </p>
             )}
             {!loading && !error && visible.length === 0 && (
               <p className="py-12 text-center text-sm text-muted-foreground" role="status">
                 {live.length === 0
-                  ? "No candidates are currently available."
-                  : "No candidates match your search."}
+                  ? t("No candidates are currently available.")
+                  : t("No candidates match your search.")}
               </p>
             )}
           </div>
@@ -238,7 +241,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
                 "h-9 px-6 rounded-lg font-medium border-border group hover:bg-accent dark:bg-background dark:border-border",
               )}
             >
-              See more
+              {t("See more")}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </motion.div>

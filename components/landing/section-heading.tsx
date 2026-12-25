@@ -1,5 +1,7 @@
 "use client"
 
+import { useLocalization } from "@/lib/localization"
+
 interface SectionHeadingProps {
   eyebrow?: string
   title: string
@@ -13,6 +15,8 @@ export function SectionHeading({
   description,
   align = "center",
 }: SectionHeadingProps) {
+  const { t } = useLocalization()
+
   return (
     <div
       className={[
@@ -24,17 +28,17 @@ export function SectionHeading({
     >
       {eyebrow && (
         <p className="mb-4 text-sm font-medium text-[#A9C731]">
-          {eyebrow}
+          {t(eyebrow)}
         </p>
       )}
 
       <h2 className="text-balance text-3xl font-semibold uppercase tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-        {title}
+        {t(title)}
       </h2>
 
       {description && (
         <p className="mt-5 text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
-          {description}
+          {t(description)}
         </p>
       )}
     </div>

@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useApi } from "@/hooks/use-api"
 import { getLatestBlogs, type BlogSummary, type Paginated } from "@/lib/api"
+import { useLocalization } from "@/lib/localization"
 
 import { BlogCard } from "./blog-card"
 import { Section } from "./section"
@@ -21,11 +22,14 @@ interface BlogLatestProps {
 /** Latest published posts from the admin. Hides itself when there are none. */
 export function BlogLatest({
   limit = 3,
-  eyebrow = "BLOG",
-  title = "Latest Articles",
+  eyebrow,
+  title,
   description,
   initial = null,
 }: BlogLatestProps) {
+  const { t } = useLocalization()
+  const localizedEyebrow = eyebrow === undefined ? t("BLOG") : eyebrow
+  const localizedTitle = title === undefined ? t("Latest Articles") : title
   const { data, loading, error } = useApi(() => getLatestBlogs(limit), [limit], initial)
   const posts = data?.data ?? []
 
@@ -33,7 +37,7 @@ export function BlogLatest({
 
   return (
     <Section id="blog" className="border-t py-20">
-      <SectionHeading eyebrow={eyebrow} title={title} description={description} />
+      <SectionHeading eyebrow={localizedEyebrow} title={localizedTitle} description={description} />
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy={loading}>
         {loading
@@ -44,7 +48,7 @@ export function BlogLatest({
       {!loading && (data?.total ?? 0) > posts.length && (
         <div className="mt-10 text-center">
           <Link href="/blog/" className="text-sm font-medium text-primary hover:underline">
-            View all articles
+            {t("View all articles")}
           </Link>
         </div>
       )}

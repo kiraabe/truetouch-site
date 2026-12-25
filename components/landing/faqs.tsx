@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { motion } from "motion/react"
+import { useLocalization } from "@/lib/localization"
 
 import { faqContent } from "@/lib/home-content"
 
@@ -15,6 +16,8 @@ import { SectionHeading } from "./section-heading"
 import { Reveal } from "./motion"
 
 export function Faqs() {
+  const { t } = useLocalization()
+
   return (
     <Section id="faqs" className="border-t py-20 sm:py-24">
       <Reveal>
@@ -50,13 +53,13 @@ export function Faqs() {
                     </span>
 
                     <span className="text-base font-medium tracking-tight text-foreground">
-                      {faq.question}
+                      {t(faq.question)}
                     </span>
                   </span>
                 </AccordionTrigger>
 
                 <AccordionContent className="pb-6 pl-9 pr-8 text-sm leading-7 text-muted-foreground">
-                  {faq.answer}
+                  {t(faq.answer)}
                 </AccordionContent>
               </AccordionItem>
             </motion.div>

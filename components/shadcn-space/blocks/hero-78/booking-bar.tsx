@@ -8,6 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useApi } from "@/hooks/use-api";
 import { getCandidateFilterOptions } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { useLocalization } from "@/lib/localization";
 
 const DESTINATIONS = ["Qatar", "Oman", "Saudi Arabia", "Kuwait", "Jordan", "UAE", "Bahrain", "Lebanon"];
 const CATEGORY_FALLBACK = ["Cleaners", "Electricians", "Housekeepers", "Kitchen helpers", "Laundry services", "Nannies and caregivers", "Waiters/waitresses", "Warehouse staff"];
@@ -23,11 +24,13 @@ type SearchFieldProps = {
   placeholder: string;
   value: string;
   options: string[];
+  translateOptions?: boolean;
   onChange: (value: string) => void;
 };
 
-const SearchField = ({ icon: Icon, label, placeholder, value, options, onChange }: SearchFieldProps) => {
+const SearchField = ({ icon: Icon, label, placeholder, value, options, translateOptions = false, onChange }: SearchFieldProps) => {
   const [open, setOpen] = useState(false);
+  const { t } = useLocalization();
 
   return (
     <div className="min-w-0 md:flex-1">
@@ -36,8 +39,8 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, onChange 
           <span className="flex min-w-0 items-center gap-3">
             <Icon className="size-6 shrink-0 text-foreground/80" aria-hidden="true" />
             <span className="flex min-w-0 flex-col">
-              <span className="text-sm font-semibold leading-tight text-foreground">{label}</span>
-              <span className="truncate text-sm leading-tight text-muted-foreground">{value || placeholder}</span>
+              <span className="text-sm font-semibold leading-tight text-foreground">{t(label)}</span>
+              <span className="truncate text-sm leading-tight text-muted-foreground">{value ? (translateOptions ? t(value) : value) : t(placeholder)}</span>
             </span>
           </span>
           <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -49,7 +52,7 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, onChange 
               onClick={() => { onChange(""); setOpen(false); }}
               className={cn("flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted", !value && "bg-muted font-medium")}
             >
-              <span>{placeholder}</span>
+              <span>{t(placeholder)}</span>
               {!value && <Check className="size-3.5 text-foreground" />}
             </button>
             {options.map((option) => {
@@ -61,7 +64,7 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, onChange 
                   onClick={() => { onChange(option); setOpen(false); }}
                   className={cn("flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted", selected && "bg-muted font-medium")}
                 >
-                  <span>{option}</span>
+                  <span>{translateOptions ? t(option) : option}</span>
                   {selected && <Check className="size-3.5 text-foreground" />}
                 </button>
               );
@@ -74,6 +77,7 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, onChange 
 };
 
 const BookingBar = ({ isHighlighted }: BookingBarProps) => {
+  const { t } = useLocalization();
   const [profession, setProfession] = useState("");
   const [country, setCountry] = useState("");
   const [skill, setSkill] = useState("");
@@ -100,7 +104,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
 
   const form = (
     <form
-      aria-label="Search candidates"
+      aria-label={t("Search candidates")}
       onSubmit={searchCandidates}
       className="flex w-full flex-col gap-2 md:flex-row md:items-center md:gap-0"
     >
@@ -110,6 +114,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         placeholder="Any category"
         value={profession}
         options={filterOptions?.professions.length ? filterOptions.professions : CATEGORY_FALLBACK}
+        translateOptions={!filterOptions?.professions.length}
         onChange={setProfession}
       />
       <div className="hidden h-8 w-px shrink-0 bg-border md:block" aria-hidden="true" />
@@ -119,6 +124,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         placeholder="Any destination"
         value={country}
         options={DESTINATIONS}
+        translateOptions
         onChange={setCountry}
       />
       <div className="hidden h-8 w-px shrink-0 bg-border md:block" aria-hidden="true" />
@@ -135,7 +141,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         className="h-14 shrink-0 cursor-pointer gap-2 rounded-full bg-[#A9C731] px-5 text-base font-medium text-neutral-950 hover:bg-[#A9C731]/80 lg:h-16 lg:gap-2.5 lg:px-9 lg:text-lg"
       >
         <Search className="size-5" aria-hidden="true" />
-        Search Candidates
+        {t("Search Candidates")}
       </Button>
     </form>
   );

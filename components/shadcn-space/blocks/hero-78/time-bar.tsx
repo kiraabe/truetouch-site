@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import type { Moment } from "@/components/shadcn-space/blocks/hero-78/data";
 import { cn } from "@/lib/utils";
+import { useLocalization } from "@/lib/localization";
 
 type TimeBarProps = {
   moments: Moment[];
@@ -22,6 +23,7 @@ const TimeBar = ({
   duration,
   onSelect,
 }: TimeBarProps) => {
+  const { t } = useLocalization();
   const isRunning = isPlaying && !reduceMotion;
   const progressPct =
     moments.length > 1 ? (active / (moments.length - 1)) * 100 : 0;
@@ -29,7 +31,7 @@ const TimeBar = ({
   return (
     <div
       role="group"
-      aria-label="Recruitment stages"
+      aria-label={t("Recruitment stages")}
       className="relative flex w-full items-start justify-between px-4 md:px-6"
     >
       <div
@@ -51,7 +53,7 @@ const TimeBar = ({
             key={moment.id}
             variant="ghost"
             aria-pressed={isActive}
-            aria-label={`${moment.label}, ${moment.time}`}
+            aria-label={t("${moment.label}, ${moment.time}", { "moment.label": t(moment.label), "moment.time": moment.time })}
             onClick={() => onSelect(index)}
             className={cn(
               "relative z-10 h-auto min-w-0 cursor-pointer flex-col items-center gap-2 rounded-none border-0 px-1 py-1 text-white/70 hover:bg-transparent hover:text-white dark:hover:bg-transparent",
@@ -108,7 +110,7 @@ const TimeBar = ({
                 {moment.time}
               </span>
               <span className="truncate text-sm max-md:hidden">
-                {moment.label}
+                {t(moment.label)}
               </span>
             </span>
           </Button>
