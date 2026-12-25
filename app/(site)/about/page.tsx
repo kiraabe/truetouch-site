@@ -8,7 +8,6 @@ import { Testimonials } from "@/components/landing/testimonials"
 import { AboutHero } from "./about-hero"
 
 export const metadata: Metadata = {
-  title: "About Us",
   description: "Learn about TrueTouch Foreign Employment and the people and partners who support employers and candidates.",
 }
 

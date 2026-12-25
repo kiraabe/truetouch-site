@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site-config"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
+  title: "Truetouch Foreign Employment Recruitment Agency",
   description: siteConfig.description,
   icons: {
     icon: [
