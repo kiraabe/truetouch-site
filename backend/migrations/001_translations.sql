@@ -1,8 +1,5 @@
 -- Arabic translations of English database text. English tables are never modified.
 -- Keyed by the SHA-256 of the English source, so identical text is translated once.
--- The three per-content tables from the earlier draft are dropped; the API never read them.
-
-DROP TABLE IF EXISTS candidate_translations, blog_translations, testimonial_translations;
 
 CREATE TABLE IF NOT EXISTS arabic_translations (
   source_hash     text        PRIMARY KEY,

@@ -20,6 +20,8 @@ services:
         sync: false
       - key: FILE_SERVER_URL
         sync: false
+      - key: LIBRETRANSLATE_URL
+        value: http://libretranslate:5000
   - type: pserv
     name: libretranslate
     runtime: docker
