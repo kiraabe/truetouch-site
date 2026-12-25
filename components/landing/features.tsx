@@ -13,7 +13,7 @@ const features = [
   { image: "/images/industry-culinary.webp", title: "Culinary Professionals", icon: ChefHat },
   { image: "/images/industry-healthcare.webp", title: "Healthcare", icon: HeartPulse },
   { image: "/images/industry-elderly-care.webp", title: "Elderly Care", icon: HeartHandshake },
-  { image: "/images/industry-commercial.webp", title: "Commercial Services", icon: Building2 },
+  { image: "/images/industry-commercial-staff.webp", title: "Commercial Services", icon: Building2 },
 ]
 
 export function Features() {
