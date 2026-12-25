@@ -6,7 +6,7 @@ import { useLocalization } from "@/lib/localization"
 import { Section } from "./section"
 import { SectionHeading } from "./section-heading"
 import { Item, Reveal, Stagger } from "./motion"
-import { ProductGlobe } from "./product-globe"
+import { DefaultShowcaseGlobe } from "./product-globe"
 
 export function Product() {
   const { t } = useLocalization()
@@ -110,7 +110,7 @@ export function Product() {
         </Reveal>
 
         <Reveal variant="slideRight">
-          <ProductGlobe />
+          <DefaultShowcaseGlobe />
         </Reveal>
       </div>
     </Section>

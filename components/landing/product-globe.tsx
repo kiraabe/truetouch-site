@@ -1,130 +1,125 @@
 "use client"
 
 import * as React from "react"
-import createGlobe, { type Arc, type Marker } from "cobe"
+import createGlobe from "cobe"
 import { useInView, useReducedMotion } from "motion/react"
 
 import { useTheme } from "@/components/ui/theme-provider"
 import { useLocalization } from "@/lib/localization"
 import { cn } from "@/lib/utils"
 
-const globeSize = 520
-const locations = {
-  ethiopia: [9.03, 38.74] as [number, number],
-  qatar: [25.2854, 51.531] as [number, number],
-  oman: [23.588, 58.3829] as [number, number],
-  saudiArabia: [24.7136, 46.6753] as [number, number],
-  kuwait: [29.3759, 47.9774] as [number, number],
-  jordan: [31.9539, 35.9106] as [number, number],
-  uae: [25.2048, 55.2708] as [number, number],
-  bahrain: [26.2285, 50.586] as [number, number],
-  lebanon: [33.8938, 35.5018] as [number, number],
+// ---------------------------------------------------------------------------
+// Connections: Ethiopia → Gulf and Levant
+// ---------------------------------------------------------------------------
+
+type Place = {
+  id: string
+  location: [number, number]
+  label: string
 }
 
-const markers = [
-  { id: "ethiopia", label: "ETHIOPIA", location: locations.ethiopia, size: 0.07 },
-  { id: "qatar", label: "QATAR", location: locations.qatar, size: 0.045 },
-  { id: "oman", label: "OMAN", location: locations.oman, size: 0.045 },
-  { id: "saudi-arabia", label: "SAUDI ARABIA", location: locations.saudiArabia, size: 0.045 },
-  { id: "kuwait", label: "KUWAIT", location: locations.kuwait, size: 0.045 },
-  { id: "jordan", label: "JORDAN", location: locations.jordan, size: 0.045 },
-  { id: "uae", label: "UAE", location: locations.uae, size: 0.045 },
-  { id: "bahrain", label: "BAHRAIN", location: locations.bahrain, size: 0.045 },
-  { id: "lebanon", label: "LEBANON", location: locations.lebanon, size: 0.045 },
-] satisfies (Marker & { id: string; label: string })[]
-
-const arcs = [
-  { id: "ethiopia-qatar", from: locations.ethiopia, to: locations.qatar },
-  { id: "ethiopia-oman", from: locations.ethiopia, to: locations.oman },
-  { id: "ethiopia-saudi-arabia", from: locations.ethiopia, to: locations.saudiArabia },
-  { id: "ethiopia-kuwait", from: locations.ethiopia, to: locations.kuwait },
-  { id: "ethiopia-jordan", from: locations.ethiopia, to: locations.jordan },
-  { id: "ethiopia-uae", from: locations.ethiopia, to: locations.uae },
-  { id: "ethiopia-bahrain", from: locations.ethiopia, to: locations.bahrain },
-  { id: "ethiopia-lebanon", from: locations.ethiopia, to: locations.lebanon },
-] satisfies Arc[]
-
-const markerLabelOffsets: Record<string, { x: number; y: number }> = {
-  ethiopia: { x: -170, y: 70 },
-  qatar: { x: 105, y: 70 },
-  oman: { x: 145, y: 0 },
-  "saudi-arabia": { x: -120, y: 0 },
-  kuwait: { x: -100, y: 120 },
-  jordan: { x: 15, y: 150 },
-  uae: { x: 140, y: 125 },
-  bahrain: { x: 165, y: 60 },
-  lebanon: { x: -100, y: 180 },
+const ethiopia: Place = {
+  id: "et",
+  location: [9.03, 38.74],
+  label: "ETHIOPIA",
 }
 
-const colorPattern = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i
+const destinations: Place[] = [
+  { id: "qa", location: [25.29, 51.53], label: "QATAR" },
+  { id: "om", location: [23.59, 58.41], label: "OMAN" },
+  { id: "sa", location: [24.71, 46.68], label: "SAUDI ARABIA" },
+  { id: "kw", location: [29.38, 47.99], label: "KUWAIT" },
+  { id: "jo", location: [31.95, 35.93], label: "JORDAN" },
+  { id: "ae", location: [24.45, 54.38], label: "UAE" },
+  { id: "bh", location: [26.23, 50.59], label: "BAHRAIN" },
+  { id: "lb", location: [33.89, 35.5], label: "LEBANON" },
+]
 
-function cssColor(name: `--${string}`): [number, number, number] {
-  const probe = document.createElement("span")
-  probe.style.color = `var(${name})`
-  probe.style.position = "fixed"
-  probe.style.visibility = "hidden"
-  document.body.appendChild(probe)
-  const match = getComputedStyle(probe).color.match(colorPattern)
-  probe.remove()
-  return match
-    ? [Number(match[1]) / 255, Number(match[2]) / 255, Number(match[3]) / 255]
-    : [0.5, 0.5, 0.5]
+const places = [ethiopia, ...destinations]
+
+const arcs = destinations.map((d) => ({
+  id: `et-${d.id}`,
+  from: ethiopia.location,
+  to: d.location,
+}))
+
+// Label offsets in px (at full size) from each marker, fanned out so names never stack
+const labelOffsets: Record<string, [number, number]> = {
+  et: [0, 30],
+  lb: [-80, -45],
+  jo: [-100, -5],
+  sa: [-95, 35],
+  kw: [60, -70],
+  bh: [85, -40],
+  qa: [100, -8],
+  ae: [100, 24],
+  om: [85, 58],
 }
 
-function labelStyle(id: string): React.CSSProperties {
-  const offset = markerLabelOffsets[id]
-  return {
-    position: "absolute",
-    positionAnchor: `--cobe-${id}`,
-    top: "anchor(center)",
-    left: "anchor(center)",
-    opacity: `var(--cobe-visible-${id}, 0)`,
-    filter: `blur(calc((1 - var(--cobe-visible-${id}, 0)) * 8px))`,
-    transform: "translate(calc(-50% + var(--label-x)), calc(-50% + var(--label-y)))",
-    transition: "opacity 0.3s ease, filter 0.3s ease",
-    ["--label-x" as string]: `${((offset.x / globeSize) * 100).toFixed(2)}cqw`,
-    ["--label-y" as string]: `${((offset.y / globeSize) * 100).toFixed(2)}cqw`,
-  } as React.CSSProperties
+// Initial rotation that faces the globe toward the region
+const START_PHI = 3.9
+
+const demoConfig = {
+  theta: 0.25,
+  dark: 0,
+  mapBrightness: 6,
+  baseColor: [0.98, 0.97, 0.95] as [number, number, number],
+  markerColor: [0.94, 0.52, 0.18] as [number, number, number],
+  arcColor: [0.19, 0.48, 0.76] as [number, number, number],
+  markerSize: 0.045,
+  markerElevation: 0.035,
 }
 
-function leaderStyle(id: string): React.CSSProperties {
-  const offset = markerLabelOffsets[id]
-  const length = Math.hypot(offset.x, offset.y)
-  const angle = Math.atan2(offset.y, offset.x) * (180 / Math.PI)
-  return {
-    position: "absolute",
-    positionAnchor: `--cobe-${id}`,
-    top: "anchor(center)",
-    left: "anchor(center)",
-    width: "var(--leader-length)",
-    height: "1px",
-    opacity: `var(--cobe-visible-${id}, 0)`,
-    transform: "rotate(var(--leader-angle))",
-    transformOrigin: "left center",
-    transition: "opacity 0.3s ease",
-    ["--leader-length" as string]: `${((length / globeSize) * 100).toFixed(2)}cqw`,
-    ["--leader-angle" as string]: `${angle.toFixed(2)}deg`,
-  } as React.CSSProperties
+// ---------------------------------------------------------------------------
+// Theme → RGB for the WebGL globe (dark mode only; light matches the default demo look)
+// ---------------------------------------------------------------------------
+
+const CSS_RGB_RE = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i
+
+function probeCssColorToRgb01(color: string): [number, number, number] {
+  if (typeof document === "undefined") {
+    return [0.5, 0.5, 0.5]
+  }
+  const el = document.createElement("div")
+  el.style.color = color
+  el.style.position = "fixed"
+  el.style.left = "0"
+  el.style.top = "0"
+  el.style.opacity = "0"
+  el.style.pointerEvents = "none"
+  document.body.appendChild(el)
+  const rgb = getComputedStyle(el).color
+  document.body.removeChild(el)
+  const m = rgb.match(CSS_RGB_RE)
+  if (!m) {
+    return [0.5, 0.5, 0.5]
+  }
+  return [Number(m[1]) / 255, Number(m[2]) / 255, Number(m[3]) / 255]
 }
 
-type GlobeHandle = { update: (state: object) => void; destroy: () => void }
+function cssVarTriplet(name: `--${string}`): [number, number, number] {
+  return probeCssColorToRgb01(`var(${name})`)
+}
 
-export function ProductGlobe({ className }: { className?: string }) {
-  const rootRef = React.useRef<HTMLDivElement>(null)
-  const canvasRef = React.useRef<HTMLCanvasElement>(null)
-  const inView = useInView(rootRef, { once: false, margin: "120px" })
-  const reduceMotion = useReducedMotion()
+function clamp01(n: number) {
+  return Math.min(1, Math.max(0, n))
+}
+
+function saturateRgb(
+  rgb: [number, number, number],
+  amount: number
+): [number, number, number] {
+  const lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
+  return [
+    clamp01(lum + (rgb[0] - lum) * amount),
+    clamp01(lum + (rgb[1] - lum) * amount),
+    clamp01(lum + (rgb[2] - lum) * amount),
+  ]
+}
+
+function useResolvedIsDark(): boolean {
   const { theme } = useTheme()
-  const { t } = useLocalization()
   const [systemDark, setSystemDark] = React.useState(false)
-  const phiRef = React.useRef(0)
-  const pointerRef = React.useRef<{ x: number; y: number } | null>(null)
-  const dragRef = React.useRef({ phi: 0, theta: 0 })
-  const offsetRef = React.useRef({ phi: 0, theta: 0 })
-  const velocityRef = React.useRef({ phi: 0, theta: 0 })
-  const lastPointerRef = React.useRef<{ x: number; y: number; time: number } | null>(null)
-  const pausedRef = React.useRef(false)
-  const isDark = theme === "dark" || (theme === "system" && systemDark)
 
   React.useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)")
@@ -134,144 +129,311 @@ export function ProductGlobe({ className }: { className?: string }) {
     return () => media.removeEventListener("change", update)
   }, [])
 
-  const onPointerDown = React.useCallback((event: React.PointerEvent<HTMLCanvasElement>) => {
-    pointerRef.current = { x: event.clientX, y: event.clientY }
-    lastPointerRef.current = { x: event.clientX, y: event.clientY, time: Date.now() }
-    pausedRef.current = true
-    if (canvasRef.current) canvasRef.current.style.cursor = "grabbing"
+  return theme === "dark" || (theme === "system" && systemDark)
+}
+
+type CobeGlobeHandle = {
+  update: (state: Record<string, unknown>) => void
+  destroy: () => void
+}
+
+function anchorLabelStyle(id: string): React.CSSProperties {
+  const visible = `--cobe-visible-${id}`
+  return {
+    position: "absolute",
+    top: "anchor(center)",
+    left: "anchor(center)",
+    width: 0,
+    height: 0,
+    filter: `blur(calc((1 - var(${visible}, 0)) * 8px))`,
+    opacity: `var(${visible}, 0)`,
+    positionAnchor: `--cobe-${id}`,
+    transition: "opacity 0.3s ease, filter 0.3s ease",
+  } as React.CSSProperties
+}
+
+// ---------------------------------------------------------------------------
+// Default showcase globe (interactive COBE + CSS anchor labels)
+// ---------------------------------------------------------------------------
+
+export interface DefaultShowcaseGlobeProps {
+  className?: string
+  globeSize?: number
+}
+
+export function DefaultShowcaseGlobe({
+  className,
+  globeSize = 520,
+}: DefaultShowcaseGlobeProps) {
+  const canvasRef = React.useRef<HTMLCanvasElement>(null)
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const isInView = useInView(rootRef, { once: false, margin: "120px" })
+  const shouldReduceMotion = useReducedMotion()
+  const isDark = useResolvedIsDark()
+  const { t } = useLocalization()
+  const phiAutoRef = React.useRef(START_PHI)
+  const pointerInteracting = React.useRef<{ x: number; y: number } | null>(null)
+  const lastPointer = React.useRef<{ x: number; y: number; t: number } | null>(
+    null
+  )
+  const dragOffset = React.useRef({ phi: 0, theta: 0 })
+  const velocity = React.useRef({ phi: 0, theta: 0 })
+  const phiOffsetRef = React.useRef(0)
+  const thetaOffsetRef = React.useRef(0)
+  const isPausedRef = React.useRef(false)
+  const speedRef = React.useRef(1)
+  const bufferSize = globeSize * 2
+
+  const cobeMarkers = React.useMemo(
+    () =>
+      places.map((p) => ({
+        id: p.id,
+        location: p.location,
+        size: demoConfig.markerSize,
+      })),
+    []
+  )
+  const cobeArcs = arcs
+
+  const handlePointerDown = React.useCallback(
+    (e: React.PointerEvent<HTMLCanvasElement>) => {
+      pointerInteracting.current = { x: e.clientX, y: e.clientY }
+      if (canvasRef.current) {
+        canvasRef.current.style.cursor = "grabbing"
+      }
+      isPausedRef.current = true
+    },
+    []
+  )
+
+  const handlePointerMove = React.useCallback((e: PointerEvent) => {
+    if (pointerInteracting.current === null) {
+      return
+    }
+    const deltaX = e.clientX - pointerInteracting.current.x
+    const deltaY = e.clientY - pointerInteracting.current.y
+    dragOffset.current = { phi: deltaX / 300, theta: deltaY / 1000 }
+
+    const now = Date.now()
+    if (lastPointer.current) {
+      const dt = Math.max(now - lastPointer.current.t, 1)
+      const maxVelocity = 0.15
+      velocity.current = {
+        phi: Math.max(
+          -maxVelocity,
+          Math.min(
+            maxVelocity,
+            ((e.clientX - lastPointer.current.x) / dt) * 0.3
+          )
+        ),
+        theta: Math.max(
+          -maxVelocity,
+          Math.min(
+            maxVelocity,
+            ((e.clientY - lastPointer.current.y) / dt) * 0.08
+          )
+        ),
+      }
+    }
+    lastPointer.current = { x: e.clientX, y: e.clientY, t: now }
+  }, [])
+
+  const handlePointerUp = React.useCallback(() => {
+    if (pointerInteracting.current !== null) {
+      phiOffsetRef.current += dragOffset.current.phi
+      thetaOffsetRef.current += dragOffset.current.theta
+      dragOffset.current = { phi: 0, theta: 0 }
+      lastPointer.current = null
+    }
+    pointerInteracting.current = null
+    if (canvasRef.current) {
+      canvasRef.current.style.cursor = "grab"
+    }
+    isPausedRef.current = false
   }, [])
 
   React.useEffect(() => {
-    const onPointerMove = (event: PointerEvent) => {
-      if (!pointerRef.current) return
-      const deltaX = event.clientX - pointerRef.current.x
-      const deltaY = event.clientY - pointerRef.current.y
-      dragRef.current = { phi: deltaX / 300, theta: deltaY / 1000 }
-      const previous = lastPointerRef.current
-      const now = Date.now()
-      if (previous) {
-        const elapsed = Math.max(now - previous.time, 1)
-        velocityRef.current = {
-          phi: Math.max(-0.15, Math.min(0.15, ((event.clientX - previous.x) / elapsed) * 0.3)),
-          theta: Math.max(-0.15, Math.min(0.15, ((event.clientY - previous.y) / elapsed) * 0.08)),
-        }
-      }
-      lastPointerRef.current = { x: event.clientX, y: event.clientY, time: now }
-    }
-    const onPointerUp = () => {
-      if (pointerRef.current) {
-        offsetRef.current.phi += dragRef.current.phi
-        offsetRef.current.theta += dragRef.current.theta
-      }
-      pointerRef.current = null
-      lastPointerRef.current = null
-      dragRef.current = { phi: 0, theta: 0 }
-      pausedRef.current = false
-      if (canvasRef.current) canvasRef.current.style.cursor = "grab"
-    }
-    window.addEventListener("pointermove", onPointerMove, { passive: true })
-    window.addEventListener("pointerup", onPointerUp, { passive: true })
+    window.addEventListener("pointermove", handlePointerMove, { passive: true })
+    window.addEventListener("pointerup", handlePointerUp, { passive: true })
     return () => {
-      window.removeEventListener("pointermove", onPointerMove)
-      window.removeEventListener("pointerup", onPointerUp)
+      window.removeEventListener("pointermove", handlePointerMove)
+      window.removeEventListener("pointerup", handlePointerUp)
     }
-  }, [])
+  }, [handlePointerMove, handlePointerUp])
 
   React.useEffect(() => {
-    if (!canvasRef.current || !inView) return
-    const canvas = canvasRef.current
-    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.8 : 2)
-    const readColor = (name: `--${string}`) => cssColor(name)
-    const saturate = (color: [number, number, number], amount: number) => {
-      const luminance = 0.2126 * color[0] + 0.7152 * color[1] + 0.0722 * color[2]
-      return color.map((channel) => Math.min(1, Math.max(0, luminance + (channel - luminance) * amount))) as [number, number, number]
+    if (!(canvasRef.current && isInView)) {
+      return
     }
-    const card = readColor("--card")
-    const muted = readColor("--muted")
-    const baseColor: [number, number, number] = isDark
-      ? [card[0] * 0.52 + 0.03, card[1] * 0.55 + 0.05, Math.min(0.96, card[2] * 0.6 + 0.1)]
-      : [0.98, 0.97, 0.95]
-    const markerColor: [number, number, number] = isDark ? saturate(readColor("--chart-3"), 1.28) : [0.94, 0.52, 0.18]
-    const arcColor: [number, number, number] = isDark ? saturate(readColor("--chart-4"), 1.18) : [0.19, 0.48, 0.76]
-    const glowColor: [number, number, number] = isDark
-      ? muted.map((channel) => Math.min(1, channel * 0.55)) as [number, number, number]
-      : [0.94, 0.93, 0.91]
+
+    const canvas = canvasRef.current
+    const logicalSize = bufferSize
+    const dpr = Math.min(
+      window.devicePixelRatio || 1,
+      window.innerWidth < 640 ? 1.8 : 2
+    )
+
+    let baseColor: [number, number, number]
+    let markerColor: [number, number, number]
+    let arcColor: [number, number, number]
+    let glowColor: [number, number, number]
+    let dark: number
+    let mapBrightness: number
+    let opacity: number
+
+    if (isDark) {
+      const cardRgb = cssVarTriplet("--card")
+      const mutedRgb = cssVarTriplet("--muted")
+      baseColor = [
+        cardRgb[0] * 0.52 + 0.03,
+        cardRgb[1] * 0.55 + 0.05,
+        Math.min(0.96, cardRgb[2] * 0.6 + 0.1),
+      ]
+      markerColor = saturateRgb(cssVarTriplet("--chart-3"), 1.28)
+      arcColor = saturateRgb(cssVarTriplet("--chart-4"), 1.18)
+      glowColor = mutedRgb.map((c) => Math.min(1, c * 0.55)) as [
+        number,
+        number,
+        number,
+      ]
+      dark = 1
+      mapBrightness = 6.8
+      opacity = 0.88
+    } else {
+      baseColor = demoConfig.baseColor
+      markerColor = demoConfig.markerColor
+      arcColor = demoConfig.arcColor
+      glowColor = [0.94, 0.93, 0.91]
+      dark = demoConfig.dark
+      mapBrightness = demoConfig.mapBrightness
+      opacity = 0.72
+    }
+
     const globe = createGlobe(canvas, {
       devicePixelRatio: dpr,
-      width: globeSize * 2,
-      height: globeSize * 2,
-      phi: phiRef.current + offsetRef.current.phi,
-      theta: 0.25 + offsetRef.current.theta,
-      dark: isDark ? 1 : 0,
+      width: logicalSize,
+      height: logicalSize,
+      phi: phiAutoRef.current + phiOffsetRef.current,
+      theta: demoConfig.theta + thetaOffsetRef.current,
+      dark,
       diffuse: 1.5,
-      mapSamples: 16000,
-      mapBrightness: isDark ? 6.8 : 6,
+      mapSamples: 16_000,
+      mapBrightness,
       baseColor,
       markerColor,
       glowColor,
       scale: 1,
       offset: [0, 0],
-      opacity: isDark ? 0.88 : 0.72,
-      markers,
-      arcs,
+      opacity,
+      markers: cobeMarkers,
+      arcs: cobeArcs,
       arcColor,
       arcWidth: 0.5,
-      arcHeight: 0.34,
-      markerElevation: 0.035,
-    }) as unknown as GlobeHandle
+      arcHeight: 0.25,
+      markerElevation: demoConfig.markerElevation,
+    } as never) as unknown as CobeGlobeHandle
 
-    let frame = 0
-    const render = () => {
-      if (!pausedRef.current) {
-        if (!reduceMotion) phiRef.current += 0.003
-        offsetRef.current.phi += velocityRef.current.phi
-        offsetRef.current.theta += velocityRef.current.theta
-        velocityRef.current.phi *= 0.95
-        velocityRef.current.theta *= 0.95
+    let raf = 0
+    const tick = () => {
+      if (!isPausedRef.current) {
+        if (!shouldReduceMotion) {
+          phiAutoRef.current += 0.003 * speedRef.current
+        }
+        if (
+          Math.abs(velocity.current.phi) > 0.0001 ||
+          Math.abs(velocity.current.theta) > 0.0001
+        ) {
+          phiOffsetRef.current += velocity.current.phi
+          thetaOffsetRef.current += velocity.current.theta
+          velocity.current.phi *= 0.95
+          velocity.current.theta *= 0.95
+        }
+        const thetaMin = -0.4
+        const thetaMax = 0.4
+        if (thetaOffsetRef.current < thetaMin) {
+          thetaOffsetRef.current += (thetaMin - thetaOffsetRef.current) * 0.1
+        } else if (thetaOffsetRef.current > thetaMax) {
+          thetaOffsetRef.current += (thetaMax - thetaOffsetRef.current) * 0.1
+        }
       }
-      offsetRef.current.theta = Math.max(-0.4, Math.min(0.4, offsetRef.current.theta))
       globe.update({
-        phi: phiRef.current + offsetRef.current.phi + dragRef.current.phi,
-        theta: 0.25 + offsetRef.current.theta + dragRef.current.theta,
-        width: globeSize * 2,
-        height: globeSize * 2,
-        markers,
-        arcs,
+        phi: phiAutoRef.current + phiOffsetRef.current + dragOffset.current.phi,
+        theta:
+          demoConfig.theta + thetaOffsetRef.current + dragOffset.current.theta,
+        width: logicalSize,
+        height: logicalSize,
+        markers: cobeMarkers,
+        arcs: cobeArcs,
       })
-      frame = requestAnimationFrame(render)
+      raf = requestAnimationFrame(tick)
     }
-    frame = requestAnimationFrame(render)
+    raf = requestAnimationFrame(tick)
 
     return () => {
-      cancelAnimationFrame(frame)
+      cancelAnimationFrame(raf)
       globe.destroy()
     }
-  }, [inView, isDark, reduceMotion])
+  }, [isInView, cobeMarkers, cobeArcs, bufferSize, shouldReduceMotion, isDark])
 
   return (
-    <div ref={rootRef} className={cn("relative mx-auto aspect-square w-full max-w-[520px]", className)} style={{ containerType: "inline-size" }}>
-      <canvas
-        ref={canvasRef}
-        width={globeSize * 2}
-        height={globeSize * 2}
-        onPointerDown={onPointerDown}
-        onPointerEnter={() => {}}
-        aria-label={t("Interactive globe showing connections from Ethiopia to Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon")}
-        role="img"
-        className="relative z-10 block size-full cursor-grab touch-none"
-        style={{ contain: "layout paint size" }}
-      />
-      {markers.map((marker) => (
-        <React.Fragment key={marker.id}>
-          <span aria-hidden="true" className="pointer-events-none z-10 bg-chart-3 dark:bg-chart-2" style={leaderStyle(marker.id)} />
-          <span
-            className="pointer-events-none z-20 rounded-sm border border-chart-4/80 bg-chart-3 px-2 py-1 font-mono text-[9px] uppercase tracking-wide text-white shadow-sm sm:text-[10px] dark:border-chart-2/70 dark:bg-chart-2 dark:text-background"
-            style={labelStyle(marker.id)}
-          >
-            {t(marker.label)}
-          </span>
-        </React.Fragment>
-      ))}
+    <div
+      className={cn(
+        "relative mx-auto w-full max-w-[min(100vw-2rem,640px)]",
+        className
+      )}
+      data-slot="default-showcase-globe"
+      ref={rootRef}
+    >
+      <div
+        className="relative mx-auto aspect-square w-full"
+        style={{ maxWidth: globeSize, containerType: "inline-size" }}
+      >
+        <canvas
+          aria-label={t("Interactive globe showing connections from Ethiopia to Qatar, Oman, Saudi Arabia, Kuwait, Jordan, UAE, Bahrain, and Lebanon")}
+          className="relative z-1 block size-full max-h-full max-w-full cursor-grab touch-none"
+          height={bufferSize}
+          onPointerDown={handlePointerDown}
+          onPointerEnter={() => {
+            speedRef.current = 0.8
+          }}
+          onPointerLeave={() => {
+            speedRef.current = 1
+          }}
+          ref={canvasRef}
+          role="img"
+          style={{ contain: "layout paint size" }}
+          width={bufferSize}
+        />
+
+        {places.map((p) => {
+          const [x, y] = labelOffsets[p.id]
+          // Offsets scale with the globe so labels stay on screen on small devices
+          const toCqw = (px: number) => `${(px / globeSize) * 100}cqw`
+          return (
+            <div
+              className="pointer-events-none z-3"
+              key={p.id}
+              style={anchorLabelStyle(p.id)}
+            >
+              <span
+                className="absolute top-0 left-0 block h-px origin-left bg-chart-3 dark:bg-chart-2"
+                style={{
+                  width: toCqw(Math.hypot(x, y)),
+                  transform: `rotate(${Math.atan2(y, x)}rad)`,
+                }}
+              />
+              <span
+                className="absolute block -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm border border-chart-4/80 bg-chart-3 px-2 py-1 font-mono text-[9px] text-white uppercase tracking-wide shadow-sm sm:text-[10px] dark:border-chart-2/70 dark:bg-chart-2 dark:text-background"
+                style={{ left: toCqw(x), top: toCqw(y) }}
+              >
+                {t(p.label)}
+              </span>
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }
+
+export default DefaultShowcaseGlobe
