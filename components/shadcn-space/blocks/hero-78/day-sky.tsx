@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { animate, AnimatePresence, motion, useMotionValue, useTransform } from "motion/react";
 import { PlaneIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -28,10 +28,9 @@ const orbs = [
   { icon: PlaneIcon, color: "text-red-500" },
   { icon: PlaneIcon, color: "text-sky-400" },
 ];
-const SAMPLES = 16;
 const heightAt = (place: number) => 100 - 400 * place * (1 - place);
-const rotationAt = (place: number) =>
-  Math.atan2(-4 * (1 - 2 * place), 1) * (180 / Math.PI) + 90;
+const rotationAt = (place: number, heightToWidth: number) =>
+  Math.atan2(-4 * (1 - 2 * place) * heightToWidth, 1) * (180 / Math.PI) + 90;
 
 type DaySkyProps = {
   active: number;
@@ -41,6 +40,8 @@ type DaySkyProps = {
 
 const DaySky = ({ active, isCovered, reduceMotion }: DaySkyProps) => {
   const isNight = active === places.length - 1;
+  const routeRef = useRef<HTMLDivElement>(null);
+  const [routeAspect, setRouteAspect] = useState(1);
   const orb = orbs[active] ?? orbs[0];
   const Icon = orb.icon;
   const [move, setMove] = useState({
@@ -58,10 +59,37 @@ const DaySky = ({ active, isCovered, reduceMotion }: DaySkyProps) => {
     });
   }
 
-  const path = Array.from(
-    { length: SAMPLES + 1 },
-    (_, index) => move.from + ((move.to - move.from) * index) / SAMPLES,
+  useEffect(() => {
+    const route = routeRef.current;
+    if (!route) return;
+
+    const updateAspect = () => {
+      const { width, height } = route.getBoundingClientRect();
+      if (width) setRouteAspect(height / width);
+    };
+    const observer = new ResizeObserver(updateAspect);
+    observer.observe(route);
+    updateAspect();
+    return () => observer.disconnect();
+  }, []);
+
+  const progress = useMotionValue(0);
+  const place = useTransform(
+    progress,
+    (value) => move.from + (move.to - move.from) * value,
   );
+  const left = useTransform(place, (value) => `${value * 100}%`);
+  const top = useTransform(place, (value) => `${heightAt(value)}%`);
+  const rotation = useTransform(place, (value) => rotationAt(value, routeAspect));
+
+  useEffect(() => {
+    progress.set(0);
+    const controls = animate(progress, 1, {
+      duration: reduceMotion ? 0 : 1.6,
+      ease: "linear",
+    });
+    return controls.stop;
+  }, [move.day, move.from, move.to, progress, reduceMotion]);
 
   return (
     <div
@@ -92,6 +120,7 @@ const DaySky = ({ active, isCovered, reduceMotion }: DaySkyProps) => {
         initial={false}
         animate={{ opacity: isCovered ? 0 : 1 }}
         transition={{ duration: 0.5 }}
+        ref={routeRef}
         className="absolute top-28 right-8 left-1/2 h-64 max-md:hidden lg:right-16"
       >
         <svg
@@ -112,23 +141,14 @@ const DaySky = ({ active, isCovered, reduceMotion }: DaySkyProps) => {
 
         <motion.span
           key={move.day}
-          initial={{
-            opacity: 0,
-            left: `${places[0] * 100}%`,
-            top: `${heightAt(places[0])}%`,
-          }}
-          animate={{
-            opacity: 1,
-            left: path.map((place) => `${place * 100}%`),
-            top: path.map((place) => `${heightAt(place)}%`),
-          }}
-          transition={{ duration: reduceMotion ? 0 : 1.6, ease: "easeInOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          style={{ left, top }}
+          transition={{ duration: 0.2 }}
           className="absolute flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
         >
           <motion.span
-            initial={{ rotate: rotationAt(places[0]) }}
-            animate={{ rotate: path.map(rotationAt) }}
-            transition={{ duration: reduceMotion ? 0 : 1.6, ease: "easeInOut" }}
+            style={{ rotate: rotation }}
             className="absolute inset-0 flex items-center justify-center"
           >
             <span
