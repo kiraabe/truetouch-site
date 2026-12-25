@@ -282,13 +282,8 @@ export function DefaultShowcaseGlobe({
     let opacity: number
 
     if (isDark) {
-      const cardRgb = cssVarTriplet("--card")
       const mutedRgb = cssVarTriplet("--muted")
-      baseColor = [
-        cardRgb[0] * 0.52 + 0.03,
-        cardRgb[1] * 0.55 + 0.05,
-        Math.min(0.96, cardRgb[2] * 0.6 + 0.1),
-      ]
+      baseColor = demoConfig.baseColor
       markerColor = saturateRgb(cssVarTriplet("--chart-3"), 1.28)
       arcColor = saturateRgb(cssVarTriplet("--chart-4"), 1.18)
       glowColor = mutedRgb.map((c) => Math.min(1, c * 0.55)) as [
@@ -296,9 +291,9 @@ export function DefaultShowcaseGlobe({
         number,
         number,
       ]
-      dark = 1
-      mapBrightness = 6.8
-      opacity = 0.88
+      dark = demoConfig.dark
+      mapBrightness = demoConfig.mapBrightness
+      opacity = 0.72
     } else {
       baseColor = demoConfig.baseColor
       markerColor = demoConfig.markerColor
