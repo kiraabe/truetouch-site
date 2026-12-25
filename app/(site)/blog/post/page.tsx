@@ -12,6 +12,7 @@ import { DbImage } from "@/components/ui/db-image"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useApi } from "@/hooks/use-api"
 import { ApiError, getBlog, type BlogPost } from "@/lib/api"
+import { useLocalization } from "@/lib/localization"
 
 // The admin editor saves HTML. Sanitize it, and fall back to plain text if it isn't HTML.
 const looksLikeHtml = (s: string) => /<\/?[a-z][\s\S]*>/i.test(s)
@@ -83,7 +84,8 @@ function Article({ post }: { post: BlogPost }) {
 }
 
 function PostLoader({ slug }: { slug: string }) {
-  const { data, error, loading } = useApi(() => getBlog(slug), [slug])
+  const { locale } = useLocalization()
+  const { data, error, loading } = useApi(() => getBlog(slug, locale), [slug, locale])
 
   if (loading) {
     return (

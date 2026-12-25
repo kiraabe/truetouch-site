@@ -46,8 +46,8 @@ export function Testimonials({
   sampleFallback = true,
   initial = null,
 }: { sampleFallback?: boolean; initial?: { data: Testimonial[]; total: number } | null } = {}) {
-  const { t } = useLocalization()
-  const { data, loading } = useApi(getTestimonials, [], initial)
+  const { locale, t } = useLocalization()
+  const { data, loading } = useApi(() => getTestimonials(locale), [locale], initial)
   const track = useRef<HTMLDivElement>(null)
 
   const live = data?.data ?? []

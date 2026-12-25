@@ -70,13 +70,14 @@ const whatsappEnquiryUrl = (
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 };
 
-const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
-  const { t } = useLocalization();
+const CandidateProfileBody = ({ summary: initialSummary }: { summary: CandidateSummary }) => {
+  const { locale, t } = useLocalization();
   const { data, loading } = useApi(
-    () => getCandidate(summary.id),
-    [summary.id],
+    () => getCandidate(initialSummary.id, locale),
+    [initialSummary.id, locale],
   );
   const profile = data;
+  const summary = profile ?? initialSummary;
   const images = [summary.profile_picture_url].filter(Boolean);
   const facts = [
     { label: "Nationality", value: summary.nationality },

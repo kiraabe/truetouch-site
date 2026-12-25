@@ -8,18 +8,20 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useApi } from "@/hooks/use-api"
 import { getBlogTags, getBlogs } from "@/lib/api"
+import { useLocalization } from "@/lib/localization"
 
 const PAGE_SIZE = Number(process.env.NEXT_PUBLIC_BLOG_PAGE_SIZE ?? 9)
 
 export default function BlogIndexPage() {
+  const { locale } = useLocalization()
   const [activeTag, setActiveTag] = React.useState("")
   const [page, setPage] = React.useState(1)
   const [retry, setRetry] = React.useState(0)
   const { data, error, loading } = useApi(
-    () => getBlogs({ limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, tag: activeTag || undefined }),
-    [activeTag, page, retry]
+    () => getBlogs({ limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE, tag: activeTag || undefined }, locale),
+    [activeTag, page, retry, locale]
   )
-  const { data: tagsData } = useApi(getBlogTags, [])
+  const { data: tagsData } = useApi(() => getBlogTags(locale), [locale])
   const posts = data?.data ?? []
   const total = data?.total ?? 0
   const tags = tagsData ?? []

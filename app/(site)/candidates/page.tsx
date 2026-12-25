@@ -19,6 +19,7 @@ import DropdownMenu09, {
 } from "@/components/shadcn-space/dropdown-menu/dropdown-menu-09"
 import { useApi } from "@/hooks/use-api"
 import { getCandidates, type CandidateSummary } from "@/lib/api"
+import { useLocalization } from "@/lib/localization"
 
 const PAGE_SIZE = 12
 const MAX_FETCH = 500
@@ -42,6 +43,7 @@ const candidateDetail = (candidate: CandidateSummary) =>
     .join(" · ")
 
 export default function CandidatesPage() {
+  const { locale } = useLocalization()
   const [search, setSearch] = React.useState<CandidateSearchState>({ query: "", scope: "all" })
   const [filters, setFilters] = React.useState<CandidateFilters>(EMPTY_CANDIDATE_FILTERS)
   const [sort, setSort] = React.useState<SortOption>("name-asc")
@@ -49,8 +51,8 @@ export default function CandidatesPage() {
   const [selected, setSelected] = React.useState<CandidateSummary | null>(null)
   const [retry, setRetry] = React.useState(0)
   const { data, error, loading } = useApi(
-    () => getCandidates({ limit: MAX_FETCH }),
-    [retry]
+    () => getCandidates({ limit: MAX_FETCH }, locale),
+    [retry, locale]
   )
 
   const all = data?.data ?? []

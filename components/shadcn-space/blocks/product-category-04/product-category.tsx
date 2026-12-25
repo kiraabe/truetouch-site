@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useLocalization } from "@/lib/localization";
+import { useLocalization, type Locale } from "@/lib/localization";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -43,14 +43,14 @@ const sortOptions: { value: SortOption; label: string }[] = [
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
 const HOME_PREVIEW_COUNT = 6;
-const loadCandidates = () => {
+const loadCandidates = (locale: Locale) => {
   const params = new URLSearchParams(window.location.search);
   return getCandidates({
     limit: 12,
     profession: params.get("profession") ?? undefined,
     country: params.get("country") ?? undefined,
     skill: params.get("skill") ?? undefined,
-  });
+  }, locale);
 };
 
 const CandidateCardButton = ({
@@ -96,7 +96,7 @@ const CandidateCardButton = ({
 };
 
 const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> | null } = {}) => {
-  const { t } = useLocalization();
+  const { locale, t } = useLocalization();
   const [search, setSearch] = useState<CandidateSearchState>({
     query: "",
     scope: "all",
@@ -106,7 +106,7 @@ const Candidates = ({ initial = null }: { initial?: Paginated<CandidateSummary> 
   );
   const [sort, setSort] = useState<SortOption>("name-asc");
   const [selected, setSelected] = useState<CandidateSummary | null>(null);
-  const { data, loading, error } = useApi(loadCandidates, [], initial);
+  const { data, loading, error } = useApi(() => loadCandidates(locale), [locale], initial);
 
   const all: CandidateSummary[] = data?.data ?? [];
   const live: Candidate[] = all.map((c) => ({

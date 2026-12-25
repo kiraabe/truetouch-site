@@ -25,12 +25,14 @@ type SearchFieldProps = {
   value: string;
   options: string[];
   translateOptions?: boolean;
+  labels?: Record<string, string>;
   onChange: (value: string) => void;
 };
 
-const SearchField = ({ icon: Icon, label, placeholder, value, options, translateOptions = false, onChange }: SearchFieldProps) => {
+const SearchField = ({ icon: Icon, label, placeholder, value, options, translateOptions = false, labels, onChange }: SearchFieldProps) => {
   const [open, setOpen] = useState(false);
   const { t } = useLocalization();
+  const optionLabel = (option: string) => labels?.[option] ?? (translateOptions ? t(option) : option);
 
   return (
     <div className="min-w-0 md:flex-1">
@@ -40,7 +42,7 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, translate
             <Icon className="size-6 shrink-0 text-foreground/80" aria-hidden="true" />
             <span className="flex min-w-0 flex-col">
               <span className="text-sm font-semibold leading-tight text-foreground">{t(label)}</span>
-              <span className="truncate text-sm leading-tight text-muted-foreground">{value ? (translateOptions ? t(value) : value) : t(placeholder)}</span>
+              <span className="truncate text-sm leading-tight text-muted-foreground">{value ? optionLabel(value) : t(placeholder)}</span>
             </span>
           </span>
           <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -64,7 +66,7 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, translate
                   onClick={() => { onChange(option); setOpen(false); }}
                   className={cn("flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-sm transition-colors hover:bg-muted", selected && "bg-muted font-medium")}
                 >
-                  <span>{translateOptions ? t(option) : option}</span>
+                  <span>{optionLabel(option)}</span>
                   {selected && <Check className="size-3.5 text-foreground" />}
                 </button>
               );
@@ -77,11 +79,12 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, translate
 };
 
 const BookingBar = ({ isHighlighted }: BookingBarProps) => {
-  const { t } = useLocalization();
+  const { locale, t } = useLocalization();
   const [profession, setProfession] = useState("");
   const [country, setCountry] = useState("");
   const [skill, setSkill] = useState("");
-  const { data: filterOptions } = useApi(getCandidateFilterOptions);
+  const { data: filterOptions } = useApi(() => getCandidateFilterOptions(locale), [locale]);
+  const labels = locale === "AR" ? filterOptions?.labels : undefined;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -115,6 +118,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         value={profession}
         options={filterOptions?.professions.length ? filterOptions.professions : CATEGORY_FALLBACK}
         translateOptions={!filterOptions?.professions.length}
+        labels={labels}
         onChange={setProfession}
       />
       <div className="hidden h-8 w-px shrink-0 bg-border md:block" aria-hidden="true" />
@@ -125,6 +129,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         value={country}
         options={DESTINATIONS}
         translateOptions
+        labels={labels}
         onChange={setCountry}
       />
       <div className="hidden h-8 w-px shrink-0 bg-border md:block" aria-hidden="true" />
@@ -134,6 +139,7 @@ const BookingBar = ({ isHighlighted }: BookingBarProps) => {
         placeholder="Any skill"
         value={skill}
         options={filterOptions?.skillLevels ?? []}
+        labels={labels}
         onChange={setSkill}
       />
       <Button

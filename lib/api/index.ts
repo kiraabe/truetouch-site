@@ -1,4 +1,5 @@
 import { apiFetch } from "./client"
+import type { Locale } from "@/lib/localization"
 import type {
   BlogPost,
   BlogSummary,
@@ -13,26 +14,29 @@ import type {
 export { ApiError } from "./client"
 export * from "./types"
 
-export const getBlogs = (params: { limit?: number; offset?: number; tag?: string } = {}) => {
+const withLocale = (path: string, locale?: Locale) =>
+  locale === "AR" ? `${path}${path.includes("?") ? "&" : "?"}lang=ar` : path
+
+export const getBlogs = (params: { limit?: number; offset?: number; tag?: string } = {}, locale?: Locale) => {
   const q = new URLSearchParams()
   if (params.limit) q.set("limit", String(params.limit))
   if (params.offset) q.set("offset", String(params.offset))
   if (params.tag) q.set("tag", params.tag)
   const qs = q.toString()
-  return apiFetch<Paginated<BlogSummary>>(`/api/blogs${qs ? `?${qs}` : ""}`)
+  return apiFetch<Paginated<BlogSummary>>(withLocale(`/api/blogs${qs ? `?${qs}` : ""}`, locale))
 }
 
-export const getBlogTags = () => apiFetch<string[]>("/api/blogs/tags")
+export const getBlogTags = (locale?: Locale) => apiFetch<string[]>(withLocale("/api/blogs/tags", locale))
 
-export const getLatestBlogs = (limit = 3) =>
-  apiFetch<Paginated<BlogSummary>>(`/api/blogs/latest?limit=${limit}`)
+export const getLatestBlogs = (limit = 3, locale?: Locale) =>
+  apiFetch<Paginated<BlogSummary>>(withLocale(`/api/blogs/latest?limit=${limit}`, locale))
 
 /** Accepts the post's slug or its UUID. */
-export const getBlog = (idOrSlug: string) =>
-  apiFetch<BlogPost>(`/api/blogs/${encodeURIComponent(idOrSlug)}`)
+export const getBlog = (idOrSlug: string, locale?: Locale) =>
+  apiFetch<BlogPost>(withLocale(`/api/blogs/${encodeURIComponent(idOrSlug)}`, locale))
 
-export const getTestimonials = () =>
-  apiFetch<{ data: Testimonial[]; total: number }>("/api/testimonials")
+export const getTestimonials = (locale?: Locale) =>
+  apiFetch<{ data: Testimonial[]; total: number }>(withLocale("/api/testimonials", locale))
 
 export const submitContact = (payload: ContactPayload) =>
   apiFetch<ContactResponse>("/api/contact-us", { method: "POST", body: payload })
@@ -42,22 +46,23 @@ export const getCandidates = (params: {
   profession?: string
   country?: string
   skill?: string
-} = {}) => {
+} = {}, locale?: Locale) => {
   const query = new URLSearchParams()
   if (params.limit) query.set("limit", String(params.limit))
   if (params.profession) query.set("profession", params.profession)
   if (params.country) query.set("country", params.country)
   if (params.skill) query.set("skill", params.skill)
   const qs = query.toString()
-  return apiFetch<Paginated<CandidateSummary>>(`/api/candidates${qs ? `?${qs}` : ""}`)
+  return apiFetch<Paginated<CandidateSummary>>(withLocale(`/api/candidates${qs ? `?${qs}` : ""}`, locale))
 }
 
-export const getCandidateFilterOptions = () =>
+export const getCandidateFilterOptions = (locale?: Locale) =>
   apiFetch<{
     professions: string[]
     preferredWorkCountries: string[]
     skillLevels: string[]
-  }>("/api/candidates/filter-options")
+    labels?: Record<string, string>
+  }>(withLocale("/api/candidates/filter-options", locale))
 
-export const getCandidate = (id: string) =>
-  apiFetch<CandidateProfile>(`/api/candidates/${encodeURIComponent(id)}`)
+export const getCandidate = (id: string, locale?: Locale) =>
+  apiFetch<CandidateProfile>(withLocale(`/api/candidates/${encodeURIComponent(id)}`, locale))

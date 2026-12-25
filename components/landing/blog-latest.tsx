@@ -27,10 +27,10 @@ export function BlogLatest({
   description,
   initial = null,
 }: BlogLatestProps) {
-  const { t } = useLocalization()
+  const { locale, t } = useLocalization()
   const localizedEyebrow = eyebrow === undefined ? t("BLOG") : eyebrow
   const localizedTitle = title === undefined ? t("Latest Articles") : title
-  const { data, loading, error } = useApi(() => getLatestBlogs(limit), [limit], initial)
+  const { data, loading, error } = useApi(() => getLatestBlogs(limit, locale), [limit, locale], initial)
   const posts = data?.data ?? []
 
   if (!loading && (error || posts.length === 0)) return null
