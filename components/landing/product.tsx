@@ -14,7 +14,7 @@ export function Product() {
   return (
     <Section
       id="product"
-      className="relative overflow-hidden border-t bg-[#F0F9F8] pt-16 text-foreground sm:pt-24 lg:pt-28"
+      className="relative overflow-hidden border-t bg-[#F0F9F8] pt-16 dark:bg-background text-foreground sm:pt-24 lg:pt-28"
     >
       {/* Background Radial Dot Pattern */}
       <div
