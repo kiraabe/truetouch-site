@@ -137,9 +137,10 @@ const LanguageItem = ({
 type Props = {
   defaultOpen?: boolean;
   triggerClassName?: string;
+  compactUntilXl?: boolean;
 };
 
-const DropdownMenu11 = ({ defaultOpen = false, triggerClassName }: Props) => {
+const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl = false }: Props) => {
   const [open, setOpen] = useState(defaultOpen);
   const [selected, setSelected] = useState("EN");
   const [autoTranslate, setAutoTranslate] = useState(true);
@@ -148,13 +149,14 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName }: Props) => {
     ALL_LANGUAGES.find((item) => item.code === selected) ?? ALL_LANGUAGES[0];
 
   return (
-    <div className="flex w-full justify-center px-4">
+    <div className={compactUntilXl ? "flex w-auto shrink-0 justify-center" : "flex w-full justify-center px-4"}>
       <DropdownMenu open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger
           render={
             <Button
               variant="outline"
               className={cn("h-auto cursor-pointer justify-between gap-2 rounded-full py-1 pr-2 pl-3", triggerClassName)}
+              aria-label={compactUntilXl ? `Language: ${current.name}` : undefined}
             />
           }
         >
@@ -162,11 +164,11 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName }: Props) => {
             <motion.span
               animate={{ rotate: open ? 360 : 0 }}
               transition={{ duration: 0.8, ease: "easeInOut" }}
-              className="flex"
+              className={compactUntilXl ? "flex xl:hidden" : "flex"}
             >
               <Globe className="size-4 text-muted-foreground" />
             </motion.span>
-            <span className="relative inline-flex h-5 items-center overflow-hidden">
+            <span className={compactUntilXl ? "relative hidden h-5 items-center overflow-hidden xl:inline-flex" : "relative inline-flex h-5 items-center overflow-hidden"}>
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={current.code}
@@ -185,6 +187,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName }: Props) => {
           <motion.span
             animate={{ rotate: open ? 180 : 0 }}
             transition={{ duration: 0.25 }}
+            className={compactUntilXl ? "hidden xl:flex" : undefined}
           >
             <ChevronsUpDown className="size-4 text-muted-foreground" />
           </motion.span>

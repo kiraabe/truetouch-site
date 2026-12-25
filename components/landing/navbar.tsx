@@ -81,10 +81,10 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
     >
       <div
         className={[
-          "mx-auto flex max-w-7xl items-center justify-between transition-colors",
+          "mx-auto flex max-w-7xl items-center justify-between py-2 transition-colors",
           overHero
-            ? "mt-3 h-14 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
-            : "h-14 px-4 sm:px-6 lg:px-8",
+            ? "mt-3 rounded-full bg-white/10 px-3 backdrop-blur-md sm:px-5 lg:px-6"
+            : "px-4 sm:px-6 lg:px-8",
         ].join(" ")}
       >
         {/* Logo */}
@@ -92,22 +92,22 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
           href="/"
           onClick={closeMobileMenu}
           className={[
-            "nav-in flex items-center gap-2",
+            "nav-in flex shrink-0 items-center gap-2",
             overHero && "text-white",
           ].filter(Boolean).join(" ")}
           style={step(0)}
         >
           <img
-            src="/images/truetouch-logo.webp"
+            src="/images/truetouch-logo-compact.webp"
             alt={siteConfig.name}
-            className="h-14 w-auto"
+            className={`h-8 w-auto shrink-0 object-contain sm:h-10 ${overHero ? "brightness-0 invert" : ""}`}
           />
         </Link>
 
         {/* Desktop Navigation */}
         <nav
           className={[
-            "nav-in hidden items-center gap-1 md:flex",
+            "nav-in hidden shrink-0 items-center gap-0.5 lg:flex",
             overHero
               ? "rounded-full px-1 py-1"
               : "rounded-full border bg-background/60 px-2 py-1.5 shadow-sm backdrop-blur-md",
@@ -124,7 +124,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={[
-                  "relative rounded-full px-3.5 py-1 text-[13px] font-medium transition-colors",
+                  "relative whitespace-nowrap rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors",
                   overHero
                     ? active
                       ? "text-neutral-950"
@@ -153,11 +153,12 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
 
         {/* Desktop Actions */}
         <div
-          className="nav-in hidden items-center gap-2 md:flex"
+          className="nav-in hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-2"
           style={step(2)}
         >
           <div className="shrink-0">
             <DropdownMenu11
+              compactUntilXl
               triggerClassName={
                 overHero
                   ? "border-white bg-transparent text-white hover:bg-white/10 hover:text-white [&_svg]:text-white"
@@ -165,7 +166,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
               }
             />
           </div>
-          <div className={overHero ? "[&_span]:text-white" : undefined}>
+          <div className={`shrink-0 ${overHero ? "[&_span]:text-white" : ""}`}>
             <SwitchToggleThemeDemo />
           </div>
 
@@ -173,7 +174,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
             {overHero ? (
               <Link
                 href="/contact/"
-                className="group inline-flex items-center gap-2 rounded-full bg-white py-1 pr-5 pl-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[#A9C731] hover:text-white"
+                className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white py-1 pr-5 pl-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[#A9C731] hover:text-white"
               >
                 <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950 transition-colors group-hover:bg-white">
                   <ArrowUpRight className="size-4" />
@@ -183,7 +184,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
             ) : (
               <Link
                 href="/contact/"
-                className={`${buttonVariants({ size: "sm" })} gap-1.5 !text-white`}
+                className={`${buttonVariants({ size: "sm" })} shrink-0 gap-1.5 whitespace-nowrap !text-white`}
               >
                 Contact us
                 <ArrowUpRight className="size-4" />
@@ -196,7 +197,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
         <Button
           variant="outline"
           size="icon"
-          className={`nav-in border backdrop-blur-md md:hidden ${overHero ? "border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white" : "bg-background/70"}`}
+          className={`nav-in border backdrop-blur-md lg:hidden ${overHero ? "border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white" : "bg-background/70"}`}
           style={step(2)}
           onClick={() => setMobileMenuOpen((open) => !open)}
           aria-expanded={mobileMenuOpen}
@@ -225,7 +226,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="absolute inset-x-4 top-[68px] origin-top overflow-hidden rounded-2xl border bg-background/95 shadow-xl backdrop-blur-xl md:hidden"
+            className="absolute inset-x-4 top-full mt-2 origin-top overflow-hidden rounded-2xl border bg-background/95 shadow-xl backdrop-blur-xl lg:hidden"
           >
             <motion.nav
               initial="hidden"
@@ -272,9 +273,9 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
                 <Link
                   href="/contact/"
                   onClick={closeMobileMenu}
-                  className={`${buttonVariants({ size: "default" })} flex-1 gap-1.5`}
+                  className={`${buttonVariants({ size: "default" })} flex-1 shrink-0 gap-1.5 whitespace-nowrap`}
                 >
-                  CONTACT US
+                  Contact us
                   <ArrowUpRight className="size-4" />
                 </Link>
               </motion.div>
