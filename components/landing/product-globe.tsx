@@ -4,7 +4,6 @@ import * as React from "react"
 import createGlobe from "cobe"
 import { useInView, useReducedMotion } from "motion/react"
 
-import { useTheme } from "@/components/ui/theme-provider"
 import { useLocalization } from "@/lib/localization"
 import { cn } from "@/lib/utils"
 
@@ -59,78 +58,19 @@ const labelOffsets: Record<string, [number, number]> = {
 // Initial rotation that faces the globe toward the region
 const START_PHI = 3.9
 
-const demoConfig = {
+const globeConfig = {
   theta: 0.2,
-  dark: 0,
   mapBrightness: 10,
   baseColor: [1, 1, 1] as [number, number, number],
+  glowColor: [0.94, 0.93, 0.91] as [number, number, number],
   markerColor: [0.3, 0.45, 0.85] as [number, number, number],
   arcColor: [0.3, 0.45, 0.85] as [number, number, number],
   markerSize: 0.025,
   markerElevation: 0.01,
+  opacity: 0.72,
 }
 
-// ---------------------------------------------------------------------------
-// Theme → RGB for the WebGL globe (dark mode only; light matches the default demo look)
-// ---------------------------------------------------------------------------
-
-const CSS_RGB_RE = /rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i
-
-function probeCssColorToRgb01(color: string): [number, number, number] {
-  if (typeof document === "undefined") {
-    return [0.5, 0.5, 0.5]
-  }
-  const el = document.createElement("div")
-  el.style.color = color
-  el.style.position = "fixed"
-  el.style.left = "0"
-  el.style.top = "0"
-  el.style.opacity = "0"
-  el.style.pointerEvents = "none"
-  document.body.appendChild(el)
-  const rgb = getComputedStyle(el).color
-  document.body.removeChild(el)
-  const m = rgb.match(CSS_RGB_RE)
-  if (!m) {
-    return [0.5, 0.5, 0.5]
-  }
-  return [Number(m[1]) / 255, Number(m[2]) / 255, Number(m[3]) / 255]
-}
-
-function cssVarTriplet(name: `--${string}`): [number, number, number] {
-  return probeCssColorToRgb01(`var(${name})`)
-}
-
-function clamp01(n: number) {
-  return Math.min(1, Math.max(0, n))
-}
-
-function saturateRgb(
-  rgb: [number, number, number],
-  amount: number
-): [number, number, number] {
-  const lum = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
-  return [
-    clamp01(lum + (rgb[0] - lum) * amount),
-    clamp01(lum + (rgb[1] - lum) * amount),
-    clamp01(lum + (rgb[2] - lum) * amount),
-  ]
-}
-
-function useResolvedIsDark(): boolean {
-  const { theme } = useTheme()
-  const [systemDark, setSystemDark] = React.useState(false)
-
-  React.useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)")
-    const update = () => setSystemDark(media.matches)
-    update()
-    media.addEventListener("change", update)
-    return () => media.removeEventListener("change", update)
-  }, [])
-
-  return theme === "dark" || (theme === "system" && systemDark)
-}
+const LABEL_COLOR = "#4d73d9"
 
 type CobeGlobeHandle = {
   update: (state: Record<string, unknown>) => void
@@ -169,7 +109,6 @@ export function DefaultShowcaseGlobe({
   const rootRef = React.useRef<HTMLDivElement>(null)
   const isInView = useInView(rootRef, { once: false, margin: "120px" })
   const shouldReduceMotion = useReducedMotion()
-  const isDark = useResolvedIsDark()
   const { t } = useLocalization()
   const phiAutoRef = React.useRef(START_PHI)
   const pointerInteracting = React.useRef<{ x: number; y: number } | null>(null)
@@ -189,7 +128,7 @@ export function DefaultShowcaseGlobe({
       places.map((p) => ({
         id: p.id,
         location: p.location,
-        size: demoConfig.markerSize,
+        size: globeConfig.markerSize,
       })),
     []
   )
@@ -273,59 +212,28 @@ export function DefaultShowcaseGlobe({
       window.innerWidth < 640 ? 1.8 : 2
     )
 
-    let baseColor: [number, number, number]
-    let markerColor: [number, number, number]
-    let arcColor: [number, number, number]
-    let glowColor: [number, number, number]
-    let dark: number
-    let mapBrightness: number
-    let opacity: number
-
-    if (isDark) {
-      const mutedRgb = cssVarTriplet("--muted")
-      baseColor = demoConfig.baseColor
-      markerColor = saturateRgb(cssVarTriplet("--chart-3"), 1.28)
-      arcColor = saturateRgb(cssVarTriplet("--chart-4"), 1.18)
-      glowColor = mutedRgb.map((c) => Math.min(1, c * 0.55)) as [
-        number,
-        number,
-        number,
-      ]
-      dark = demoConfig.dark
-      mapBrightness = demoConfig.mapBrightness
-      opacity = 0.72
-    } else {
-      baseColor = demoConfig.baseColor
-      markerColor = demoConfig.markerColor
-      arcColor = demoConfig.arcColor
-      glowColor = [0.94, 0.93, 0.91]
-      dark = demoConfig.dark
-      mapBrightness = demoConfig.mapBrightness
-      opacity = 0.72
-    }
-
     const globe = createGlobe(canvas, {
       devicePixelRatio: dpr,
       width: logicalSize,
       height: logicalSize,
       phi: phiAutoRef.current + phiOffsetRef.current,
-      theta: demoConfig.theta + thetaOffsetRef.current,
-      dark,
+      theta: globeConfig.theta + thetaOffsetRef.current,
+      dark: 0,
       diffuse: 1.5,
       mapSamples: 16_000,
-      mapBrightness,
-      baseColor,
-      markerColor,
-      glowColor,
+      mapBrightness: globeConfig.mapBrightness,
+      baseColor: globeConfig.baseColor,
+      markerColor: globeConfig.markerColor,
+      glowColor: globeConfig.glowColor,
       scale: 1,
       offset: [0, 0],
-      opacity,
+      opacity: globeConfig.opacity,
       markers: cobeMarkers,
       arcs: cobeArcs,
-      arcColor,
+      arcColor: globeConfig.arcColor,
       arcWidth: 0.5,
       arcHeight: 0.25,
-      markerElevation: demoConfig.markerElevation,
+      markerElevation: globeConfig.markerElevation,
     } as never) as unknown as CobeGlobeHandle
 
     let raf = 0
@@ -354,7 +262,7 @@ export function DefaultShowcaseGlobe({
       globe.update({
         phi: phiAutoRef.current + phiOffsetRef.current + dragOffset.current.phi,
         theta:
-          demoConfig.theta + thetaOffsetRef.current + dragOffset.current.theta,
+          globeConfig.theta + thetaOffsetRef.current + dragOffset.current.theta,
         width: logicalSize,
         height: logicalSize,
         markers: cobeMarkers,
@@ -368,7 +276,7 @@ export function DefaultShowcaseGlobe({
       cancelAnimationFrame(raf)
       globe.destroy()
     }
-  }, [isInView, cobeMarkers, cobeArcs, bufferSize, shouldReduceMotion, isDark])
+  }, [isInView, cobeMarkers, cobeArcs, bufferSize, shouldReduceMotion])
 
   return (
     <div
@@ -411,15 +319,20 @@ export function DefaultShowcaseGlobe({
               style={anchorLabelStyle(p.id)}
             >
               <span
-                className="absolute top-0 left-0 block h-px origin-left bg-[#4d73d9] dark:bg-chart-2"
+                className="absolute top-0 left-0 block h-px origin-left"
                 style={{
                   width: toCqw(Math.hypot(x, y)),
                   transform: `rotate(${Math.atan2(y, x)}rad)`,
+                  backgroundColor: LABEL_COLOR,
                 }}
               />
               <span
-                className="absolute block -translate-x-1/2 -translate-y-1/2 rounded-[3px] bg-[#4d73d9] px-2 py-1 font-mono text-[10px] whitespace-nowrap text-white uppercase dark:bg-chart-2 dark:text-background"
-                style={{ left: toCqw(x), top: toCqw(y) }}
+                className="absolute block -translate-x-1/2 -translate-y-1/2 rounded-[3px] px-2 py-1 font-mono text-[10px] whitespace-nowrap text-white uppercase"
+                style={{
+                  left: toCqw(x),
+                  top: toCqw(y),
+                  backgroundColor: LABEL_COLOR,
+                }}
               >
                 {t(p.label)}
               </span>
