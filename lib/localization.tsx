@@ -210,7 +210,7 @@ const amharic: Record<string, string> = {
   "CV not available.": "CV አይገኝም።",
   "CV could not be downloaded. Please try again.": "CV ማውረድ አልተቻለም። እንደገና ይሞክሩ።",
   "${name} CV.pdf": "${name} CV.pdf",
-  "Hello TruTouch,": "ሰላም TrueTouch፣",
+  "Hello TrueTouch,": "ሰላም TrueTouch፣",
   "I am interested in hiring the following candidate:": "የሚከተለውን እጩ መቅጠር እፈልጋለሁ፡",
   "Name: ${name}": "ስም፡ ${name}",
   "Profession: ${profession}": "ሙያ፡ ${profession}",

@@ -200,7 +200,7 @@ export const arabic: Record<string, string> = {
   "CV not available.": "السيرة الذاتية غير متاحة.",
   "CV could not be downloaded. Please try again.": "تعذّر تحميل السيرة الذاتية. يرجى المحاولة مجددًا.",
   "${name} CV.pdf": "${name} CV.pdf",
-  "Hello TruTouch,": "مرحبًا TrueTouch،",
+  "Hello TrueTouch,": "مرحبًا TrueTouch،",
   "I am interested in hiring the following candidate:": "أرغب في استقدام المرشح التالي:",
   "Name: ${name}": "الاسم: ${name}",
   "Profession: ${profession}": "المهنة: ${profession}",

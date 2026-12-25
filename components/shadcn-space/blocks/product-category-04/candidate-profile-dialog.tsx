@@ -54,7 +54,7 @@ const whatsappEnquiryUrl = (
   t: (source: string, values?: Record<string, string | number>) => string,
 ) => {
   const message = [
-    t("Hello TruTouch,"),
+    t("Hello TrueTouch,"),
     "",
     t("I am interested in hiring the following candidate:"),
     "",
