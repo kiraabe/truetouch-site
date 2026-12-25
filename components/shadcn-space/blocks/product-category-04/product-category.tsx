@@ -67,6 +67,7 @@ const CandidateCardButton = ({
         <DbImage
           src={candidate.image}
           alt={candidate.name}
+          hideIfBroken
           className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
         />
       </div>

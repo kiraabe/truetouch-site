@@ -163,6 +163,7 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
         <DbImage
           src={current}
           alt={name}
+          hideIfBroken
           className="h-full w-full object-cover transition-opacity duration-300"
         />
         {hasMany && (

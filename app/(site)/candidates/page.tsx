@@ -165,6 +165,7 @@ export default function CandidatesPage() {
                     <DbImage
                       src={candidate.profile_picture_url}
                       alt={candidate.full_name}
+                      hideIfBroken
                       className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
                     />
                   </div>

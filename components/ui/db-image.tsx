@@ -12,14 +12,19 @@ export function DbImage({
   alt = "",
   className,
   loading = "lazy",
+  hideIfBroken = false,
 }: {
   src: string | null | undefined
   alt?: string
   className?: string
   loading?: "lazy" | "eager"
+  /** Render nothing, not the placeholder, when a stored image fails to load. */
+  hideIfBroken?: boolean
 }) {
   const [state, setState] = useState<{ src: string; stage: Stage } | null>(null)
   const stage: Stage = state && state.src === src ? state.stage : "direct"
+
+  if (hideIfBroken && stage === "failed") return null
 
   const resolved =
     !src || stage === "failed"
