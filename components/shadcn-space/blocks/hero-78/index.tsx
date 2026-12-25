@@ -17,7 +17,7 @@ const moments: Moment[] = [
     label: "Interview & Approval",
     time: "01",
     image: "/images/industry-childcare.webp",
-    objectPosition: "40% 20%",
+    objectPosition: "40% 0%",
     alt: "Childcare professional caring for a baby",
   },
   {
@@ -25,7 +25,7 @@ const moments: Moment[] = [
     label: "Documentation",
     time: "02",
     image: "/images/industry-elderly-care.webp",
-    objectPosition: "60% 20%",
+    objectPosition: "60% 0%",
     alt: "Caregiver supporting an older patient",
   },
   {
@@ -33,7 +33,7 @@ const moments: Moment[] = [
     label: "Deployment",
     time: "03",
     image: "/images/industry-healthcare.webp",
-    objectPosition: "50% 20%",
+    objectPosition: "50% 0%",
     alt: "Caregiver supporting an older patient",
   },
   {
