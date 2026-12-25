@@ -81,7 +81,18 @@ const normalize = (value) => String(value).trim().replace(/\s+/g, ' ').toLowerCa
 
 const GLOSSARY = new Map(Object.entries(ENTRIES).map(([en, ar]) => [normalize(en), ar]));
 
+const MINUTES_READ = /^(\d+) min read$/i;
+
+const minutesRead = (n) => {
+  if (n === 1) return 'دقيقة واحدة للقراءة';
+  if (n === 2) return 'دقيقتان للقراءة';
+  if (n <= 10) return `${n} دقائق للقراءة`;
+  return `${n} دقيقة للقراءة`;
+};
+
 function lookupFixed(value) {
+  const minutes = String(value).trim().match(MINUTES_READ);
+  if (minutes) return minutesRead(Number(minutes[1]));
   return GLOSSARY.get(normalize(value)) ?? null;
 }
 

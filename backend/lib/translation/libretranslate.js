@@ -34,7 +34,8 @@ async function ask(texts, format) {
   const out = await post('/translate', { q: texts, source: 'en', target: 'ar', format });
   const translated = Array.isArray(out.translatedText) ? out.translatedText : [out.translatedText];
   if (translated.length !== texts.length) throw new Error('LibreTranslate returned a mismatched batch');
-  return translated;
+  // LibreTranslate sometimes prefixes plain-text output with "::" for no reason in the source.
+  return translated.map((text) => text.replace(/^::\s*/, ''));
 }
 
 // LibreTranslate often returns short Title Case phrases unchanged, but translates the lowercase form.
