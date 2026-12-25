@@ -3,8 +3,7 @@ process.env.NODE_ENV = 'test';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { planMarkdown, joinMarkdown } = require('../lib/translation/libretranslate');
-const { planRecord } = require('../lib/translation/worker');
-const { SPECS } = require('../lib/translation/entities');
+const { arabicFor } = require('../lib/translation/store');
 
 const MARKDOWN = [
   '## Preparing for work',
@@ -43,20 +42,15 @@ test('planMarkdown: prose keeps its surrounding whitespace', () => {
   assert.equal(joinMarkdown(plan, translateAll(plan)), '  AR(Indented line)  ');
 });
 
-test('planRecord: glossary hits, English text and non-Latin values', () => {
-  const spec = SPECS.candidate;
-  const row = {
-    job_category: 'Cleaners',
-    skill_level: 'Entry, Defensive Driving',
-    current_location: 'አዲስ አበባ, ኢትዮጵያ',
-    city: 'Addis Ababa',
-    country: null,
-  };
-  const { out, textJobs } = planRecord(spec, row);
-  assert.equal(out.job_category, 'عمال نظافة');
-  assert.equal(out.current_location, 'አዲስ አበባ, ኢትዮጵያ');
-  assert.equal(out.city, 'أديس أبابا');
-  assert.deepEqual(out.skill_level, ['مبتدئ', null]);
-  assert.deepEqual(textJobs.map((j) => j.text), ['Defensive Driving']);
-  assert.equal('country' in out, false);
+test('arabicFor: English requests return the input unchanged', async () => {
+  const ar = await arabicFor({ lang: 'en' }, ['Male']);
+  assert.equal(ar('Male'), 'Male');
+});
+
+test('arabicFor: glossary hits and non-Latin text resolve without the database', async () => {
+  const ar = await arabicFor({ lang: 'ar' }, ['Cleaners', 'Addis Ababa', 'አዲስ አበባ, ኢትዮጵያ', null]);
+  assert.equal(ar('Cleaners'), 'عمال نظافة');
+  assert.equal(ar('Addis Ababa'), 'أديس أبابا');
+  assert.equal(ar('አዲስ አበባ, ኢትዮጵያ'), 'አዲስ አበባ, ኢትዮጵያ');
+  assert.equal(ar(null), null);
 });

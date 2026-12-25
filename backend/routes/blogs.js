@@ -4,36 +4,32 @@ const db = require('../lib/db');
 const config = require('../lib/config');
 const { resolveFileUrl } = require('../lib/fileUrl');
 const { UUID_RE, asyncHandler, clampInt } = require('../lib/http');
-const { SPECS, hashSql, pick, pickList, listItems, usableTranslation } = require('../lib/translation/entities');
-const { requestedLocale, loadReadyTranslations } = require('../lib/translation/read');
-
-const spec = SPECS.blog;
+const { arabicFor } = require('../lib/translation/store');
 
 // Only "published" posts whose publish date has arrived. Drafts AND archived stay private.
 const PUBLISHED = `status = 'published' AND (publish_date IS NULL OR publish_date <= NOW())`;
 
 const LIST_COLUMNS = `id, slug, title_en, title_am, excerpt_en, featured_image,
-  author_name, author_avatar, author_role_en, publish_date, created_at, reading_time, tags,
-  ${hashSql(spec)} AS source_hash`;
+  author_name, author_avatar, author_role_en, publish_date, created_at, reading_time, tags`;
 
-function shapeListItem(r, stored) {
-  const fields = usableTranslation(stored, r.source_hash);
+const listTexts = (r) => [r.title_en, r.excerpt_en, r.author_role_en, r.reading_time, ...(r.tags || [])];
+
+function shapeListItem(r, ar) {
   return {
     id: r.id,
     slug: r.slug,
-    title: pick(fields, 'title_en', r.title_en),
+    title: ar(r.title_en),
     title_am: r.title_am,
-    excerpt: pick(fields, 'excerpt_en', r.excerpt_en),
+    excerpt: ar(r.excerpt_en),
     image_url: resolveFileUrl(r.featured_image, 'blogs'),
     author: {
       name: r.author_name,
-      role: pick(fields, 'author_role_en', r.author_role_en),
+      role: ar(r.author_role_en),
       avatar_url: resolveFileUrl(r.author_avatar, 'blogs'),
     },
     published_at: r.publish_date || r.created_at,
-    reading_time: pick(fields, 'reading_time', r.reading_time),
-    tags: pickList(fields, 'tags', listItems('textlist', r.tags)),
-    translated: Boolean(fields),
+    reading_time: ar(r.reading_time),
+    tags: (r.tags || []).map((tag) => ar(tag)),
   };
 }
 
@@ -53,9 +49,9 @@ async function list(req, res, defaultLimit) {
     ),
     db.query(`SELECT COUNT(*)::int AS total FROM blogs WHERE ${PUBLISHED}${tagFilter}`, filterValues),
   ]);
-  const stored = await loadReadyTranslations(spec, rows.rows.map((r) => r.id), requestedLocale(req.query));
+  const ar = await arabicFor(req.query, rows.rows.flatMap(listTexts));
   res.json({
-    data: rows.rows.map((r) => shapeListItem(r, stored.get(String(r.id)))),
+    data: rows.rows.map((r) => shapeListItem(r, ar)),
     total: count.rows[0].total,
     limit,
     offset,
@@ -94,16 +90,15 @@ router.get('/blogs/:idOrSlug', asyncHandler(async (req, res) => {
   if (config.countBlogViews) {
     db.query('UPDATE blogs SET view_count = view_count + 1 WHERE id = $1', [r.id]).catch(() => {});
   }
-  const stored = await loadReadyTranslations(spec, [r.id], requestedLocale(req.query));
-  const fields = usableTranslation(stored.get(String(r.id)), r.source_hash);
-  const item = shapeListItem(r, stored.get(String(r.id)));
+  const ar = await arabicFor(req.query, [...listTexts(r), r.author_bio_en, r.pull_quote_en, r.body_en]);
+  const item = shapeListItem(r, ar);
   res.json({
     ...item,
-    author: { ...item.author, bio: pick(fields, 'author_bio_en', r.author_bio_en) },
+    author: { ...item.author, bio: ar(r.author_bio_en) },
     // Raw HTML/Markdown written in the admin editor: sanitize before rendering.
-    content: pick(fields, 'body_en', r.body_en),
+    content: ar(r.body_en),
     pull_quote: r.pull_quote_en
-      ? { text: pick(fields, 'pull_quote_en', r.pull_quote_en), author: r.pull_quote_author }
+      ? { text: ar(r.pull_quote_en), author: r.pull_quote_author }
       : null,
     previous_post_slug: r.previous_post_slug,
     next_post_slug: r.next_post_slug,

@@ -5,16 +5,13 @@ const config = require('../lib/config');
 const { resolveFileUrl } = require('../lib/fileUrl');
 const { parseList } = require('../lib/parse');
 const { UUID_RE, asyncHandler, clampInt } = require('../lib/http');
-const { SPECS, CANDIDATE_PUBLIC_WHERE, hashSql, pick, pickList, usableTranslation } = require('../lib/translation/entities');
-const { lookupFixed } = require('../lib/translation/glossary-ar');
-const { requestedLocale, loadReadyTranslations } = require('../lib/translation/read');
+const { arabicFor, wantsArabic } = require('../lib/translation/store');
 
-const spec = SPECS.candidate;
 const PHOTO_DIR = 'candidates/profile_pictures';
 const CV_DIR = 'candidates/cvs';
 
 // Only candidates the admin marks "available" and that have a photo are public.
-const PUBLIC_LIST = CANDIDATE_PUBLIC_WHERE;
+const PUBLIC_LIST = `profile_picture IS NOT NULL AND TRIM(profile_picture) <> '' AND LOWER(TRIM(status)) = 'available'`;
 
 // Explicit allow-list. passport_number, phone_number, medical_status and
 // password_hash are deliberately NEVER selected.
@@ -22,31 +19,32 @@ const LIST_COLUMNS = `
   candidate_id AS id, name AS full_name, job_category AS profession,
   current_location AS location, preferred_work_country, profile_picture,
   religion, nationality, gender, LOWER(TRIM(status)) AS status, skill_level,
-  COALESCE(EXTRACT(YEAR FROM age(date_of_birth))::int, age) AS age,
-  ${hashSql(spec)} AS source_hash`;
+  COALESCE(EXTRACT(YEAR FROM age(date_of_birth))::int, age) AS age`;
 
 const DETAIL_COLUMNS = `${LIST_COLUMNS},
   marital_status, education_level, language_skills, city, country, resume_url`;
 
-function shapeListItem(r, stored) {
-  const fields = usableTranslation(stored, r.source_hash);
-  const skillsEnglish = parseList(r.skill_level);
-  const skills = pickList(fields, 'skill_level', skillsEnglish);
+const listTexts = (r) => [
+  r.profession, r.location, r.preferred_work_country, r.religion, r.nationality, r.gender,
+  ...parseList(r.skill_level),
+];
+
+function shapeListItem(r, ar) {
+  const skills = parseList(r.skill_level).map((skill) => ar(skill));
   return {
     id: r.id,
     full_name: r.full_name,
-    profession: pick(fields, 'job_category', r.profession),
-    location: pick(fields, 'current_location', r.location),
-    preferred_work_country: pick(fields, 'preferred_work_country', r.preferred_work_country),
-    religion: pick(fields, 'religion', r.religion),
-    nationality: pick(fields, 'nationality', r.nationality),
-    gender: pick(fields, 'gender', r.gender),
+    profession: ar(r.profession),
+    location: ar(r.location),
+    preferred_work_country: ar(r.preferred_work_country),
+    religion: ar(r.religion),
+    nationality: ar(r.nationality),
+    gender: ar(r.gender),
     age: r.age,
     status: r.status,
     skills,
     skill_level: skills.join(', '),
     profile_picture_url: resolveFileUrl(r.profile_picture, PHOTO_DIR),
-    translated: Boolean(fields),
   };
 }
 
@@ -83,12 +81,12 @@ router.get('/candidates', asyncHandler(async (req, res) => {
     db.query(`SELECT COUNT(*)::int AS total FROM candidates WHERE ${whereSql}`, params),
   ]);
 
-  const stored = await loadReadyTranslations(spec, list.rows.map((r) => r.id), requestedLocale(req.query));
-  res.json({ data: list.rows.map((r) => shapeListItem(r, stored.get(String(r.id)))), total: count.rows[0].total, limit, offset });
+  const ar = await arabicFor(req.query, list.rows.flatMap(listTexts));
+  res.json({ data: list.rows.map((r) => shapeListItem(r, ar)), total: count.rows[0].total, limit, offset });
 }));
 
 // GET /api/candidates/filter-options?lang=ar
-// Values stay English (they are search keys). With lang=ar, `labels` maps each value that has a glossary entry.
+// Values stay English (they are search keys). With lang=ar, `labels` maps each value to its Arabic text.
 router.get('/candidates/filter-options', asyncHandler(async (req, res) => {
   // Column names are constants (never user input), so interpolation is safe.
   const distinct = async (col, publicOnly = true) => {
@@ -112,12 +110,10 @@ router.get('/candidates/filter-options', asyncHandler(async (req, res) => {
     .sort();
 
   const body = { professions, locations, preferredWorkCountries, religions, skillLevels };
-  if (requestedLocale(req.query) === 'ar') {
+  if (wantsArabic(req.query)) {
     const all = [...professions, ...locations, ...preferredWorkCountries, ...religions, ...skillLevels];
-    body.labels = Object.fromEntries(all.flatMap((v) => {
-      const hit = lookupFixed(v);
-      return hit ? [[v, hit]] : [];
-    }));
+    const ar = await arabicFor(req.query, all);
+    body.labels = Object.fromEntries(all.map((v) => [v, ar(v)]).filter(([v, label]) => label !== v));
   }
   res.json(body);
 }));
@@ -135,16 +131,17 @@ router.get('/candidates/:id', asyncHandler(async (req, res) => {
   if (!rows.length) return res.status(404).json({ error: 'Candidate not found' });
 
   const r = rows[0];
-  const stored = await loadReadyTranslations(spec, [r.id], requestedLocale(req.query));
-  const fields = usableTranslation(stored.get(String(r.id)), r.source_hash);
-  const languagesEnglish = parseList(r.language_skills);
+  const languages = parseList(r.language_skills);
+  const ar = await arabicFor(req.query, [
+    ...listTexts(r), r.marital_status, r.education_level, r.city, r.country, ...languages,
+  ]);
   res.json({
-    ...shapeListItem(r, stored.get(String(r.id))),
-    marital_status: pick(fields, 'marital_status', r.marital_status),
-    education_level: pick(fields, 'education_level', r.education_level),
-    languages: pickList(fields, 'language_skills', languagesEnglish),
-    city: pick(fields, 'city', r.city),
-    country: pick(fields, 'country', r.country),
+    ...shapeListItem(r, ar),
+    marital_status: ar(r.marital_status),
+    education_level: ar(r.education_level),
+    languages: languages.map((language) => ar(language)),
+    city: ar(r.city),
+    country: ar(r.country),
     cv_url: config.exposeCandidateCv ? resolveFileUrl(r.resume_url, CV_DIR) : null,
   });
 }));
