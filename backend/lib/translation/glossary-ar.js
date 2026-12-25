@@ -7,10 +7,10 @@ const ENTRIES = {
   // Job categories (existing)
   'Cleaners': 'عمال نظافة',
   'Electricians': 'كهربائيون',
-  'Housekeepers': 'عاملات منازل',
+  'Housekeepers': 'عمال منازل',
   'Kitchen helpers': 'مساعدو مطبخ',
   'Laundry services': 'خدمات غسيل',
-  'Nannies and caregivers': 'مربيات ومقدمو رعاية',
+  'Nannies and caregivers': 'مربون ومقدمو رعاية',
   'Waiters/waitresses': 'نُدُل ومضيفون',
   'Warehouse staff': 'عمال مستودعات',
   'Drivers': 'سائقون',
@@ -103,6 +103,7 @@ const ENTRIES = {
 
   // Cities
   'Addis Ababa': 'أديس أبابا',
+  'አዲስ አበባ, ኢትዮጵያ': 'أديس أبابا، إثيوبيا',
   'Davao': 'داڤاو',
   'Adama (Nazret)': 'أداما (نازريت)',
   'Dessie, South Wollo, Amhara Region, Ethiopia': 'دسي، جنوب ولو، إقليم أمهرة، إثيوبيا',
@@ -128,4 +129,44 @@ function lookupFixed(value) {
   return GLOSSARY.get(normalize(value)) ?? null;
 }
 
-module.exports = { lookupFixed, normalize, ENTRIES };
+// [masculine, feminine]. Candidates whose gender is not Female use the masculine form.
+const GENDERED = new Map(Object.entries({
+  'Drivers': ['سائقون', 'سائقات'],
+  'Electricians': ['كهربائيون', 'كهربائيات'],
+  'Cleaners': ['عمال نظافة', 'عاملات نظافة'],
+  'Housekeepers': ['عمال منازل', 'عاملات منازل'],
+  'Kitchen helpers': ['مساعدو مطبخ', 'مساعدات مطبخ'],
+  'Nannies and caregivers': ['مربون ومقدمو رعاية', 'مربيات ومقدمات رعاية'],
+  'Waiters/waitresses': ['نُدُل ومضيفون', 'نادلات ومضيفات'],
+  'Warehouse staff': ['عمال مستودعات', 'عاملات مستودعات'],
+  'Married': ['متزوج', 'متزوجة'],
+  'Single': ['أعزب', 'عزباء'],
+  'Divorced': ['مطلق', 'مطلقة'],
+}).map(([en, forms]) => [normalize(en), forms]));
+
+const NATIONALITIES = new Map(Object.entries({
+  'Ethiopia': ['إثيوبي', 'إثيوبية'],
+  'Ethiopian': ['إثيوبي', 'إثيوبية'],
+  'eth': ['إثيوبي', 'إثيوبية'],
+  'Philippines': ['فلبيني', 'فلبينية'],
+  'philipense': ['فلبيني', 'فلبينية'],
+}).map(([en, forms]) => [normalize(en), forms]));
+
+const formIndex = (gender) => (String(gender ?? '').trim().toLowerCase() === 'female' ? 1 : 0);
+
+// `ar` is the translator returned by arabicFor; an English request gets the value back unchanged.
+function agreeAr(value, gender, ar) {
+  const neutral = ar(value);
+  if (neutral === value) return value;
+  const forms = GENDERED.get(normalize(value));
+  return forms ? forms[formIndex(gender)] : neutral;
+}
+
+function nationalityAr(value, gender, ar) {
+  const neutral = ar(value);
+  if (neutral === value) return value;
+  const forms = NATIONALITIES.get(normalize(value));
+  return forms ? forms[formIndex(gender)] : neutral;
+}
+
+module.exports = { lookupFixed, normalize, ENTRIES, agreeAr, nationalityAr };

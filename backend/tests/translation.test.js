@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { planMarkdown, joinMarkdown } = require('../lib/translation/libretranslate');
 const { arabicFor } = require('../lib/translation/store');
+const { agreeAr, nationalityAr } = require('../lib/translation/glossary-ar');
 
 const MARKDOWN = [
   '## Preparing for work',
@@ -51,6 +52,23 @@ test('arabicFor: glossary hits and non-Latin text resolve without the database',
   const ar = await arabicFor({ lang: 'ar' }, ['Cleaners', 'Addis Ababa', 'አዲስ አበባ, ኢትዮጵያ', null]);
   assert.equal(ar('Cleaners'), 'عمال نظافة');
   assert.equal(ar('Addis Ababa'), 'أديس أبابا');
-  assert.equal(ar('አዲስ አበባ, ኢትዮጵያ'), 'አዲስ አበባ, ኢትዮጵያ');
+  assert.equal(ar('አዲስ አበባ, ኢትዮጵያ'), 'أديس أبابا، إثيوبيا');
   assert.equal(ar(null), null);
+});
+
+test('gender agreement: female candidates get feminine Arabic, others masculine', async () => {
+  const ar = await arabicFor({ lang: 'ar' }, ['Drivers', 'Married', 'Ethiopia', 'Ethiopian', 'ethiopian', 'Philippines', 'philipense']);
+  assert.equal(agreeAr('Drivers', 'Female', ar), 'سائقات');
+  assert.equal(agreeAr('Drivers', 'Male', ar), 'سائقون');
+  assert.equal(agreeAr('Married', 'Female', ar), 'متزوجة');
+  assert.equal(agreeAr('Married', 'Other', ar), 'متزوج');
+  assert.equal(nationalityAr('Ethiopia', 'Female', ar), 'إثيوبية');
+  assert.equal(nationalityAr('ethiopian', 'Male', ar), 'إثيوبي');
+  assert.equal(nationalityAr('philipense', 'Female', ar), 'فلبينية');
+});
+
+test('gender agreement: English requests keep the original value', async () => {
+  const ar = await arabicFor({ lang: 'en' }, ['Drivers']);
+  assert.equal(agreeAr('Drivers', 'Female', ar), 'Drivers');
+  assert.equal(nationalityAr('Ethiopia', 'Female', ar), 'Ethiopia');
 });

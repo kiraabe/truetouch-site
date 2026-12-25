@@ -24,7 +24,8 @@ async function queueMissing(texts) {
 async function arabicFor(query, texts) {
   if (!wantsArabic(query)) return (text) => text;
 
-  const unique = [...new Set(texts.filter((text) => typeof text === 'string' && HAS_LATIN.test(text)))];
+  const unique = [...new Set(texts.filter((text) => typeof text === 'string'
+    && (HAS_LATIN.test(text) || lookupFixed(text))))];
   const known = new Map();
   const unknown = [];
   for (const text of unique) {

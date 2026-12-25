@@ -6,6 +6,7 @@ const { resolveFileUrl } = require('../lib/fileUrl');
 const { parseList } = require('../lib/parse');
 const { UUID_RE, asyncHandler, clampInt } = require('../lib/http');
 const { arabicFor, wantsArabic } = require('../lib/translation/store');
+const { agreeAr, nationalityAr } = require('../lib/translation/glossary-ar');
 
 const PHOTO_DIR = 'candidates/profile_pictures';
 const CV_DIR = 'candidates/cvs';
@@ -34,11 +35,11 @@ function shapeListItem(r, ar) {
   return {
     id: r.id,
     full_name: r.full_name,
-    profession: ar(r.profession),
+    profession: agreeAr(r.profession, r.gender, ar),
     location: ar(r.location),
     preferred_work_country: ar(r.preferred_work_country),
     religion: ar(r.religion),
-    nationality: ar(r.nationality),
+    nationality: nationalityAr(r.nationality, r.gender, ar),
     gender: ar(r.gender),
     age: r.age,
     status: r.status,
@@ -137,7 +138,7 @@ router.get('/candidates/:id', asyncHandler(async (req, res) => {
   ]);
   res.json({
     ...shapeListItem(r, ar),
-    marital_status: ar(r.marital_status),
+    marital_status: agreeAr(r.marital_status, r.gender, ar),
     education_level: ar(r.education_level),
     languages: languages.map((language) => ar(language)),
     city: ar(r.city),
