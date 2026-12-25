@@ -100,7 +100,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
           <img
             src="/images/truetouch-logo.webp"
             alt={siteConfig.name}
-            className="h-10 w-auto"
+            className="h-12 w-auto"
           />
         </Link>
 
