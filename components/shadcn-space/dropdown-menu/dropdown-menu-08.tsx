@@ -175,7 +175,7 @@ const DropdownMenu08 = ({
 
   const rowClass = (index: number) =>
     cn(
-      "h-auto min-w-0 flex-1 justify-start gap-3 rounded-lg px-3 py-2 text-left cursor-pointer",
+      "h-auto min-w-0 flex-1 justify-start gap-3 rounded-lg px-3 py-2 text-start cursor-pointer",
       active === index && "bg-accent",
     );
 
@@ -187,7 +187,7 @@ const DropdownMenu08 = ({
           className={cn(
             "relative w-full overflow-hidden border border-border",
             open &&
-              "absolute left-0 top-0 z-50 w-[min(28rem,calc(100vw-2rem))] bg-background shadow-lg",
+              "absolute start-0 top-0 z-50 w-[min(28rem,calc(100vw-2rem))] bg-background shadow-lg",
           )}
         >
           {!open ? (

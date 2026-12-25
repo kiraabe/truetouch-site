@@ -91,7 +91,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
         <Textarea id="cf-message" name="message" placeholder="Tell us a little about your recruitment needs" required maxLength={5000} rows={4} className="min-h-24 resize-none shadow-xs" />
       </div>
 
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+      <div aria-hidden="true" className="absolute -start-[9999px] h-0 w-0 overflow-hidden">
         <label>
           Website
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
@@ -102,7 +102,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
         <div role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
           <p>{error}</p>
           {details.length > 0 && (
-            <ul className="mt-1 list-disc pl-5">
+            <ul className="mt-1 list-disc ps-5">
               {details.map((d) => <li key={d}>{d}</li>)}
             </ul>
           )}

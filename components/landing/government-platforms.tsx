@@ -86,6 +86,7 @@ export function GovernmentPlatforms({
 
       <div
         ref={viewportRef}
+        dir="ltr"
         onMouseEnter={() => (pausedRef.current = true)}
         onMouseLeave={() => (pausedRef.current = false)}
         className={`mt-16 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] ${

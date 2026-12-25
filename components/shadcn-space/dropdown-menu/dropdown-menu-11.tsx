@@ -123,12 +123,12 @@ const LanguageItem = ({
         </span>
       </span>
       {!ENABLED_LANGUAGE_CODES.includes(item.code) ? (
-        <Badge variant="outline" className="mr-5 shrink-0">
+        <Badge variant="outline" className="me-5 shrink-0">
           {t("Coming soon")}
         </Badge>
       ) : (
         item.rtl && (
-          <Badge variant="outline" className="mr-5 shrink-0">
+          <Badge variant="outline" className="me-5 shrink-0">
             {t("RTL")}
           </Badge>
         )
@@ -164,7 +164,7 @@ const DropdownMenu11 = ({ defaultOpen = false, triggerClassName, compactUntilXl 
           render={
             <Button
               variant="outline"
-              className={cn("h-auto cursor-pointer justify-between gap-2 rounded-full py-1 pr-2 pl-3", triggerClassName)}
+              className={cn("h-auto cursor-pointer justify-between gap-2 rounded-full py-1 pe-2 ps-3", triggerClassName)}
               aria-label={compactUntilXl ? t("Language: ${current.name}", { "current.name": current.name }) : undefined}
             />
           }

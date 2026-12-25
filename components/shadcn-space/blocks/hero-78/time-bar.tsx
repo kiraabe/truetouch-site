@@ -36,7 +36,7 @@ const TimeBar = ({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-3 right-9 left-9 h-px bg-white/30 md:right-11 md:left-11"
+        className="pointer-events-none absolute top-3 end-9 start-9 h-px bg-white/30 md:end-11 md:start-11"
       >
         <div
           className="h-full bg-[#A9C731] transition-all duration-500"

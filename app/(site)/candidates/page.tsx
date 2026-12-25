@@ -103,7 +103,7 @@ export default function CandidatesPage() {
             <p className="text-sm font-medium text-muted-foreground">AVAILABLE CANDIDATES</p>
             <h2 className="mt-2 text-3xl font-medium tracking-tight">Browse candidates</h2>
           </div>
-          <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-right">
+          <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-end">
             Search by name, profession, or skill, then narrow the list by country, skill level, and age.
           </p>
         </div>
@@ -157,7 +157,7 @@ export default function CandidatesPage() {
                   type="button"
                   onClick={() => setSelected(candidate)}
                   aria-label={`View ${candidate.full_name} profile`}
-                  className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
                     <DbImage

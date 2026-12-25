@@ -70,7 +70,7 @@ export function Pricing() {
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-background/5 blur-2xl"
+                className="pointer-events-none absolute -end-16 -top-16 size-64 rounded-full bg-background/5 blur-2xl"
               />
 
               <div className="relative">

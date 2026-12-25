@@ -50,7 +50,7 @@ export default function BlogIndexPage() {
             <p className="text-sm font-medium text-muted-foreground">THE BLOG</p>
             <h2 className="mt-2 text-3xl font-medium tracking-tight">Latest articles</h2>
           </div>
-          <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-right">
+          <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-end">
             Browse practical insights on recruitment, staffing, and working with TrueTouch.
           </p>
         </div>

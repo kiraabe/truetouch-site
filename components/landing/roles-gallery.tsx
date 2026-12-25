@@ -75,7 +75,7 @@ export function RolesGallery() {
                 aria-expanded={isActive}
                 aria-controls={`role-gallery-panel-${index}`}
                 onClick={() => setActiveIndex(index)}
-                className={`group relative block w-full shrink-0 overflow-hidden rounded-2xl text-left transition-[height,flex-grow] duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:h-full md:min-w-0 ${isActive ? "h-72 md:flex-[6]" : "h-[76px] md:flex-1"}`}
+                className={`group relative block w-full shrink-0 overflow-hidden rounded-2xl text-start transition-[height,flex-grow] duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:h-full md:min-w-0 ${isActive ? "h-72 md:flex-[6]" : "h-[76px] md:flex-1"}`}
               >
                 <Image
                   src={role.image}
@@ -86,7 +86,7 @@ export function RolesGallery() {
                 />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/5" />
 
-                <span className={`absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/35 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm md:left-1/2 md:top-5 md:-translate-x-1/2 md:translate-y-0 ${isActive ? "md:hidden" : "md:[writing-mode:vertical-rl] md:rotate-180 md:whitespace-nowrap"}`}>
+                <span className={`absolute start-4 top-1/2 -translate-y-1/2 rounded-full bg-black/35 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm md:left-1/2 md:top-5 md:-translate-x-1/2 md:translate-y-0 ${isActive ? "md:hidden" : "md:[writing-mode:vertical-rl] md:rotate-180 md:whitespace-nowrap"}`}>
                   {t(role.label)}
                 </span>
 

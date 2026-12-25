@@ -33,7 +33,7 @@ export default function CTA({ className = "" }: CTAProps) {
               )}
             >
               <span className="relative z-10 transition-all duration-500">Let’s work together</span>
-              <span className="absolute right-1 flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-all duration-500 group-hover:right-[calc(100%-44px)] group-hover:rotate-45">
+              <span className="absolute end-1 flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-all duration-500 group-hover:end-[calc(100%-44px)] group-hover:rotate-45">
                 <ArrowUpRight size={16} aria-hidden="true" />
               </span>
             </Link>

@@ -63,7 +63,7 @@ export function Footer() {
           {/* Brand */}
           <Reveal
             variant="slideLeft"
-            className="flex flex-col items-start text-left lg:col-span-5"
+            className="flex flex-col items-start text-start lg:col-span-5"
           >
             <Link
               href="/"
@@ -72,7 +72,7 @@ export function Footer() {
               <img
                 src="/images/truetouch-logo.webp"
                 alt={siteConfig.name}
-                className="h-24 w-auto -translate-x-[14.5%]"
+                className="h-24 w-auto -translate-x-[14.5%] rtl:translate-x-[14.5%]"
               />
             </Link>
 
@@ -104,7 +104,7 @@ export function Footer() {
           {/* Navigation */}
           <Stagger
             delay={0.05}
-            className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:pl-8"
+            className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:ps-8"
           >
             {footerNavigation.map((group) => (
               <Item key={group.title}>
@@ -160,7 +160,7 @@ export function Footer() {
                         href={`tel:${siteConfig.contact.phone}`}
                         className="transition-colors hover:text-foreground"
                       >
-                        {siteConfig.contact.phone}
+                        <bdi dir="ltr">{siteConfig.contact.phone}</bdi>
                       </a>
                     </li>
                   )}

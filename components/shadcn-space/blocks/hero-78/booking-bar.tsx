@@ -14,7 +14,7 @@ const DESTINATIONS = ["Qatar", "Oman", "Saudi Arabia", "Kuwait", "Jordan", "UAE"
 const CATEGORY_FALLBACK = ["Cleaners", "Electricians", "Housekeepers", "Kitchen helpers", "Laundry services", "Nannies and caregivers", "Waiters/waitresses", "Warehouse staff"];
 
 const segmentTriggerClass =
-  "flex h-14 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-full border-0 bg-transparent px-5 text-left font-normal shadow-none transition-colors hover:bg-muted/70 dark:bg-transparent dark:hover:bg-muted/70";
+  "flex h-14 w-full min-w-0 cursor-pointer items-center justify-between gap-3 rounded-full border-0 bg-transparent px-5 text-start font-normal shadow-none transition-colors hover:bg-muted/70 dark:bg-transparent dark:hover:bg-muted/70";
 
 type BookingBarProps = { isHighlighted: boolean };
 
@@ -50,7 +50,7 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, translate
             <button
               type="button"
               onClick={() => { onChange(""); setOpen(false); }}
-              className={cn("flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted", !value && "bg-muted font-medium")}
+              className={cn("flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-sm transition-colors hover:bg-muted", !value && "bg-muted font-medium")}
             >
               <span>{t(placeholder)}</span>
               {!value && <Check className="size-3.5 text-foreground" />}
@@ -62,7 +62,7 @@ const SearchField = ({ icon: Icon, label, placeholder, value, options, translate
                   key={option}
                   type="button"
                   onClick={() => { onChange(option); setOpen(false); }}
-                  className={cn("flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-muted", selected && "bg-muted font-medium")}
+                  className={cn("flex w-full items-center justify-between rounded-lg px-3 py-2 text-start text-sm transition-colors hover:bg-muted", selected && "bg-muted font-medium")}
                 >
                   <span>{translateOptions ? t(option) : option}</span>
                   {selected && <Check className="size-3.5 text-foreground" />}

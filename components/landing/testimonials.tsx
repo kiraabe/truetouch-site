@@ -56,7 +56,7 @@ export function Testimonials({
 
   const scroll = (direction: 1 | -1) => {
     const el = track.current
-    if (el) el.scrollBy({ left: direction * el.clientWidth, behavior: "smooth" })
+    if (el) el.scrollBy({ left: direction * el.clientWidth * (document.documentElement.dir === "rtl" ? -1 : 1), behavior: "smooth" })
   }
 
   return (

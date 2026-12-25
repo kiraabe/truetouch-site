@@ -6,18 +6,18 @@ import { PlaneIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const stars = [
-  "top-1/12 left-1/12",
-  "top-1/6 left-1/4",
-  "top-1/12 left-2/5",
-  "top-1/4 left-1/2",
-  "top-1/12 left-3/5",
-  "top-1/5 left-3/4",
-  "top-1/3 left-5/6",
-  "top-1/12 left-11/12",
-  "top-1/3 left-1/6",
-  "top-2/5 left-2/3",
-  "top-1/6 left-7/8",
-  "top-2/5 left-1/3",
+  "top-1/12 start-1/12",
+  "top-1/6 start-1/4",
+  "top-1/12 start-2/5",
+  "top-1/4 start-1/2",
+  "top-1/12 start-3/5",
+  "top-1/5 start-3/4",
+  "top-1/3 start-5/6",
+  "top-1/12 start-11/12",
+  "top-1/3 start-1/6",
+  "top-2/5 start-2/3",
+  "top-1/6 start-7/8",
+  "top-2/5 start-1/3",
 ];
 
 const places = [0.1, 0.3, 0.5, 0.7, 0.88];
@@ -121,7 +121,7 @@ const DaySky = ({ active, isCovered, reduceMotion }: DaySkyProps) => {
         animate={{ opacity: isCovered ? 0 : 1 }}
         transition={{ duration: 0.5 }}
         ref={routeRef}
-        className="absolute top-28 right-8 left-1/2 h-64 max-md:hidden lg:right-16"
+        className="absolute top-28 end-8 start-1/2 h-64 max-md:hidden lg:end-16"
       >
         <svg
           viewBox="0 0 100 100"

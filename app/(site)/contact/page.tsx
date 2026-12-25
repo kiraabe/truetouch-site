@@ -83,10 +83,10 @@ export default function ContactPage() {
             referrerPolicy="no-referrer-when-downgrade"
             className="h-[360px] w-full border-0 grayscale md:h-[500px]"
           />
-          <div className="absolute bottom-6 left-6 hidden max-w-sm rounded-lg border bg-background p-6 shadow-lg md:block">
+          <div className="absolute bottom-6 start-6 hidden max-w-sm rounded-lg border bg-background p-6 shadow-lg md:block">
             <h2 className="text-lg font-semibold">TrueTouch Foreign Employment</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{address}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{phone}</p>
+            <p className="mt-1 text-sm text-muted-foreground"><bdi dir="ltr">{phone}</bdi></p>
             <p className="mt-1 text-sm text-muted-foreground">{email}</p>
             <a
               href={directionsUrl}

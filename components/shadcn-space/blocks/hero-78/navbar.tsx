@@ -32,7 +32,7 @@ const Navbar = ({ navData, onBook }: NavbarProps) => {
 
   return (
     <header className="mx-auto w-full max-w-7xl px-4 pt-3 md:px-8 md:pt-4 lg:px-16">
-      <div className="flex w-full items-center justify-between gap-4 rounded-full bg-white/10 py-2 pr-1.5 pl-2 backdrop-blur-md">
+      <div className="flex w-full items-center justify-between gap-4 rounded-full bg-white/10 py-2 pe-1.5 ps-2 backdrop-blur-md">
         <Link href="/" className="shrink-0 transition-opacity hover:opacity-80">
           <Image
             src="/images/truetouch-logo.webp"
@@ -66,7 +66,7 @@ const Navbar = ({ navData, onBook }: NavbarProps) => {
         <div className="flex items-center gap-1">
           <Button
             onClick={onBook}
-            className="group h-auto cursor-pointer gap-2 rounded-full bg-white py-1 pr-5 pl-1 text-neutral-950 hover:bg-[#A9C731]"
+            className="group h-auto cursor-pointer gap-2 rounded-full bg-white py-1 pe-5 ps-1 text-neutral-950 hover:bg-[#A9C731]"
           >
             <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] transition-colors group-hover:bg-white">
               <motion.span

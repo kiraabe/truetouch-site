@@ -88,14 +88,14 @@ const CookieConsent = () => {
             type="button"
             aria-label={t("Close cookie preferences")}
             onClick={closeManually}
-            className="absolute right-3 top-3 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
+            className="absolute end-3 top-3 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
           >
             <X className="size-4" />
           </button>
         )}
 
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-3 pr-6 md:pr-0">
+          <div className="flex items-start gap-3 pe-6 md:pe-0">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary">
               <Cookie className="size-4 text-secondary-foreground" />
             </div>

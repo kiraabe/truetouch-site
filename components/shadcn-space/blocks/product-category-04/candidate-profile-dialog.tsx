@@ -35,7 +35,7 @@ const CandidateProfileDialog = ({ candidate, onClose }: CandidateProfileDialogPr
         >
           <Dialog.Close
             aria-label={t("Close")}
-            className="absolute right-4 top-4 z-10 inline-flex size-9 items-center justify-center rounded-md bg-background/80 text-muted-foreground backdrop-blur transition-colors hover:bg-accent hover:text-foreground"
+            className="absolute end-4 top-4 z-10 inline-flex size-9 items-center justify-center rounded-md bg-background/80 text-muted-foreground backdrop-blur transition-colors hover:bg-accent hover:text-foreground"
           >
             <X className="size-4" />
           </Dialog.Close>
@@ -100,7 +100,7 @@ const CandidateProfileBody = ({ summary }: { summary: CandidateSummary }) => {
         <Gallery images={images} name={summary.full_name} />
 
         <div className="flex flex-col gap-6">
-          <div className="space-y-3 pr-10">
+          <div className="space-y-3 pe-10">
             <Badge variant="secondary" className="w-fit">
               {t("Available")}
             </Badge>
@@ -172,7 +172,7 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
               size="icon"
               aria-label={t("Previous photo")}
               onClick={() => step(-1)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur"
+              className="absolute start-3 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur"
             >
               <ChevronLeft className="size-4" />
             </Button>
@@ -182,7 +182,7 @@ const Gallery = ({ images, name }: { images: string[]; name: string }) => {
               size="icon"
               aria-label={t("Next photo")}
               onClick={() => step(1)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur"
+              className="absolute end-3 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur"
             >
               <ChevronRight className="size-4" />
             </Button>

@@ -192,7 +192,7 @@ export function ContactSection() {
                         </motion.span>
                         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                           <span className={`text-xs ${muted}`}>{t(label)}</span>
-                          <span className="truncate text-sm font-medium transition-colors group-hover:text-[#A9C731]">{label === "Video call" ? t(value) : value}</span>
+                          <span className="truncate text-sm font-medium transition-colors group-hover:text-[#A9C731]">{label === "Video call" ? t(value) : <bdi dir="ltr">{value}</bdi>}</span>
                         </span>
                         <ArrowUpRight className={`size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#A9C731] ${muted}`} />
                       </a>
@@ -203,7 +203,7 @@ export function ContactSection() {
 
               <div className="relative h-44 overflow-hidden rounded-3xl border border-gray-200 bg-gray-100 dark:border-border dark:bg-muted">
                 <MapArt />
-                <div className="absolute top-1/2 left-1/2 flex size-10 -translate-1/2 items-center justify-center">
+                <div className="absolute top-1/2 start-1/2 flex size-10 -translate-1/2 items-center justify-center">
                   <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-[#A9C731]/30 motion-reduce:hidden" />
                   <span className="relative flex size-9 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950">
                     <MapPin className="size-4" />
@@ -225,7 +225,7 @@ export function ContactSection() {
             <motion.div
               initial={{ opacity: 0, y: -24 }}
               animate={{ opacity: 1, y: 0 }}
-              className="fixed top-4 right-4 z-50 flex w-[380px] max-w-[calc(100vw-2rem)] gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-950 shadow-lg dark:border-border dark:bg-popover dark:text-popover-foreground"
+              className="fixed top-4 end-4 z-50 flex w-[380px] max-w-[calc(100vw-2rem)] gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-sm text-gray-950 shadow-lg dark:border-border dark:bg-popover dark:text-popover-foreground"
             >
               {toast.ok ? <CircleCheck className="size-4 shrink-0" /> : <CircleX className="size-4 shrink-0 text-destructive" />}
               <div className="flex flex-col gap-1">

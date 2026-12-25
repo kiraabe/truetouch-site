@@ -64,7 +64,7 @@ const RoomsPanel = ({ panelRef, rooms, onBook }: RoomsPanelProps) => {
                     alt={room.alt}
                     className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <Badge className="absolute top-3 left-3 bg-white text-neutral-950">
+                  <Badge className="absolute top-3 start-3 bg-white text-neutral-950">
                     {room.view}
                   </Badge>
                 </div>

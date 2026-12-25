@@ -22,9 +22,9 @@ function PostBody({ content }: { content: string }) {
     [content]
   )
   const cls =
-    "mt-10 space-y-5 text-base leading-8 [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:pl-4 [&_blockquote]:italic " +
+    "mt-10 space-y-5 text-base leading-8 [&_a]:text-primary [&_a]:underline [&_blockquote]:border-s-4 [&_blockquote]:ps-4 [&_blockquote]:italic " +
     "[&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold [&_img]:rounded-xl " +
-    "[&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6"
+    "[&_ol]:list-decimal [&_ol]:ps-6 [&_ul]:list-disc [&_ul]:ps-6"
   return html !== null ? (
     <div className={cls} dangerouslySetInnerHTML={{ __html: html }} />
   ) : (
@@ -58,7 +58,7 @@ function Article({ post }: { post: BlogPost }) {
       <PostBody content={post.content} />
 
       {post.pull_quote && (
-        <blockquote className="mt-10 border-l-4 pl-4 text-xl italic">
+        <blockquote className="mt-10 border-s-4 ps-4 text-xl italic">
           “{post.pull_quote.text}”
           {post.pull_quote.author && <footer className="mt-2 text-sm not-italic text-muted-foreground">{post.pull_quote.author}</footer>}
         </blockquote>

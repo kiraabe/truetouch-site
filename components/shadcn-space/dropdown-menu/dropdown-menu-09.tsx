@@ -153,7 +153,7 @@ const DropdownMenu09 = ({
           className={cn(
             "relative w-full overflow-hidden border border-border",
             open
-              ? "absolute left-0 top-0 z-50 w-[min(28rem,calc(100vw-2rem))] bg-background shadow-lg"
+              ? "absolute start-0 top-0 z-50 w-[min(28rem,calc(100vw-2rem))] bg-background shadow-lg"
               : "w-full",
           )}
         >

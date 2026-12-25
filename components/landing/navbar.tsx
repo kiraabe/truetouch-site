@@ -176,7 +176,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
             {overHero ? (
               <Link
                 href="/contact/"
-                className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white py-1 pr-5 pl-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[#A9C731] hover:text-white"
+                className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white py-1 pe-5 ps-1 text-sm font-medium text-neutral-950 transition-colors hover:bg-[#A9C731] hover:text-white"
               >
                 <span className="flex size-8 items-center justify-center rounded-full bg-[#A9C731] text-neutral-950 transition-colors group-hover:bg-white">
                   <ArrowUpRight className="size-4" />
@@ -290,7 +290,7 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
       <motion.div
         aria-hidden
         style={{ scaleX: progress }}
-        className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-primary"
+        className="absolute bottom-0 start-0 h-[2px] w-full origin-left bg-primary"
       />
     </header>
   )

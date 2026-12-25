@@ -54,7 +54,7 @@ export function Team() {
             </p>
             <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-background px-4 py-3">
               <span className="whitespace-nowrap text-base font-semibold tracking-tight">Step by step</span>
-              <span className="max-w-24 text-right text-xs leading-4 text-muted-foreground">From enquiry to arrival</span>
+              <span className="max-w-24 text-end text-xs leading-4 text-muted-foreground">From enquiry to arrival</span>
             </div>
             <Link
               href="/contact/"

@@ -88,7 +88,7 @@ const CandidateCardButton = ({
       type="button"
       onClick={() => onSelect(candidate.source)}
       aria-label={t("View ${candidate.name} profile", { "candidate.name": candidate.name })}
-      className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {content}
     </button>

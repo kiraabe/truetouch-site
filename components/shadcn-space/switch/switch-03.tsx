@@ -18,7 +18,7 @@ const SwitchToggleThemeDemo = () => {
       <span
         id={`${id}-light`}
         className={cn(
-          "cursor-pointer text-left text-sm font-medium",
+          "cursor-pointer text-start text-sm font-medium",
           isDark && "text-foreground/50",
         )}
         aria-controls={id}
@@ -38,7 +38,7 @@ const SwitchToggleThemeDemo = () => {
       <span
         id={`${id}-dark`}
         className={cn(
-          "cursor-pointer text-right text-sm font-medium",
+          "cursor-pointer text-end text-sm font-medium",
           isDark || "text-foreground/50",
         )}
         aria-controls={id}

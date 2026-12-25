@@ -1,6 +1,9 @@
 "use client"
 
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
+
+import { arabic } from "@/lib/translations/ar"
 
 export type Locale = "EN" | "AR" | "AM"
 
@@ -333,6 +336,7 @@ export function LocalizationProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale.toLowerCase()
+    document.documentElement.dir = locale === "AR" ? "rtl" : "ltr"
   }, [locale])
 
   const setLocale = useCallback((nextLocale: Locale) => {
@@ -341,14 +345,19 @@ export function LocalizationProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const t = useCallback((source: string, values: TranslationValues = {}) => {
-    const translated = locale === "AM" ? amharic[source] ?? source : source
+    const dictionary = locale === "AM" ? amharic : locale === "AR" ? arabic : null
+    const translated = dictionary?.[source] ?? source
     return translated.replace(/\$\{([^}]+)\}/g, (match, key: string) =>
       key in values ? String(values[key]) : match,
     )
   }, [locale])
 
   const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t])
-  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
+  return (
+    <LocaleContext.Provider value={value}>
+      <DirectionProvider direction={locale === "AR" ? "rtl" : "ltr"}>{children}</DirectionProvider>
+    </LocaleContext.Provider>
+  )
 }
 
 export function useLocalization() {

@@ -181,3 +181,18 @@ html.dark {
     animation: none;
   }
 }
+
+/* Right-to-left (Arabic) adjustments */
+[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-arrow-up-right, .lucide-chevron-left, .lucide-chevron-right) {
+  scale: -1 1;
+}
+
+/* Letter spacing breaks the joins between Arabic letters. */
+[dir="rtl"] * {
+  letter-spacing: normal !important;
+}
+
+[dir="rtl"] input:is([type="email"], [type="tel"]) {
+  direction: ltr;
+  text-align: right;
+}
