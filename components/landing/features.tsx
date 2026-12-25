@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpRight, Baby, Building2, ChefHat, HardHat, HeartPulse, House } from "lucide-react"
+import { ArrowUpRight, Baby, Building2, ChefHat, HeartHandshake, HeartPulse, House } from "lucide-react"
 import { useLocalization } from "@/lib/localization"
 
 import { Section } from "./section"
@@ -11,8 +11,8 @@ const features = [
   { image: "/images/industry-domestic.webp", title: "Domestic Helpers & Housekeeping", icon: House },
   { image: "/images/industry-childcare.webp", title: "Childcare & Caregiving", icon: Baby },
   { image: "/images/industry-culinary.webp", title: "Culinary Professionals", icon: ChefHat },
-  { image: "/images/industry-skilled.webp", title: "Skilled & Semi-Skilled Workers", icon: HardHat },
-  { image: "/images/industry-healthcare.webp", title: "Healthcare & Elderly Care", icon: HeartPulse },
+  { image: "/images/industry-healthcare.webp", title: "Healthcare", icon: HeartPulse },
+  { image: "/images/industry-elderly-care.webp", title: "Elderly Care", icon: HeartHandshake },
   { image: "/images/industry-commercial.webp", title: "Commercial Services", icon: Building2 },
 ]
 

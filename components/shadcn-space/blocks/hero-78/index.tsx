@@ -31,7 +31,7 @@ const moments: Moment[] = [
     label: "Interview & Approval",
     time: "03",
     image: "/images/industry-childcare.webp",
-    alt: "Childcare professional caring for a baby",
+    alt: "Caregiver drawing with a young child",
   },
   {
     id: "documentation",
