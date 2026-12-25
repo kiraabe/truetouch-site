@@ -17,7 +17,8 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero78Page showNavbar={false} navbar={<Navbar inline />} />
+      <Navbar inline />
+      <Hero78Page showNavbar={false} />
       <About />
       <Product />
       <Features />
