@@ -12,7 +12,7 @@ import { siteConfig } from "@/lib/site-config"
 
 // Placeholders are shown until the real details are set in lib/site-config.ts.
 const email = siteConfig.contact.email || "email@example.com"
-const phone = siteConfig.contact.phone || "+966 00 000 0000"
+const phones = siteConfig.contact.phones.length ? siteConfig.contact.phones : ["+966 00 000 0000"]
 const address = siteConfig.contact.address || "Your office address, Riyadh"
 const videoCallUrl = ""
 const directionsUrl = siteConfig.contact.address
@@ -30,14 +30,14 @@ const channels = [
     animate: { y: [0, -3, 0] },
     transition: loop(0),
   },
-  {
+  ...phones.map((phone, index) => ({
     label: "Phone",
     value: phone,
-    href: siteConfig.contact.phone ? `tel:${phone.replace(/\s+/g, "")}` : "#",
+    href: siteConfig.contact.phones.length ? `tel:${phone.replace(/\s+/g, "")}` : "#",
     icon: Phone,
     animate: { rotate: [0, -15, 12, -8, 6, 0] },
-    transition: loop(0.6),
-  },
+    transition: loop(0.6 + index * 0.3),
+  })),
   {
     label: "Video call",
     value: "Book a 30 minute call",
@@ -184,8 +184,8 @@ export function ContactSection() {
                 <h3 className="text-xl font-semibold tracking-tight">{t("Prefer to talk directly?")}</h3>
                 <p className={`mt-2 text-sm ${muted}`}>{t("Call or email us. You will always speak to a real person, never a call centre.")}</p>
                 <ul className="mt-4 divide-y divide-gray-200 dark:divide-border">
-                  {channels.map(({ label, value, href, icon: Icon, animate, transition }) => (
-                    <li key={label} className="py-3 last:pb-0">
+                  {channels.map(({ label, value, href, icon: Icon, animate, transition }, index) => (
+                    <li key={`${label}-${index}`} className="py-3 last:pb-0">
                       <a href={href} className="group flex items-center gap-3 outline-none focus-visible:ring-3 focus-visible:ring-gray-400/50">
                         <motion.span className="flex text-[#A9C731]" animate={animate} transition={transition}>
                           <Icon className="size-5" />

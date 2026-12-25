@@ -153,17 +153,17 @@ export function Footer() {
                       </a>
                     </li>
                   )}
-                  {siteConfig.contact.phone && (
-                    <li className="flex items-start gap-2.5">
+                  {siteConfig.contact.phones.map((phone) => (
+                    <li key={phone} className="flex items-start gap-2.5">
                       <Phone className="mt-0.5 size-4 shrink-0" />
                       <a
-                        href={`tel:${siteConfig.contact.phone}`}
+                        href={`tel:${phone.replace(/\s+/g, "")}`}
                         className="transition-colors hover:text-foreground"
                       >
-                        <bdi dir="ltr">{siteConfig.contact.phone}</bdi>
+                        <bdi dir="ltr">{phone}</bdi>
                       </a>
                     </li>
-                  )}
+                  ))}
                 </ul>
               </div>
             </Item>

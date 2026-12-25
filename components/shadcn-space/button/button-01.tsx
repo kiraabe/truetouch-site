@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site-config"
 
 const WhatsAppWidget = () => {
   const { t } = useLocalization()
-  const phoneNumber = siteConfig.contact.phone.replace(/\D/g, "")
+  const phoneNumber = siteConfig.contact.whatsapp.replace(/\D/g, "")
 
   return (
     <a

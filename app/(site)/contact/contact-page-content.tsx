@@ -8,10 +8,10 @@ import { siteConfig } from "@/lib/site-config"
 
 export function ContactPageContent() {
   const { t } = useLocalization()
-  const { email, phone, address } = siteConfig.contact
+  const { email, phones, address } = siteConfig.contact
   const details = [
     { icon: Mail, label: "Email", value: email, href: email ? `mailto:${email}` : "" },
-    { icon: Phone, label: "Phone", value: phone, href: phone ? `tel:${phone.replace(/\s+/g, "")}` : "" },
+    ...phones.map((phone) => ({ icon: Phone, label: "Phone", value: phone, href: `tel:${phone.replace(/\s+/g, "")}` })),
     { icon: MapPin, label: "Address", value: address, href: "" },
     {
       icon: BriefcaseBusiness,
@@ -48,7 +48,7 @@ export function ContactPageContent() {
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {details.map(({ icon: Icon, label, value, href }, index) => (
-                <article key={label} className="hero-in flex min-h-40 flex-col items-start rounded-lg border bg-card p-5 transition-colors hover:bg-muted/30 sm:p-6" style={{ animationDelay: `${index * 80}ms` }}>
+                <article key={`${label}-${index}`} className="hero-in flex min-h-40 flex-col items-start rounded-lg border bg-card p-5 transition-colors hover:bg-muted/30 sm:p-6" style={{ animationDelay: `${index * 80}ms` }}>
                   <span className="flex size-10 items-center justify-center rounded-lg bg-muted text-foreground">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
@@ -87,7 +87,9 @@ export function ContactPageContent() {
           <div className="absolute bottom-6 start-6 hidden max-w-sm rounded-lg border bg-background p-6 shadow-lg md:block">
             <h2 className="text-lg font-semibold">TrueTouch Foreign Employment</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{address}</p>
-            <p className="mt-1 text-sm text-muted-foreground"><bdi dir="ltr">{phone}</bdi></p>
+            {phones.map((phone) => (
+              <p key={phone} className="mt-1 text-sm text-muted-foreground"><bdi dir="ltr">{phone}</bdi></p>
+            ))}
             <p className="mt-1 text-sm text-muted-foreground">{email}</p>
             <a
               href={directionsUrl}

@@ -47,7 +47,7 @@ const CandidateProfileDialog = ({ candidate, onClose }: CandidateProfileDialogPr
   );
 };
 
-const WHATSAPP_NUMBER = siteConfig.contact.phone.replace(/\D/g, "");
+const WHATSAPP_NUMBER = siteConfig.contact.whatsapp.replace(/\D/g, "");
 
 const whatsappEnquiryUrl = (
   summary: CandidateSummary,
