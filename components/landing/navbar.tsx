@@ -65,14 +65,14 @@ export function Navbar({ inline = false }: { inline?: boolean }) {
   const closeMobileMenu = () => setMobileMenuOpen(false)
   const isHome = normalize(pathname) === "/"
   if (isHome && !inline) return null
-  const floating = !inline && scrolled
+  const floating = scrolled
   const overHero = isHome && !floating
 
   return (
     <header
       className={[
         "inset-x-0 top-0 z-50 transition-colors duration-300",
-        inline ? "relative" : floating ? "fixed" : "absolute",
+        floating ? "fixed" : "absolute",
         floating
           ? "border-b bg-background/85 shadow-sm backdrop-blur-xl"
           : "bg-transparent",
