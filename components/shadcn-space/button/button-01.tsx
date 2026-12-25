@@ -1,6 +1,8 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Image from "next/image"
+import { usePathname } from "next/navigation"
 import { useLocalization } from "@/lib/localization"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -8,7 +10,24 @@ import { siteConfig } from "@/lib/site-config"
 
 const WhatsAppWidget = () => {
   const { t } = useLocalization()
+  const pathname = usePathname()
   const phoneNumber = siteConfig.contact.whatsapp.replace(/\D/g, "")
+  const [hiddenByHero, setHiddenByHero] = useState(false)
+
+  useEffect(() => {
+    const target = document.getElementById("hero-booking")
+    if (!target) {
+      setHiddenByHero(false)
+      return
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setHiddenByHero(entry.isIntersecting),
+    )
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [pathname])
+
+  if (hiddenByHero) return null
 
   return (
     <a

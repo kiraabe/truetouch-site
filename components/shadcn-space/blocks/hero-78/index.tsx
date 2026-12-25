@@ -41,7 +41,7 @@ const moments: Moment[] = [
     label: "Our Team",
     time: "04",
     image: "/images/hero-team.webp",
-    objectPosition: "50% 30%",
+    objectPosition: "50% 0%",
     alt: "TrueTouch team of caregivers and domestic staff",
   },
 ];

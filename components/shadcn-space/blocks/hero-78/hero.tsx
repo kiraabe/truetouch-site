@@ -97,7 +97,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
             reduceMotion={reduceMotion}
           />
 
-          <div className="absolute inset-0 bg-linear-to-r from-black/65 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/30 to-transparent" />
           <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-black/35" />
         </div>
 
@@ -137,6 +137,7 @@ const Hero78 = ({ navData, moments, showNavbar = true, navbar }: HeroProps) => {
         </div>
 
         <motion.div
+          id="hero-booking"
           initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.8 }}
